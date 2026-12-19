@@ -48,6 +48,7 @@ function topicBody(tp,mod){
   if(tp.intro)h+=`<p>${arr(tp.intro,w)}</p>`;
   if(tp.p)h+=`<div class="note" style="margin-top:0">Doses para <b>${fmt(S.wp)} kg</b> (peso da criança, no menu). Conferir dose máxima e apresentação disponível.</div>`;
   const rx=arr(tp.rx,w); if(rx.length)h+=`<div class="blk b-rx"><h4>℞ ${tp.rxT||'Prescrição'}<button class="copy" data-c>Copiar</button></h4>${list(rx,'ol')}</div>`;
+  (tp.blocks||[]).forEach(b=>{const body=typeof b[1]=='function'?b[1](w):esc(b[1]);h+=`<div class="blk b-rx" style="background:var(--card)"><h4>📋 ${b[0]}<button class="copy" data-ct>Copiar</button></h4><pre class="mytxt">${body}</pre></div>`});
   const ex=arr(tp.ex,w); if(ex.length)h+=`<div class="blk b-ex"><h4>🧪 Exames a solicitar</h4>${list(ex)}</div>`;
   if(tp.html)h+=arr(tp.html,w);
   if(tp.tab)h+=table(arr(tp.tab,w));
@@ -106,7 +107,7 @@ V.ps=()=>{
   ${hi.length?`<h3 class="grp" style="font-size:.95rem;color:var(--ink)">Fichas vermelha, laranja e amarela — sala vermelha, observação e internação</h3>`+groups(hi,'ps',PS_ORDER):''}
   ${lo.length?`<h3 class="grp" style="font-size:.95rem;color:var(--ink);margin-top:30px">Fichas verde e azul — consultório do PS, alta com receita</h3>`+groups(lo,'ps',PS_ORDER):''}`;
 };
-V.enf=()=>`<h2 class="sec">Enfermaria</h2><p class="lead">Prescrição de internação na ordem em que se escreve: dieta, cuidados, hidratação, tratamento específico, sintomáticos, profilaxias e exames. Peso: <b>${fmt(S.w)} kg</b>.</p>`+groups(ENF,'enf');
+V.enf=()=>`<h2 class="sec">Enfermaria</h2><p class="lead">Modelos de evolução e conduta, intercorrências e prescrições com diluição e tempo de infusão. Doses para <b>${fmt(S.w)} kg</b>${S.cl!==''?` e ClCr <b>${S.cl} mL/min</b>`:' — preencha o ClCr no menu para ajustar enoxaparina e antibióticos'}.</p>`+groups(ENF,'enf');
 V.uti=()=>`<h2 class="sec">UTI</h2><p class="lead">Droga, apresentação, diluição, dose e vazão em mL/h para <b>${fmt(S.w)} kg</b>. Confira a diluição padrão da sua instituição.</p>`+groups(UTI,'uti');
 V.ped=()=>`<h2 class="sec">Pediatria</h2><p class="lead">Digite o peso da criança: as doses em destaque são recalculadas com o volume da apresentação e respeitando a dose máxima.</p>
  <div class="panel" style="padding:12px 16px"><span class="inline-in">Peso da criança <input type="number" id="pedW" value="${S.wp}" inputmode="decimal"> kg</span>
