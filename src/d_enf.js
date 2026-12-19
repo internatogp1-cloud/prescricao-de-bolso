@@ -47,9 +47,11 @@ const EVO_DIA=`EVOLUÇÃO MÉDICA — ENFERMARIA — __/__/____ — DIH __
 # DIAGNÓSTICOS:
 1. ______
 2. ______
-# ATB: ______ D__/__ | ANTICOAGULAÇÃO/PROFILAXIA: ______
-S: Paciente refere ______. Nega dor torácica, dispneia, febre, náuseas ou vômitos. Boa aceitação da dieta. Diurese presente, evacuação presente (última __/__). Sono preservado. Deambulando.
-O: REG, LOTE, corado(a), hidratado(a), acianótico(a), anictérico(a), afebril, eupneico(a) em AA.
+# ATB: ______ D__/__ | PROFILAXIA DE TEV: ______
+
+Paciente refere ______. Nega dor torácica, dispneia, febre, náuseas ou vômitos. Boa aceitação da dieta. Diurese presente, evacuação presente (última __/__). Sono preservado. Deambulando.
+
+» AO EXAME: REG, LOTE, corado(a), hidratado(a), acianótico(a), anictérico(a), afebril, eupneico(a) em AA.
 SSVV 24 h: PA __–__ mmHg | FC __–__ bpm | FR __ irpm | Tax máx __ °C | SpO2 __% AA | HGT __–__ mg/dL
 Balanço hídrico: __ mL | Diurese: __ mL/24 h | Peso: __ kg
 ACV: RCR 2T, BNF, sem sopros. TEC < 3 s.
@@ -58,15 +60,18 @@ ABD: plano, flácido, RHA+, indolor à palpação, sem VMG.
 EXT: sem edemas, panturrilhas livres, pulsos presentes.
 NEURO: Glasgow 15, sem déficits focais.
 DISPOSITIVOS: AVP em __ (D__) | SVD: não
-EXAMES (__/__): Hb __ | Ht __ | Leuco __ | Plaq __ | Ur __ | Cr __ | Na __ | K __ | PCR __
-CULTURAS: ______
-A: Paciente no __º dia de internação por ______, evoluindo com ______ (melhora clínica / estabilidade / piora). ______.
-P:
-- Mantenho ______ (D__/__)
-- Solicito ______
-- Aguardo ______
-- Programo ______
-- Mantenho profilaxias e cuidados gerais.`;
+
+» EXAMES (__/__): Hb __ | Ht __ | Leuco __ | Plaq __ | Ur __ | Cr __ | Na __ | K __ | PCR __
+» CULTURAS: ______
+
+» IMPRESSÃO: Paciente no __º dia de internação por ______, evoluindo com ______ (melhora clínica / estabilidade / piora).
+
+#CONDUTA:
+> Mantenho ______ (D__/__)
+> Solicito ______
+> Aguardo ______
+> Programo ______
+> Mantenho profilaxias e cuidados gerais.`;
 const EVO_SIS=`EVOLUÇÃO POR SISTEMAS — __/__/____ — DIH __
 # NEURO: Glasgow __, orientado(a), sem déficits. Analgesia: ______. Sono: ______.
 # CARDIOVASCULAR: PA __–__ | FC __–__ | ritmo ______. Sem DVA. Edemas: ______.
@@ -133,7 +138,7 @@ Família comunicada (______, grau de parentesco ______) às __:__. Declaração 
 const ENF=[
 /* ---- MODELOS ---- */
 {id:'m-admissao',t:'Admissão na enfermaria',g:'Modelos de evolução e conduta',kw:'evolução admissão template',blocks:[['Admissão',EVO_ADM]]},
-{id:'m-evolucao',t:'Evolução diária (SOAP)',g:'Modelos de evolução e conduta',kw:'evolução diária SOAP template',blocks:[['Evolução diária',EVO_DIA],['Evolução por sistemas (paciente complexo)',EVO_SIS]]},
+{id:'m-evolucao',t:'Evolução diária',g:'Modelos de evolução e conduta',kw:'evolução diária template',blocks:[['Evolução diária',EVO_DIA],['Evolução por sistemas (paciente complexo)',EVO_SIS]]},
 {id:'m-condutas',t:'Condutas: frases prontas',g:'Modelos de evolução e conduta',kw:'conduta plano mantenho solicito',blocks:[['Condutas',COND]]},
 {id:'m-alta',t:'Sumário de alta',g:'Modelos de evolução e conduta',kw:'alta sumário resumo',blocks:[['Sumário de alta',EVO_ALTA]],
  rx:w=>['Reconciliação medicamentosa: o que suspender, manter e iniciar','Receita com duração (ATB: quantos dias faltam)','Sinais de alarme por escrito','Retorno marcado e exames pendentes','Profilaxias que continuam (ex.: TEV pós-ortopedia)'],rxT:'Checklist da alta'},
