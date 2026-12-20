@@ -61,6 +61,13 @@ button,input,select{font:inherit;color:inherit}
 .sres a:hover,.sres a.hl{background:var(--pri-soft)}
 .sres small{color:var(--mut)}
 .mob-w{display:none}
+.qbar{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+.qi{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 9px;font-size:.82rem;color:var(--mut);box-shadow:var(--sh);white-space:nowrap;cursor:text}
+.qi input{width:46px;border:0;background:transparent;text-align:right;font-weight:700;font-size:.95rem;color:var(--pri);padding:2px 0}
+[data-theme=dark] .qi input{color:#7fd3e3}
+.qi input:focus{outline:2px solid var(--pri);outline-offset:2px;border-radius:6px}
+.qb{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 11px;cursor:pointer;font-weight:700;color:var(--ink);box-shadow:var(--sh)}
+
 /* hero */
 .hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:22px;padding:26px 30px;margin-bottom:18px;position:relative;overflow:hidden}
 [data-theme=dark] .hero{background:linear-gradient(135deg,#0c3a46,#14546a)}
@@ -201,8 +208,14 @@ tr.hit td{background:#fff3a3 !important;color:#3d2e00}
   .menu-btn{display:block}
   .main{padding:10px 14px 80px}
   .hero{padding:20px}.hero h1{font-size:1.5rem}
-  .mob-w{display:flex;gap:6px;align-items:center;font-size:.8rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 8px}
-  .mob-w input{width:46px;border:0;background:transparent;text-align:right}
+  .topbar{flex-wrap:wrap;row-gap:8px}
+  .search{flex:1 1 calc(100% - 60px)}
+  .qbar{width:100%;gap:5px}
+  .qi{padding:5px 7px;flex:1 1 0;min-width:0;gap:3px}
+  .qi input{width:100%;min-width:0}
+  .qi span{font-size:.7rem}
+  .qi.tfg span{display:none}
+  .qb{padding:6px 9px;flex:0 0 auto}
 }
 @media print{
   .side,.topbar,.star,.copy,.toast,.addrx{display:none !important}
@@ -217,19 +230,18 @@ tr.hit td{background:#fff3a3 !important;color:#3d2e00}
 <aside class="side" id="side">
   <div class="brand"><div class="logo">℞</div><div>Prescrição de Bolso<small>funciona sem internet</small></div></div>
   <nav class="nav" id="nav"></nav>
-  <div class="side-box">
-    <label class="pill-in">Peso adulto <span><input id="inW" type="number" inputmode="decimal" min="1" max="350"> kg</span></label>
-    <label class="pill-in">Peso criança <span><input id="inWP" type="number" inputmode="decimal" min="0.5" max="120"> kg</span></label>
-    <label class="pill-in">ClCr / TFG <span><input id="inCl" type="number" inputmode="decimal" min="0" max="200" placeholder="—"> mL/min</span></label>
-    <button class="side-btn" id="btnTheme">◐ Tema claro/escuro</button>
-    <button class="side-btn" id="btnFont">Aa Tamanho da letra</button>
-  </div>
 </aside>
 <main class="main">
   <div class="topbar">
     <button class="menu-btn" id="menuBtn" aria-label="menu">☰</button>
     <div class="search"><span class="mag">🔍</span><input id="q" placeholder="Buscar tema, medicamento ou calculadora…" autocomplete="off"><div class="sres" id="sres"></div></div>
-    <label class="mob-w">kg <input id="inW2" type="number" inputmode="decimal"></label>
+    <div class="qbar">
+      <label class="qi" title="Peso do adulto">🧍<input id="inW" type="number" inputmode="decimal" min="1" max="350" aria-label="Peso adulto"><span>kg</span></label>
+      <label class="qi" title="Peso da criança">🧸<input id="inWP" type="number" inputmode="decimal" min="0.5" max="120" aria-label="Peso criança"><span>kg</span></label>
+      <label class="qi tfg" title="ClCr / TFG (mL/min)">TFG<input id="inCl" type="number" inputmode="decimal" min="0" max="200" placeholder="—" aria-label="TFG"><span>mL/min</span></label>
+      <button class="qb" id="btnTheme" title="Tema claro/escuro">🌓</button>
+      <button class="qb" id="btnFont" title="Tamanho da letra">Aa</button>
+    </div>
   </div>
   <div id="view"></div>
 </main>
@@ -295,7 +307,7 @@ function dilTable(m){
 /* ================= ENFERMARIA ================= */
 // --- helpers de dose da enfermaria ---
 const clv=()=>S.cl===''?null:+S.cl;
-const clTxt=()=>clv()===null?' <small>(ClCr não informado no menu — confira a função renal)</small>':` <small>(ClCr ${clv()} mL/min)</small>`;
+const clTxt=()=>clv()===null?' <small>(ClCr não informado no topo — confira a função renal)</small>':` <small>(ClCr ${clv()} mL/min)</small>`;
 const SER=[20,40,60,80,100,120];
 function seringa(mg){return SER.find(x=>x>=mg)||120}
 function enoxProf(w){const cl=clv();
@@ -566,7 +578,7 @@ rx:w=>['Levetiracetam 500 mg (5 mL) + SF 0,9% 100 mL EV 12/12h em 15 min (ou 500
 
 /* ---- RIM, ELETRÓLITOS, ENDÓCRINO ---- */
 {id:'lraint',t:'Lesão renal aguda: internação',g:'Rim, eletrólitos e endócrino',
-rx:w=>['Balanço hídrico rigoroso e peso diário; diurese de 6/6h','Hipovolêmico: SF 0,9% 500 mL EV em 1 h e reavaliar; congesto: furosemida 40–80 mg EV','Suspender nefrotóxicos e ajustar todas as doses (Medicamentos → ClCr no menu)','Evitar contraste; se indispensável, SF 0,9% 1 mL/kg/h por 6–12 h antes e depois = '+c(w,0,'mL/h'),'K, Na, gasometria venosa, ureia, creatinina diários','Diálise se acidose/hipercalemia/congestão refratárias ou uremia']},
+rx:w=>['Balanço hídrico rigoroso e peso diário; diurese de 6/6h','Hipovolêmico: SF 0,9% 500 mL EV em 1 h e reavaliar; congesto: furosemida 40–80 mg EV','Suspender nefrotóxicos e ajustar todas as doses (Medicamentos → TFG no topo)','Evitar contraste; se indispensável, SF 0,9% 1 mL/kg/h por 6–12 h antes e depois = '+c(w,0,'mL/h'),'K, Na, gasometria venosa, ureia, creatinina diários','Diálise se acidose/hipercalemia/congestão refratárias ou uremia']},
 {id:'hiponaint',t:'Hiponatremia: internação',g:'Rim, eletrólitos e endócrino',
 rx:w=>['Grave sintomática: NaCl 3% (SF 0,9% 445 mL + NaCl 20% 55 mL) 150 mL EV em 20 min, até 2–3x','Hipovolêmica: SF 0,9% 500–1.000 mL EV em 4–6 h e reavaliar Na','SIADH: restrição hídrica < 800 mL/dia; ureia 15–30 g/dia VO ou sal VO','Na 6/6h nas primeiras 24 h; limite de correção 8–10 mEq/L/24 h (≤ 8 se alto risco)','Supercorreção: SG 5% 3 mL/kg = '+c(3*w,0,'mL')+' EV em 1 h ± desmopressina 2 mcg EV']},
 {id:'ketoSC',t:'Cetoacidose resolvida: transição para insulina SC',g:'Rim, eletrólitos e endócrino',
@@ -1803,7 +1815,7 @@ rx:w=>['Seguros na gestação: penicilinas, cefalosporinas, azitromicina, nitrof
 {id:'profil',t:'Profilaxias: cirurgia, endocardite e outras',g:'Uso racional e situações especiais',
 rx:w=>[`Cirúrgica: cefazolina 2 g EV (3 g se ≥ 120 kg) até 60 min antes da incisão; repetir a cada 4 h de cirurgia; suspender em ≤ 24 h. Para ${fmt(w)} kg: ${w>=120?'3 g':'2 g'}.`,'Colorretal: cefazolina + metronidazol 500 mg','Endocardite (só alto risco + procedimento dentário com manipulação gengival): amoxicilina 2 g VO 30–60 min antes (alergia: azitromicina 500 mg)','Exposição a meningococo: rifampicina 600 mg 12/12h 2 dias, ciprofloxacino 500 mg dose única ou ceftriaxona 250 mg IM','PBE secundária: norfloxacino 400 mg/dia']},
 {id:'renal',t:'Ajuste automático pela função renal',g:'Uso racional e situações especiais',kw:'ClCr TFG ajuste dose',
-html:w=>`<p>ClCr atual: <b>${S.cl===''?'não informado (preencha no menu)':S.cl+' mL/min'}</b>. A faixa correspondente fica destacada.</p>`+atbRenTable(),
+html:w=>`<p>ClCr atual: <b>${S.cl===''?'não informado (preencha no topo)':S.cl+' mL/min'}</b>. A faixa correspondente fica destacada.</p>`+atbRenTable(),
 fix:['Dose de ataque nunca é reduzida.','Betalactâmico: infusão estendida (3–4 h) no grave melhora o alvo tempo > CIM.']},
 {id:'aware',t:'Uso racional: AWaRe e time-out',g:'Uso racional e situações especiais',
 rx:w=>['Access (preferir): amoxicilina, amoxi-clav, cefalexina, cefazolina, doxiciclina, SMX-TMP, nitrofurantoína, metronidazol, clindamicina','Watch: ceftriaxona, cefepima, pip-tazo, quinolonas, macrolídeos, carbapenêmicos, vancomicina','Reserve: ceftazidima-avibactam, polimixina, linezolida, tigeciclina, cefiderocol','Time-out em 48–72 h: tem infecção? as culturas mudaram? dá para descalonar? VO? duração definida?']}
@@ -2239,7 +2251,7 @@ function table(t){return `<div class="tw"><table><tr>${t.h.map(x=>`<th>${x}</th>
 function topicBody(tp,mod){
   const w=tp.p?S.wp:S.w;let h='';
   if(tp.intro)h+=`<p>${arr(tp.intro,w)}</p>`;
-  if(tp.p)h+=`<div class="note" style="margin-top:0">Doses para <b>${fmt(S.wp)} kg</b> (peso da criança, no menu). Conferir dose máxima e apresentação disponível.</div>`;
+  if(tp.p)h+=`<div class="note" style="margin-top:0">Doses para <b>${fmt(S.wp)} kg</b> (peso da criança, no topo). Conferir dose máxima e apresentação disponível.</div>`;
   const rx=arr(tp.rx,w); if(rx.length)h+=`<div class="blk b-rx"><h4>℞ ${tp.rxT||'Prescrição'}<button class="copy" data-c>Copiar</button></h4>${list(rx,'ol')}</div>`;
   (tp.blocks||[]).forEach(b=>{const body=typeof b[1]=='function'?b[1](w):esc(b[1]);h+=`<div class="blk b-rx" style="background:var(--card)"><h4>📋 ${b[0]}<button class="copy" data-ct>Copiar</button></h4><pre class="mytxt">${body}</pre></div>`});
   const ex=arr(tp.ex,w); if(ex.length)h+=`<div class="blk b-ex"><h4>🧪 Exames a solicitar</h4>${list(ex)}</div>`;
@@ -2274,7 +2286,7 @@ function groups(items,mod,order){
 const V={};
 V.home=()=>`
  <div class="hero"><span class="tag">Offline · conteúdo revisado dez/2026</span><h1>Prescrição de Bolso</h1>
- <p>Emergência, enfermaria, UTI e pediatria. O que prescrever, dose, via, diluição, exames e receita de alta, com as doses recalculadas pelo peso informado no menu.</p></div>
+ <p>Emergência, enfermaria, UTI e pediatria. O que prescrever, dose, via, diluição, exames e receita de alta, com as doses recalculadas pelo peso informado no topo.</p></div>
  <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">🚨</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><h3 class="grp">Acesso rápido</h3><div class="chips">${[['#ps/sri','🫁 IOT adulto'],['#ped/h-iot','🧸 IOT criança'],['#ps/pcr','💔 PCR'],['#uti/vaso','💉 Vasoativas'],['#uti/sedo','😴 Sedação UTI'],['#ps/sepse','🦠 Sepse'],['#ps/anafilaxia','⚠️ Anafilaxia'],['#ps/ese','⚡ Convulsão'],['#ps/intox','☠️ Intoxicação'],['#ps/taqui','〰 Taquiarritmia'],['#ped/h-seringa','🧸 Seringa 24 mL'],['#meus/h-hv','🧸 Hidratação venosa'],['#ped/formulas','🍼 Fórmulas infantis'],['#hosp/m-iot','📋 IOT pronta'],['#aih','🧾 Procedimento + CID']].map(x=>`<a class="chip" href="${x[0]}">${x[1]}</a>`).join('')}</div><div class="grid">${MODS.slice(2).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
  <h3 class="grp">Cor da ficha (Manchester)</h3>
  <div class="chips">${Object.entries(FICHA).map(([k,v])=>`<a class="chip" href="#ps" onclick="psFilter='${k}'"><span class="dot ${v[1]}"></span>${v[0]} · ${PS.filter(t=>t.f.includes(k)).length}</a>`).join('')}</div>
@@ -2301,7 +2313,7 @@ V.ps=()=>{
   ${hi.length?`<h3 class="grp" style="font-size:.95rem;color:var(--ink)">Fichas vermelha, laranja e amarela — sala vermelha, observação e internação</h3>`+groups(hi,'ps',PS_ORDER):''}
   ${lo.length?`<h3 class="grp" style="font-size:.95rem;color:var(--ink);margin-top:30px">Fichas verde e azul — consultório do PS, alta com receita</h3>`+groups(lo,'ps',PS_ORDER):''}`;
 };
-V.enf=()=>`<h2 class="sec">Enfermaria</h2><p class="lead">Modelos de evolução e conduta, intercorrências e prescrições com diluição e tempo de infusão. Doses para <b>${fmt(S.w)} kg</b>${S.cl!==''?` e ClCr <b>${S.cl} mL/min</b>`:' — preencha o ClCr no menu para ajustar enoxaparina e antibióticos'}.</p>`+groups(ENF,'enf');
+V.enf=()=>`<h2 class="sec">Enfermaria</h2><p class="lead">Modelos de evolução e conduta, intercorrências e prescrições com diluição e tempo de infusão. Doses para <b>${fmt(S.w)} kg</b>${S.cl!==''?` e ClCr <b>${S.cl} mL/min</b>`:' — preencha o TFG no topo para ajustar enoxaparina e antibióticos'}.</p>`+groups(ENF,'enf');
 V.uti=()=>`<h2 class="sec">UTI</h2><p class="lead">Droga, apresentação, diluição, dose e vazão em mL/h para <b>${fmt(S.w)} kg</b>. Confira a diluição padrão da sua instituição.</p>`+groups(UTI,'uti');
 V.ped=()=>`<h2 class="sec">Pediatria</h2><p class="lead">Digite o peso da criança: as doses em destaque são recalculadas com o volume da apresentação e respeitando a dose máxima.</p>
  <div class="panel" style="padding:12px 16px"><span class="inline-in">Peso da criança <input type="number" id="pedW" value="${S.wp}" inputmode="decimal"> kg</span>
@@ -2320,7 +2332,7 @@ V.calc=(id)=>{
   if(id){const c=CALCS.find(x=>x.id==id);if(c)return calcPanel(c)}
   const esps=['Todas',...[...new Set(CALCS.map(c=>c.e))].sort()];
   const it=CALCS.filter(c=>(calcF.cen=='Todas'||c.tags.includes(calcF.cen))&&(calcF.esp=='Todas'||c.e==calcF.esp)&&(!calcF.q||norm(c.n+' '+c.d).includes(norm(calcF.q))));
-  return `<h2 class="sec">Calculadoras e escores</h2><p class="lead">O peso do menu entra automaticamente nos campos de peso. ${it.length} de ${CALCS.length}.</p>
+  return `<h2 class="sec">Calculadoras e escores</h2><p class="lead">O peso do topo entra automaticamente nos campos de peso. ${it.length} de ${CALCS.length}.</p>
   <div class="chips">${['Todas','PS','Enfermaria','UTI','Pediatria'].map(c=>`<button class="chip ${calcF.cen==c?'on':''}" data-cen="${c}">${c}</button>`).join('')}</div>
   <div class="chips"><select id="espSel" class="chip">${esps.map(e=>`<option ${calcF.esp==e?'selected':''}>${e}</option>`).join('')}</select><input id="calcQ" class="chip" style="cursor:text;min-width:200px" placeholder="filtrar…" value="${esc(calcF.q)}"></div>
   <div class="calc-list">${it.map(c=>`<div class="ccard" data-calc="${c.id}"><b>${c.n}</b><small>${c.d}</small><div class="tags">${c.tags.map(t=>`<span class="tg">${t}</span>`).join('')}<span class="tg" style="background:var(--acc-soft);color:var(--acc)">${c.e}</span></div></div>`).join('')}</div>`;
@@ -2426,7 +2438,7 @@ let rrT;
 function debounceRerender(focusSel){clearTimeout(rrT);rrT=setTimeout(()=>{const f=document.activeElement&&document.activeElement.id;rerender();syncInputs();if(focusSel){const n=$(focusSel);if(n&&f&&('#'+f)==focusSel){n.focus();const v=n.value;n.value='';n.value=v}}},350)}
 function setW(k,val,focusSel){const n=parseFloat(String(val).replace(',','.'));if(!(n>0))return;S[k]=Math.round(n*10)/10;save();syncInputs(focusSel);debounceRerender(focusSel)}
 function mobKey(){const k=(location.hash.slice(1)||'home').split('/')[0];return (k=='ped'||(k=='meus'&&typeof meusMode!='undefined'&&meusMode=='p'))?'wp':'w'}
-function syncInputs(skip){const l=document.querySelector('.mob-w');if(l&&l.firstChild)l.firstChild.textContent=mobKey()=='wp'?'🧸 kg ':'kg ';[['#inW','w'],['#inW2',mobKey()],['#inWP','wp'],['#inCl','cl'],['#pedW','wp'],['#medCl','cl']].forEach(([s,k])=>{const e=$(s);if(e&&s!==skip&&document.activeElement!==e)e.value=S[k]})}
+function syncInputs(skip){[['#inW','w'],['#inW2',mobKey()],['#inWP','wp'],['#inCl','cl'],['#pedW','wp'],['#medCl','cl']].forEach(([s,k])=>{const e=$(s);if(e&&s!==skip&&document.activeElement!==e)e.value=S[k]})}
 function applyTheme(){document.documentElement.dataset.theme=S.theme;document.documentElement.style.setProperty('--fs',S.fs+'px')}
 function estPeso(a,u){
   const m=u=='m'?a:a*12, y=m/12;let kg;

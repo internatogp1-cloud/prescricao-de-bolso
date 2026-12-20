@@ -1,7 +1,7 @@
 /* ================= ENFERMARIA ================= */
 // --- helpers de dose da enfermaria ---
 const clv=()=>S.cl===''?null:+S.cl;
-const clTxt=()=>clv()===null?' <small>(ClCr não informado no menu — confira a função renal)</small>':` <small>(ClCr ${clv()} mL/min)</small>`;
+const clTxt=()=>clv()===null?' <small>(ClCr não informado no topo — confira a função renal)</small>':` <small>(ClCr ${clv()} mL/min)</small>`;
 const SER=[20,40,60,80,100,120];
 function seringa(mg){return SER.find(x=>x>=mg)||120}
 function enoxProf(w){const cl=clv();
@@ -272,7 +272,7 @@ rx:w=>['Levetiracetam 500 mg (5 mL) + SF 0,9% 100 mL EV 12/12h em 15 min (ou 500
 
 /* ---- RIM, ELETRÓLITOS, ENDÓCRINO ---- */
 {id:'lraint',t:'Lesão renal aguda: internação',g:'Rim, eletrólitos e endócrino',
-rx:w=>['Balanço hídrico rigoroso e peso diário; diurese de 6/6h','Hipovolêmico: SF 0,9% 500 mL EV em 1 h e reavaliar; congesto: furosemida 40–80 mg EV','Suspender nefrotóxicos e ajustar todas as doses (Medicamentos → ClCr no menu)','Evitar contraste; se indispensável, SF 0,9% 1 mL/kg/h por 6–12 h antes e depois = '+c(w,0,'mL/h'),'K, Na, gasometria venosa, ureia, creatinina diários','Diálise se acidose/hipercalemia/congestão refratárias ou uremia']},
+rx:w=>['Balanço hídrico rigoroso e peso diário; diurese de 6/6h','Hipovolêmico: SF 0,9% 500 mL EV em 1 h e reavaliar; congesto: furosemida 40–80 mg EV','Suspender nefrotóxicos e ajustar todas as doses (Medicamentos → TFG no topo)','Evitar contraste; se indispensável, SF 0,9% 1 mL/kg/h por 6–12 h antes e depois = '+c(w,0,'mL/h'),'K, Na, gasometria venosa, ureia, creatinina diários','Diálise se acidose/hipercalemia/congestão refratárias ou uremia']},
 {id:'hiponaint',t:'Hiponatremia: internação',g:'Rim, eletrólitos e endócrino',
 rx:w=>['Grave sintomática: NaCl 3% (SF 0,9% 445 mL + NaCl 20% 55 mL) 150 mL EV em 20 min, até 2–3x','Hipovolêmica: SF 0,9% 500–1.000 mL EV em 4–6 h e reavaliar Na','SIADH: restrição hídrica < 800 mL/dia; ureia 15–30 g/dia VO ou sal VO','Na 6/6h nas primeiras 24 h; limite de correção 8–10 mEq/L/24 h (≤ 8 se alto risco)','Supercorreção: SG 5% 3 mL/kg = '+c(3*w,0,'mL')+' EV em 1 h ± desmopressina 2 mcg EV']},
 {id:'ketoSC',t:'Cetoacidose resolvida: transição para insulina SC',g:'Rim, eletrólitos e endócrino',

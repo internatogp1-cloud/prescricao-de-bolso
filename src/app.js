@@ -50,7 +50,7 @@ function table(t){return `<div class="tw"><table><tr>${t.h.map(x=>`<th>${x}</th>
 function topicBody(tp,mod){
   const w=tp.p?S.wp:S.w;let h='';
   if(tp.intro)h+=`<p>${arr(tp.intro,w)}</p>`;
-  if(tp.p)h+=`<div class="note" style="margin-top:0">Doses para <b>${fmt(S.wp)} kg</b> (peso da criança, no menu). Conferir dose máxima e apresentação disponível.</div>`;
+  if(tp.p)h+=`<div class="note" style="margin-top:0">Doses para <b>${fmt(S.wp)} kg</b> (peso da criança, no topo). Conferir dose máxima e apresentação disponível.</div>`;
   const rx=arr(tp.rx,w); if(rx.length)h+=`<div class="blk b-rx"><h4>℞ ${tp.rxT||'Prescrição'}<button class="copy" data-c>Copiar</button></h4>${list(rx,'ol')}</div>`;
   (tp.blocks||[]).forEach(b=>{const body=typeof b[1]=='function'?b[1](w):esc(b[1]);h+=`<div class="blk b-rx" style="background:var(--card)"><h4>📋 ${b[0]}<button class="copy" data-ct>Copiar</button></h4><pre class="mytxt">${body}</pre></div>`});
   const ex=arr(tp.ex,w); if(ex.length)h+=`<div class="blk b-ex"><h4>🧪 Exames a solicitar</h4>${list(ex)}</div>`;
@@ -85,7 +85,7 @@ function groups(items,mod,order){
 const V={};
 V.home=()=>`
  <div class="hero"><span class="tag">Offline · conteúdo revisado dez/2026</span><h1>Prescrição de Bolso</h1>
- <p>Emergência, enfermaria, UTI e pediatria. O que prescrever, dose, via, diluição, exames e receita de alta, com as doses recalculadas pelo peso informado no menu.</p></div>
+ <p>Emergência, enfermaria, UTI e pediatria. O que prescrever, dose, via, diluição, exames e receita de alta, com as doses recalculadas pelo peso informado no topo.</p></div>
  <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">🚨</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><h3 class="grp">Acesso rápido</h3><div class="chips">${[['#ps/sri','🫁 IOT adulto'],['#ped/h-iot','🧸 IOT criança'],['#ps/pcr','💔 PCR'],['#uti/vaso','💉 Vasoativas'],['#uti/sedo','😴 Sedação UTI'],['#ps/sepse','🦠 Sepse'],['#ps/anafilaxia','⚠️ Anafilaxia'],['#ps/ese','⚡ Convulsão'],['#ps/intox','☠️ Intoxicação'],['#ps/taqui','〰 Taquiarritmia'],['#ped/h-seringa','🧸 Seringa 24 mL'],['#meus/h-hv','🧸 Hidratação venosa'],['#ped/formulas','🍼 Fórmulas infantis'],['#hosp/m-iot','📋 IOT pronta'],['#aih','🧾 Procedimento + CID']].map(x=>`<a class="chip" href="${x[0]}">${x[1]}</a>`).join('')}</div><div class="grid">${MODS.slice(2).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
  <h3 class="grp">Cor da ficha (Manchester)</h3>
  <div class="chips">${Object.entries(FICHA).map(([k,v])=>`<a class="chip" href="#ps" onclick="psFilter='${k}'"><span class="dot ${v[1]}"></span>${v[0]} · ${PS.filter(t=>t.f.includes(k)).length}</a>`).join('')}</div>
@@ -112,7 +112,7 @@ V.ps=()=>{
   ${hi.length?`<h3 class="grp" style="font-size:.95rem;color:var(--ink)">Fichas vermelha, laranja e amarela — sala vermelha, observação e internação</h3>`+groups(hi,'ps',PS_ORDER):''}
   ${lo.length?`<h3 class="grp" style="font-size:.95rem;color:var(--ink);margin-top:30px">Fichas verde e azul — consultório do PS, alta com receita</h3>`+groups(lo,'ps',PS_ORDER):''}`;
 };
-V.enf=()=>`<h2 class="sec">Enfermaria</h2><p class="lead">Modelos de evolução e conduta, intercorrências e prescrições com diluição e tempo de infusão. Doses para <b>${fmt(S.w)} kg</b>${S.cl!==''?` e ClCr <b>${S.cl} mL/min</b>`:' — preencha o ClCr no menu para ajustar enoxaparina e antibióticos'}.</p>`+groups(ENF,'enf');
+V.enf=()=>`<h2 class="sec">Enfermaria</h2><p class="lead">Modelos de evolução e conduta, intercorrências e prescrições com diluição e tempo de infusão. Doses para <b>${fmt(S.w)} kg</b>${S.cl!==''?` e ClCr <b>${S.cl} mL/min</b>`:' — preencha o TFG no topo para ajustar enoxaparina e antibióticos'}.</p>`+groups(ENF,'enf');
 V.uti=()=>`<h2 class="sec">UTI</h2><p class="lead">Droga, apresentação, diluição, dose e vazão em mL/h para <b>${fmt(S.w)} kg</b>. Confira a diluição padrão da sua instituição.</p>`+groups(UTI,'uti');
 V.ped=()=>`<h2 class="sec">Pediatria</h2><p class="lead">Digite o peso da criança: as doses em destaque são recalculadas com o volume da apresentação e respeitando a dose máxima.</p>
  <div class="panel" style="padding:12px 16px"><span class="inline-in">Peso da criança <input type="number" id="pedW" value="${S.wp}" inputmode="decimal"> kg</span>
@@ -131,7 +131,7 @@ V.calc=(id)=>{
   if(id){const c=CALCS.find(x=>x.id==id);if(c)return calcPanel(c)}
   const esps=['Todas',...[...new Set(CALCS.map(c=>c.e))].sort()];
   const it=CALCS.filter(c=>(calcF.cen=='Todas'||c.tags.includes(calcF.cen))&&(calcF.esp=='Todas'||c.e==calcF.esp)&&(!calcF.q||norm(c.n+' '+c.d).includes(norm(calcF.q))));
-  return `<h2 class="sec">Calculadoras e escores</h2><p class="lead">O peso do menu entra automaticamente nos campos de peso. ${it.length} de ${CALCS.length}.</p>
+  return `<h2 class="sec">Calculadoras e escores</h2><p class="lead">O peso do topo entra automaticamente nos campos de peso. ${it.length} de ${CALCS.length}.</p>
   <div class="chips">${['Todas','PS','Enfermaria','UTI','Pediatria'].map(c=>`<button class="chip ${calcF.cen==c?'on':''}" data-cen="${c}">${c}</button>`).join('')}</div>
   <div class="chips"><select id="espSel" class="chip">${esps.map(e=>`<option ${calcF.esp==e?'selected':''}>${e}</option>`).join('')}</select><input id="calcQ" class="chip" style="cursor:text;min-width:200px" placeholder="filtrar…" value="${esc(calcF.q)}"></div>
   <div class="calc-list">${it.map(c=>`<div class="ccard" data-calc="${c.id}"><b>${c.n}</b><small>${c.d}</small><div class="tags">${c.tags.map(t=>`<span class="tg">${t}</span>`).join('')}<span class="tg" style="background:var(--acc-soft);color:var(--acc)">${c.e}</span></div></div>`).join('')}</div>`;
@@ -237,7 +237,7 @@ let rrT;
 function debounceRerender(focusSel){clearTimeout(rrT);rrT=setTimeout(()=>{const f=document.activeElement&&document.activeElement.id;rerender();syncInputs();if(focusSel){const n=$(focusSel);if(n&&f&&('#'+f)==focusSel){n.focus();const v=n.value;n.value='';n.value=v}}},350)}
 function setW(k,val,focusSel){const n=parseFloat(String(val).replace(',','.'));if(!(n>0))return;S[k]=Math.round(n*10)/10;save();syncInputs(focusSel);debounceRerender(focusSel)}
 function mobKey(){const k=(location.hash.slice(1)||'home').split('/')[0];return (k=='ped'||(k=='meus'&&typeof meusMode!='undefined'&&meusMode=='p'))?'wp':'w'}
-function syncInputs(skip){const l=document.querySelector('.mob-w');if(l&&l.firstChild)l.firstChild.textContent=mobKey()=='wp'?'🧸 kg ':'kg ';[['#inW','w'],['#inW2',mobKey()],['#inWP','wp'],['#inCl','cl'],['#pedW','wp'],['#medCl','cl']].forEach(([s,k])=>{const e=$(s);if(e&&s!==skip&&document.activeElement!==e)e.value=S[k]})}
+function syncInputs(skip){[['#inW','w'],['#inW2',mobKey()],['#inWP','wp'],['#inCl','cl'],['#pedW','wp'],['#medCl','cl']].forEach(([s,k])=>{const e=$(s);if(e&&s!==skip&&document.activeElement!==e)e.value=S[k]})}
 function applyTheme(){document.documentElement.dataset.theme=S.theme;document.documentElement.style.setProperty('--fs',S.fs+'px')}
 function estPeso(a,u){
   const m=u=='m'?a:a*12, y=m/12;let kg;

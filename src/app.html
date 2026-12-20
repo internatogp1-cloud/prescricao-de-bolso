@@ -55,6 +55,13 @@ button,input,select{font:inherit;color:inherit}
 .sres a:hover,.sres a.hl{background:var(--pri-soft)}
 .sres small{color:var(--mut)}
 .mob-w{display:none}
+.qbar{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+.qi{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 9px;font-size:.82rem;color:var(--mut);box-shadow:var(--sh);white-space:nowrap;cursor:text}
+.qi input{width:46px;border:0;background:transparent;text-align:right;font-weight:700;font-size:.95rem;color:var(--pri);padding:2px 0}
+[data-theme=dark] .qi input{color:#7fd3e3}
+.qi input:focus{outline:2px solid var(--pri);outline-offset:2px;border-radius:6px}
+.qb{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 11px;cursor:pointer;font-weight:700;color:var(--ink);box-shadow:var(--sh)}
+
 /* hero */
 .hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:22px;padding:26px 30px;margin-bottom:18px;position:relative;overflow:hidden}
 [data-theme=dark] .hero{background:linear-gradient(135deg,#0c3a46,#14546a)}
@@ -195,8 +202,14 @@ tr.hit td{background:#fff3a3 !important;color:#3d2e00}
   .menu-btn{display:block}
   .main{padding:10px 14px 80px}
   .hero{padding:20px}.hero h1{font-size:1.5rem}
-  .mob-w{display:flex;gap:6px;align-items:center;font-size:.8rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 8px}
-  .mob-w input{width:46px;border:0;background:transparent;text-align:right}
+  .topbar{flex-wrap:wrap;row-gap:8px}
+  .search{flex:1 1 calc(100% - 60px)}
+  .qbar{width:100%;gap:5px}
+  .qi{padding:5px 7px;flex:1 1 0;min-width:0;gap:3px}
+  .qi input{width:100%;min-width:0}
+  .qi span{font-size:.7rem}
+  .qi.tfg span{display:none}
+  .qb{padding:6px 9px;flex:0 0 auto}
 }
 @media print{
   .side,.topbar,.star,.copy,.toast,.addrx{display:none !important}
@@ -211,19 +224,18 @@ tr.hit td{background:#fff3a3 !important;color:#3d2e00}
 <aside class="side" id="side">
   <div class="brand"><div class="logo">℞</div><div>Prescrição de Bolso<small>funciona sem internet</small></div></div>
   <nav class="nav" id="nav"></nav>
-  <div class="side-box">
-    <label class="pill-in">Peso adulto <span><input id="inW" type="number" inputmode="decimal" min="1" max="350"> kg</span></label>
-    <label class="pill-in">Peso criança <span><input id="inWP" type="number" inputmode="decimal" min="0.5" max="120"> kg</span></label>
-    <label class="pill-in">ClCr / TFG <span><input id="inCl" type="number" inputmode="decimal" min="0" max="200" placeholder="—"> mL/min</span></label>
-    <button class="side-btn" id="btnTheme">◐ Tema claro/escuro</button>
-    <button class="side-btn" id="btnFont">Aa Tamanho da letra</button>
-  </div>
 </aside>
 <main class="main">
   <div class="topbar">
     <button class="menu-btn" id="menuBtn" aria-label="menu">☰</button>
     <div class="search"><span class="mag">🔍</span><input id="q" placeholder="Buscar tema, medicamento ou calculadora…" autocomplete="off"><div class="sres" id="sres"></div></div>
-    <label class="mob-w">kg <input id="inW2" type="number" inputmode="decimal"></label>
+    <div class="qbar">
+      <label class="qi" title="Peso do adulto">🧍<input id="inW" type="number" inputmode="decimal" min="1" max="350" aria-label="Peso adulto"><span>kg</span></label>
+      <label class="qi" title="Peso da criança">🧸<input id="inWP" type="number" inputmode="decimal" min="0.5" max="120" aria-label="Peso criança"><span>kg</span></label>
+      <label class="qi tfg" title="ClCr / TFG (mL/min)">TFG<input id="inCl" type="number" inputmode="decimal" min="0" max="200" placeholder="—" aria-label="TFG"><span>mL/min</span></label>
+      <button class="qb" id="btnTheme" title="Tema claro/escuro">🌓</button>
+      <button class="qb" id="btnFont" title="Tamanho da letra">Aa</button>
+    </div>
   </div>
   <div id="view"></div>
 </main>
