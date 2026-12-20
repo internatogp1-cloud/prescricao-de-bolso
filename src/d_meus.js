@@ -321,7 +321,7 @@ HB // HT  // LEUCO  ( BAS 0% / SEG % / LINF % / MON %) // PLAQUETAS  // PCR
 
 >> CHAMADO PACIENTE 3X E NÃO COMPARECEU EM CONSULTÓRIO`],
 ['Assinatura',w=>T(`§nome§
-CRM §crm§`,{nome:esc(S.medico||'(preencha seu nome em Montar receita)'),crm:esc(S.crm||'')})]]},
+CRM §crm§`,{nome:esc(S.medico||'(preencha seu nome e CRM abaixo)'),crm:esc(S.crm||'')})]]},
 
 {id:'p-ivas',t:'IVAS / gripe',g:'Receitas — criança',p:1,blocks:[
 ['Receita',w=>T(`USO ORAL

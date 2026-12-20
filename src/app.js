@@ -9,24 +9,23 @@ const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.tex
 
 // ===== Módulos =====
 const MODS=[
- {k:'home',n:'Início',ic:'⌂'},
+ {k:'home',n:'Início',ic:'🏠'},
+ {k:'salvos',n:'Salvos',ic:'⭐',d:'Os temas que você marcou com estrela.'},
  {k:'sala',n:'Sala vermelha',ic:'🚨',d:'Doses de emergência já calculadas pelo peso, adulto e criança, com diluição.',h:'Plantão'},
- {k:'pcr',n:'Cronômetro de PCR',ic:'⏱',d:'Ciclos de 2 min, adrenalina 3–5 min, choques e evolução pronta para copiar.'},
+ {k:'pcr',n:'Cronômetro de PCR',ic:'⏱️',d:'Ciclos de 2 min, adrenalina 3–5 min, choques e evolução pronta para copiar.'},
  {k:'ps',n:'Emergência',ic:'⚡',d:'Por cor de ficha: conduta, prescrição, exames, fluxograma e receita de alta.'},
  {k:'hosp',n:'Prescrições prontas',ic:'🏥',d:'Formato "1 amp + X mL AD": medicação rápida, internação, obstetrícia e receitas.'},
  {k:'meus',n:'Meus textos',ic:'📋',d:'Anamnese, evolução, condutas e receitas para copiar (adulto e criança).'},
  {k:'aih',n:'Procedimentos + CID',ic:'🧾',d:'Código do procedimento e CID compatíveis para a AIH, com busca e copiar.'},
- {k:'enf',n:'Enfermaria',ic:'🛏',d:'Evoluções, intercorrências e prescrição de internação com diluições.',h:'Internação'},
- {k:'uti',n:'UTI',ic:'❤',d:'Drogas vasoativas e sedação em mL/h, ventilação, choque e checklist diário.'},
+ {k:'enf',n:'Enfermaria',ic:'🛏️',d:'Evoluções, intercorrências e prescrição de internação com diluições.',h:'Internação'},
+ {k:'uti',n:'UTI',ic:'❤️',d:'Drogas vasoativas e sedação em mL/h, ventilação, choque e checklist diário.'},
  {k:'ped',n:'Pediatria',ic:'🧸',d:'Doses pelo peso em mg e mL: emergência, sedação, antibióticos, lactente e fórmulas.',h:'Pediatria'},
  {k:'atb',n:'Antimicrobianos',ic:'🦠',d:'Espectro, empírico por síndrome, multirresistentes e ajuste renal.',h:'Consulta rápida'},
  {k:'med',n:'Medicamentos',ic:'💊',d:'A–Z: dose EV com preparo, receita VO e ajuste pela TFG.'},
- {k:'ecg',n:'ECG na prática',ic:'〰',d:'Conferir o exame, ler em 7 passos, supra e equivalentes, arritmias com conduta.'},
- {k:'calc',n:'Calculadoras',ic:'∑',d:'Escores e fórmulas com busca e filtro por cenário.'},
- {k:'receita',n:'Montar receita',ic:'📝',d:'Junte itens de vários temas numa receita para copiar ou imprimir.',h:'Ferramentas'},
- {k:'fund',n:'Fundamentos',ic:'📐',d:'Estrutura da prescrição, receituário, soluções, gotejamento e conversões.'},
- {k:'notas',n:'Erros anotados',ic:'⚑',d:'O que você marcou como errado ou faltando nos temas.'},
- {k:'salvos',n:'Salvos',ic:'★',d:'Os temas que você marcou com estrela.'}
+ {k:'ecg',n:'ECG na prática',ic:'📈',d:'Conferir o exame, ler em 7 passos, supra e equivalentes, arritmias com conduta.'},
+ {k:'calc',n:'Calculadoras',ic:'🧮',d:'Escores e fórmulas com busca e filtro por cenário.'},
+ {k:'fund',n:'Fundamentos',ic:'📐',h:'Ferramentas',d:'Estrutura da prescrição, receituário, soluções, gotejamento e conversões.'},
+ {k:'notas',n:'Erros anotados',ic:'🚩',d:'O que você marcou como errado ou faltando nos temas.'}
 ];
 const TOPICMODS={meus:()=>MEUS,hosp:()=>HOSP,ecg:()=>ECG,ps:()=>PS,enf:()=>ENF,uti:()=>UTI,ped:()=>PED,atb:()=>ATB,fund:()=>FUND};
 const FICHA={v:['Vermelha','d-v'],l:['Laranja','d-l'],a:['Amarela','d-a'],vd:['Verde','d-vd'],az:['Azul','d-az']};
@@ -59,7 +58,7 @@ function topicBody(tp,mod){
   if(tp.html)h+=arr(tp.html,w);
   if(tp.tab)h+=table(arr(tp.tab,w));
   if(tp.fl)h+=`<div class="blk" style="background:var(--bg)"><h4>➜ Fluxograma</h4>${flow(arr(tp.fl,w))}</div>`;
-  const alta=arr(tp.alta,w); if(alta.length)h+=`<div class="blk b-ok"><h4>🏠 Receita para casa<button class="copy" data-rxall>＋ tudo na receita</button><button class="copy" data-c style="margin-left:6px">Copiar</button></h4><ol>${alta.map(i=>`<li>${i} <button class="addrx" data-rx title="Adicionar à receita">＋</button></li>`).join('')}</ol></div>`;
+  const alta=arr(tp.alta,w); if(alta.length)h+=`<div class="blk b-ok"><h4>🏠 Receita para casa<button class="copy" data-c>Copiar</button></h4><ol>${alta.map(i=>`<li>${i}</li>`).join('')}</ol></div>`;
   const fix=arr(tp.fix,w); if(fix.length)h+=`<div class="blk b-fx"><h4>📌 Para fixar</h4>${list(fix)}</div>`;
   const al=arr(tp.al,w); if(al.length)h+=`<div class="blk b-al"><h4>🚨 Não deixar passar</h4>${list(al)}</div>`;
   h+=topicFoot(tp,mod);
@@ -88,7 +87,7 @@ const V={};
 V.home=()=>`
  <div class="hero"><span class="tag">Offline · conteúdo revisado dez/2026</span><h1>Prescrição de Bolso</h1>
  <p>Emergência, enfermaria, UTI e pediatria. O que prescrever, dose, via, diluição, exames e receita de alta, com as doses recalculadas pelo peso informado no topo.</p></div>
- <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">🚨</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><h3 class="grp">Acesso rápido</h3><div class="chips">${[['#pcr','⏱ Cronômetro de PCR'],['#ps/sri','🫁 IOT adulto'],['#ped/h-iot','🧸 IOT criança'],['#ps/pcr','💔 PCR'],['#uti/vaso','💉 Vasoativas'],['#uti/sedo','😴 Sedação UTI'],['#ps/sepse','🦠 Sepse'],['#ps/anafilaxia','⚠️ Anafilaxia'],['#ps/ese','⚡ Convulsão'],['#ps/intox','☠️ Intoxicação'],['#ps/taqui','〰 Taquiarritmia'],['#ped/h-seringa','🧸 Seringa 24 mL'],['#meus/h-hv','🧸 Hidratação venosa'],['#ped/formulas','🍼 Fórmulas infantis'],['#hosp/m-iot','📋 IOT pronta'],['#aih','🧾 Procedimento + CID']].map(x=>`<a class="chip" href="${x[0]}">${x[1]}</a>`).join('')}</div><div class="grid">${MODS.slice(2).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
+ <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">🚨</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><h3 class="grp">Acesso rápido</h3><div class="chips">${[['#pcr','⏱️ Cronômetro de PCR'],['#ps/sri','🫁 IOT adulto'],['#ped/h-iot','🧸 IOT criança'],['#ps/pcr','💔 PCR'],['#uti/vaso','💉 Vasoativas'],['#uti/sedo','😴 Sedação UTI'],['#ps/sepse','🦠 Sepse'],['#ps/anafilaxia','⚠️ Anafilaxia'],['#ps/ese','⚡ Convulsão'],['#ps/intox','☠️ Intoxicação'],['#ps/taqui','📈 Taquiarritmia'],['#ped/h-seringa','🧸 Seringa 24 mL'],['#meus/h-hv','🧸 Hidratação venosa'],['#ped/formulas','🍼 Fórmulas infantis'],['#hosp/m-iot','📋 IOT pronta'],['#aih','🧾 Procedimento + CID']].map(x=>`<a class="chip" href="${x[0]}">${x[1]}</a>`).join('')}</div><div class="grid">${MODS.filter(m=>!['home','salvos','sala'].includes(m.k)).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
  <h3 class="grp">Cor da ficha (Manchester)</h3>
  <div class="chips">${Object.entries(FICHA).map(([k,v])=>`<a class="chip" href="#ps" onclick="psFilter='${k}'"><span class="dot ${v[1]}"></span>${v[0]} · ${PS.filter(t=>t.f.includes(k)).length}</a>`).join('')}</div>
  <div class="note"><b>Uso responsável.</b> Material de apoio para médicos. Não substitui julgamento clínico, protocolo institucional nem bula. Doses de adulto com função renal e hepática normais, salvo indicação. Conferir alergias, gestação, interações, apresentação disponível no hospital e ajuste renal antes de prescrever.</div>
@@ -179,7 +178,7 @@ function medHTML(m){
   else ren=m.r||'Sem ajuste.';
   return `<details class="topic"><summary><span class="arr">▸</span><span class="t">${m.n} <span class="med-cls">· ${m.c}</span></span></summary><div class="tb">
   ${m.ev?`<div class="blk b-rx"><h4>💉 EV / IM / SC</h4>${arr(m.ev,S.w)}</div>`:''}
-  ${m.vo?`<div class="blk b-ok"><h4>🏠 VO / receita<button class="copy" data-rxmed="${esc(m.n)}">＋ Adicionar à receita</button></h4>${arr(m.vo,S.w)}</div>`:''}
+  ${m.vo?`<div class="blk b-ok"><h4>🏠 VO / receita<button class="copy" data-cb>Copiar</button></h4>${arr(m.vo,S.w)}</div>`:''}
   <div class="blk b-ex"><h4>🩺 Ajuste renal</h4>${ren}</div>
   ${m.o?`<div class="blk b-fx"><h4>📌 Atenção</h4>${m.o}</div>`:''}</div></details>`;
 }

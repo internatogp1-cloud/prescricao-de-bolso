@@ -12,6 +12,7 @@ input.blank:focus{outline:2px solid var(--acc,#2563eb);background:var(--card)}
 .mnew label{font-size:.8rem;font-weight:600}
 .sxsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:8px;vertical-align:middle}
 .sxsw button{border:0;background:transparent;padding:6px 12px;cursor:pointer;font:inherit;font-size:.82rem;color:inherit;min-height:34px}
+.mfil{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;margin:10px 0 4px}
 .sxsw button.on{background:var(--acc,#2563eb);color:#fff}
 </style>`);
 
@@ -228,12 +229,39 @@ document.addEventListener('click',e=>{const t=e.target,blk=t.closest&&t.closest(
   const o={id:'c'+Date.now().toString(36),t:ti,g:document.getElementById('mnG').value.trim()||'Meus modelos',txt:tx,m:meusMode};S.mc.push(o);MEUS.push(mcTopic(o));save();toast('Texto criado');if(typeof IDX!='undefined'&&typeof buildIdx=='function')buildIdx();rerender();return}
 });
 
+
+/* ---------- organização por sistema ---------- */
+const MGRP={
+ 'Respiratório e ORL':['r-sinusite','r-pneumonia','r-gripe','r-cerume','p-ivas','p-laringite','p-asma','p-pneumonia','p-amigdalite','p-otite'],
+ 'Dor e neurologia':['r-cefaleia','r-lombalgia','r-idoso','r-tontura','r-bell'],
+ 'Gastro':['r-drge','r-geca','r-hemorroida','p-geca','p-constip','p-colica'],
+ 'Urinário e gineco':['r-cistite','r-colica','r-sut','p-itu'],
+ 'Pele e feridas':['r-queim','r-sutura','r-mordedura','r-celulite','r-zoster','r-pele','p-impetigo','p-escabiose','p-derm','p-mbp'],
+ 'Olho, boca e alergia':['r-conj','r-aftas','r-alergia','p-conj','p-alergia'],
+ 'Cardio, reumato e saúde mental':['r-has','r-gota','r-ansiedade'],
+ 'Infecções':['p-dengue'],
+ 'Doses e sintomáticos':['p-sint','p-outros']};
+Object.entries(MGRP).forEach(([g,ids])=>ids.forEach(id=>{const t=MEUS.find(x=>x.id==id);if(t)t.g=g}));
+const MORD_A=['Prontuário — adulto','Respiratório e ORL','Dor e neurologia','Gastro','Urinário e gineco','Pele e feridas','Olho, boca e alergia','Cardio, reumato e saúde mental'];
+const MORD_P=['Prontuário — criança','Respiratório e ORL','Gastro','Urinário e gineco','Pele e feridas','Olho, boca e alergia','Infecções','Doses e sintomáticos','No hospital — criança'];
+function meusSorted(it){const ord=meusMode=='a'?MORD_A:MORD_P;const pro=t=>/^Prontu/.test(t.g);
+ return it.slice().sort((a,b)=>{const ia=ord.indexOf(a.g),ib=ord.indexOf(b.g);const A=ia<0?99:ia,B=ib<0?99:ib;if(A!=B)return A-B;if(pro(a))return 0;return a.t.localeCompare(b.t,'pt')})}
+document.addEventListener('input',e=>{if(e.target.id!='mFil')return;const q=norm(e.target.value.trim());const v=document.getElementById('view')||document;
+ v.querySelectorAll('details.topic[data-k^="meus:"]').forEach(d=>{const tp=MEUS.find(x=>'meus:'+x.id==d.dataset.k);const hay=norm(tp.t+' '+(tp.kw||'')+' '+(tp.blocks||[]).map(b=>b[0]).join(' '));d.hidden=!!q&&!q.split(/\s+/).every(w=>hay.includes(w))});
+ v.querySelectorAll('h3.grp').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&n.tagName!='H3'){if(n.matches('details.topic')&&!n.hidden)any=true;n=n.nextElementSibling}h.hidden=!any})});
+/* assinatura (antes ficava em Montar receita) */
+{const ev=MEUS.find(x=>x.id=='p-evol');if(ev)ev.html=()=>`<div class="blk"><h4>✍️ Sua assinatura</h4><div class="inline-in">Nome <input id="sigN" value="${esc(S.medico||'')}" style="width:200px"> CRM <input id="sigC" value="${esc(S.crm||'')}" style="width:110px"></div><small>Fica salvo só neste aparelho e entra no bloco "Assinatura" acima.</small></div>`}
+document.addEventListener('change',e=>{if(e.target.id=='sigN'||e.target.id=='sigC'){S.medico=document.getElementById('sigN').value;S.crm=document.getElementById('sigC').value;save();toast('Assinatura salva');const d=e.target.closest('.tb');const tp=MEUS.find(x=>x.id=='p-evol');if(d&&tp)d.innerHTML=meusBody(tp)}});
+/* copiar bloco inteiro (texto) */
+document.addEventListener('click',e=>{const t=e.target;if(!t.matches('[data-cb]'))return;const b=t.closest('.blk').cloneNode(true);b.querySelector('h4').remove();const txt=b.innerText.trim();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copiado'),()=>{})});
+
 /* ---------- tela ---------- */
 V.meus=(id)=>{if(id){const t0=MEUS.find(x=>x.id==id);if(t0)meusMode=t0.p?'p':'a'}
  const it=MEUS.filter(t=>meusMode=='a'?t.a:t.p);
  const fav=it.filter(t=>S.favs.includes('meus:'+t.id)),rest=it.filter(t=>!S.favs.includes('meus:'+t.id));
  const gl=[...new Set(it.map(t=>t.g)),'Meus modelos'];
  return `<h2 class="sec">Meus textos</h2><p class="lead">Seus textos do dia a dia, com botão de copiar. Os campos <input class="blank" size="4" placeholder="…" disabled> você preenche antes de copiar; o ✎ edita e salva a sua versão neste aparelho. Toque na ☆ para subir um texto para o topo.</p>
- <div class="chips"><button class="chip ${meusMode=='a'?'on':''}" data-meus="a">Adulto · ${MEUS.filter(t=>t.a).length}</button><button class="chip ${meusMode=='p'?'on':''}" data-meus="p">Criança · ${MEUS.filter(t=>t.p).length}</button>${meusMode=='p'?`<span class="inline-in" style="margin-left:8px">Peso da criança <input type="number" id="pedW" value="${S.wp}" inputmode="decimal"> kg</span>`:`<span class="sxsw"><button data-msx="f" class="${S.sx=='f'?'on':''}">Paciente ♀</button><button data-msx="m" class="${S.sx=='m'?'on':''}">♂</button></span>`}<button class="chip" data-mnew>＋ Novo texto</button></div>
+ <div class="chips"><button class="chip ${meusMode=='a'?'on':''}" data-meus="a">Adulto · ${MEUS.filter(t=>t.a).length}</button><button class="chip ${meusMode=='p'?'on':''}" data-meus="p">Criança · ${MEUS.filter(t=>t.p).length}</button>${meusMode=='p'?`<span class="inline-in" style="margin-left:8px">Doses pelo peso 🧸 do topo: <b>${fmt(S.wp)} kg</b></span>`:`<span class="sxsw"><button data-msx="f" class="${S.sx=='f'?'on':''}">Paciente ♀</button><button data-msx="m" class="${S.sx=='m'?'on':''}">♂</button></span>`}<button class="chip" data-mnew>＋ Novo texto</button></div>
  <div class="mnew" id="mnewF" hidden><label>Título</label><input id="mnT" placeholder="Ex.: Dor abdominal inespecífica"><label>Grupo</label><input id="mnG" list="mnGl" value="Meus modelos"><datalist id="mnGl">${gl.map(g=>`<option value="${esc(g)}">`).join('')}</datalist><label>Texto (use ____ para os campos a preencher)</label><textarea id="mnX" class="medit"></textarea><div class="mtools"><button class="copy" data-mnsave>Salvar texto</button></div></div>`
- +(fav.length?`<h3 class="grp">⭐ Favoritos</h3>`+fav.map(t=>topicHTML(t,'meus')).join(''):'')+groups(rest,'meus')};
+ +`<input id="mFil" class="mfil" placeholder="🔎 Filtrar textos (ex.: otite, atestado, dor)" autocomplete="off">`+(fav.length?`<h3 class="grp">⭐ Favoritos</h3>`+fav.map(t=>topicHTML(t,'meus')).join(''):'')+groups(meusSorted(rest),'meus')};
+V.receita=()=>{setTimeout(()=>{location.hash='#home'},0);return ''};
