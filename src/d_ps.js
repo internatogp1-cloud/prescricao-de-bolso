@@ -52,7 +52,7 @@ ex:['Hemograma, PCR, função renal, eletrólitos, lipase, função hepática, u
 al:['Dor desproporcional ao exame = isquemia mesentérica.','Idoso com "cólica renal" pela 1ª vez: excluir aneurisma de aorta.','Mulher em idade fértil + dor + instabilidade = ectópica rota até prova em contrário.']},
 
 /* ================= VIA AÉREA ================= */
-{id:'sri',t:'Sequência rápida de intubação',g:'Via aérea',f:['v'],kw:'IOT intubação etomidato cetamina rocurônio succinilcolina',
+{id:'sri',t:'Sequência rápida de intubação (IOT)',g:'Via aérea',f:['v'],kw:'IOT intubação etomidato cetamina rocurônio succinilcolina',
 rx:w=>[
  `Pré-oxigenação 3–5 min: máscara com reservatório + cateter nasal 15 L/min (ou VNI/CNAF); cabeceira 20–30°.`,
  `Otimizar hemodinâmica antes: volume e/ou noradrenalina em bomba já instalada se PAS < 90 ou índice de choque > 0,9.`,

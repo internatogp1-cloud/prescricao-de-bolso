@@ -61,6 +61,21 @@ button,input,select{font:inherit;color:inherit}
 .sres a:hover,.sres a.hl{background:var(--pri-soft)}
 .sres small{color:var(--mut)}
 .mob-w{display:none}
+.tfoot{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:.75rem;color:var(--mut)}
+.notebox{margin-top:8px;display:flex;flex-direction:column;gap:6px}.notebox textarea{border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:9px;padding:8px;font:inherit;min-height:70px}
+.updbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--pri);color:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:80;cursor:pointer;font-weight:600}
+.pcr-big{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.pcr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.pcr-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.pcr-card small{display:block;color:var(--mut);margin-bottom:4px}
+.pcr-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.pcr-btns button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:14px 10px;font-weight:700;font-size:.95rem;cursor:pointer;min-height:54px}
+.pcr-btns button.go{background:#b42318;color:#fff;border-color:#b42318}
+.pcr-btns button.ok{background:#157f3b;color:#fff;border-color:#157f3b}
+.warn{color:#b54708}.alarm{color:#b42318;animation:blink 1s infinite}@keyframes blink{50%{opacity:.35}}
+.pcr-log{font-size:.88rem;max-height:260px;overflow:auto}.pcr-log div{padding:4px 0;border-bottom:1px solid var(--line)}
+@media (max-width:900px){.copy{min-height:34px;padding:6px 11px;font-size:.8rem}.chip{min-height:36px}details.topic>summary{padding:14px 14px;min-height:52px}.addrx{min-width:34px;min-height:34px}}
+
 .qbar{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
 .qi{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 9px;font-size:.82rem;color:var(--mut);box-shadow:var(--sh);white-space:nowrap;cursor:text}
 .qi input{width:46px;border:0;background:transparent;text-align:right;font-weight:700;font-size:.95rem;color:var(--pri);padding:2px 0}
@@ -655,7 +670,7 @@ ex:['Hemograma, PCR, função renal, eletrólitos, lipase, função hepática, u
 al:['Dor desproporcional ao exame = isquemia mesentérica.','Idoso com "cólica renal" pela 1ª vez: excluir aneurisma de aorta.','Mulher em idade fértil + dor + instabilidade = ectópica rota até prova em contrário.']},
 
 /* ================= VIA AÉREA ================= */
-{id:'sri',t:'Sequência rápida de intubação',g:'Via aérea',f:['v'],kw:'IOT intubação etomidato cetamina rocurônio succinilcolina',
+{id:'sri',t:'Sequência rápida de intubação (IOT)',g:'Via aérea',f:['v'],kw:'IOT intubação etomidato cetamina rocurônio succinilcolina',
 rx:w=>[
  `Pré-oxigenação 3–5 min: máscara com reservatório + cateter nasal 15 L/min (ou VNI/CNAF); cabeceira 20–30°.`,
  `Otimizar hemodinâmica antes: volume e/ou noradrenalina em bomba já instalada se PAS < 90 ou índice de choque > 0,9.`,
@@ -1155,6 +1170,161 @@ rx:w=>['Excluir causa orgânica conforme o quadro: ECG, glicemia capilar, SatO�
  'Recorrente: iniciar ISRS (sertralina 25 mg por 7 dias, depois 50 mg/dia) e encaminhar ao CAPS/psiquiatria/psicoterapia. Benzodiazepínico só por poucos dias.',
  'Ideação suicida: avaliar risco e não dar alta sem avaliação psiquiátrica.'],
 alta:['Sertralina 50 mg ---- 1 cp VO pela manhã (começar com meio cp por 7 dias)','Encaminhamento para CAPS/psiquiatria e psicoterapia','Orientar técnica de respiração e retornar se dor no peito, falta de ar persistente ou pensamentos de se machucar']}
+);
+
+/* ================= EMERGÊNCIA: gestante com queixa clínica, procedimentos, ortopedia ================= */
+PS_ORDER.splice(PS_ORDER.indexOf('Dor e locomotor')+1,0,'Gestante com queixa clínica','Procedimentos');
+PS.push(
+/* ---------- GESTANTE ---------- */
+{id:'gest-meds',t:'Gestante: quais remédios usar e quais evitar',g:'Gestante com queixa clínica',f:['l','a','vd','az'],kw:'gestante gravidez grávida medicamentos seguros contraindicados categoria lactação amamentação',
+tab:{h:['Situação','Pode usar','Evitar'],r:[
+ ['Dor e febre','<b>Paracetamol</b> 500–1.000 mg 6/6h (1ª escolha, máx. 4 g/dia). Dipirona: dose pontual no 2º trimestre. Opioide (tramadol, morfina) por curto período','<b>AINE</b> (ibuprofeno, diclofenaco, cetoprofeno) a partir de 20 semanas: oligoâmnio e fechamento do canal arterial. Dipirona e AINE no 3º trimestre'],
+ ['Náusea e vômitos','Dimenidrinato + piridoxina; doxilamina + piridoxina; metoclopramida 10 mg; prometazina; ondansetrona 4–8 mg (preferir após o 1º trimestre ou se falha)','—'],
+ ['Pirose / DRGE','Antiácido (hidróxido de alumínio + magnésio), omeprazol 20–40 mg','Bicarbonato de sódio de uso contínuo'],
+ ['Antibióticos','<b>Penicilinas, amoxicilina-clavulanato, cefalosporinas</b>, azitromicina, clindamicina, fosfomicina, nitrofurantoína (evitar &gt; 36 sem), metronidazol, gentamicina se pielonefrite grave','<b>Quinolonas, tetraciclinas/doxiciclina</b>, sulfametoxazol-trimetoprima (1º trimestre e termo), claritromicina, aminoglicosídeo de rotina'],
+ ['Antivirais / antifúngicos','Oseltamivir (toda gestante com síndrome gripal), aciclovir, nistatina e clotrimazol/miconazol vaginal','Fluconazol oral em dose alta/prolongada, antifúngico oral de rotina'],
+ ['Pressão alta','<b>Metildopa</b>, <b>nifedipina</b>, hidralazina, labetalol','<b>IECA, BRA</b> (fetotóxicos), atenolol, diurético de rotina'],
+ ['Asma / DPOC','Todos os inalatórios (salbutamol, ipratrópio, budesonida, formoterol), prednisona, sulfato de magnésio — tratar a crise igual à não gestante','Deixar de tratar (hipoxemia é o maior risco ao feto)'],
+ ['Alergia / anafilaxia','Loratadina, cetirizina, dexclorfeniramina, prednisona; anafilaxia: adrenalina IM normal','—'],
+ ['Anticoagulação','<b>Enoxaparina</b> (profilática 40 mg/dia; plena 1 mg/kg 12/12h), heparina não fracionada','<b>Varfarina</b> (embriopatia), rivaroxabana, apixabana, dabigatrana'],
+ ['Convulsão','&gt; 20 semanas ou puerpério: tratar como eclâmpsia → sulfato de magnésio. Epilepsia: benzodiazepínico na crise, levetiracetam, lamotrigina','Valproato, fenitoína como 1ª opção na gestante'],
+ ['Diabetes / tireoide','Insulina; metformina em casos selecionados. Hipotireoidismo: levotiroxina. Hipertireoidismo: propiltiouracil no 1º tri, metimazol depois','Glibenclamida, outros antidiabéticos orais'],
+ ['Psiquiatria / agitação','Haloperidol; benzodiazepínico em dose única; sertralina para manutenção','Valproato, lítio sem acompanhamento'],
+ ['Tosse e resfriado','Lavagem nasal com SF, mel, paracetamol','Descongestionante oral (fenilefrina, pseudoefedrina) no 1º trimestre, codeína prolongada'],
+ ['Vacinas e soros','dT/dTpa, influenza, COVID, hepatite B, vacina e soro antirrábicos, imunoglobulina antitetânica','Vacinas de vírus vivo (tríplice viral, febre amarela salvo risco alto, varicela)'],
+ ['Exames','USG, RM sem gadolínio, RX e TC quando necessários (dose fetal baixa; proteger o abdome), contraste iodado','Não negar exame que muda conduta na mãe']]},
+fix:['Regra prática: use o que tem mais tempo de uso na gestação, na menor dose e pelo menor tempo; trate bem a mãe — febre, hipóxia e dor não tratadas fazem mal ao feto.','Amamentando: a maioria é compatível (paracetamol, ibuprofeno, dipirona, amoxicilina, cefalosporinas, azitromicina, enoxaparina, prednisona, loratadina, omeprazol, metildopa, nifedipina, enalapril). Consulte e-lactancia.org na dúvida.'],
+src:'FEBRASGO; Ministério da Saúde — Manual de Gestação de Alto Risco.'},
+
+{id:'gest-queixas',t:'Gestante: queixas clínicas comuns no PS',g:'Gestante com queixa clínica',f:['l','a','vd'],kw:'gestante gravidez itu bacteriúria pielonefrite hiperêmese cefaleia dengue gripe dor abdominal',
+rx:w=>['<b>Encaminhar ao obstetra / maternidade se:</b> sangramento vaginal, perda de líquido, contrações regulares, redução dos movimentos fetais, PA ≥ 140/90 após 20 semanas, cefaleia com escotomas ou dor epigástrica (pré-eclâmpsia), convulsão, febre com dor uterina, trauma abdominal.',
+ '<b>Náuseas / hiperêmese:</b> SF 0,9% ou RL 1.000 mL EV + tiamina 100 mg EV antes de glicose (se vômitos há &gt; 3 semanas) + metoclopramida 10 mg EV ou dimenidrinato 30 mg EV; ondansetrona 8 mg se falha. Corrigir K. Cetonúria 3+, perda de peso ou distúrbio eletrolítico: internar.',
+ '<b>Bacteriúria assintomática e cistite (sempre tratar):</b> cefalexina 500 mg VO 6/6h por 7 dias ou nitrofurantoína 100 mg 6/6h por 5–7 dias (não &gt; 36 sem) ou fosfomicina 3 g dose única ou amoxicilina-clavulanato 500/125 8/8h. Urocultura de controle 1–2 semanas após.',
+ '<b>Pielonefrite:</b> internar; ceftriaxona 1–2 g EV 1x/dia + hidratação, antitérmico; passar para VO após 48 h afebril, total 10–14 dias; depois profilaxia (cefalexina 250–500 mg à noite) até o parto.',
+ '<b>Cefaleia:</b> PA e proteinúria se &gt; 20 semanas. Sem alarme: paracetamol 1 g + metoclopramida 10 mg EV; dipirona pontual. Evitar AINE e triptanos de rotina.',
+ '<b>Síndrome gripal:</b> oseltamivir 75 mg 12/12h por 5 dias em toda gestante, independentemente do tempo de sintomas; paracetamol.',
+ '<b>Dengue:</b> gestante é no mínimo grupo B (hemograma no dia, observação); hidratação conforme grupo; sem AINE/AAS.',
+ '<b>Dor abdominal:</b> apendicite sobe com o útero (dor em flanco/hipocôndrio D) — USG/RM; colecistite, pielonefrite, litíase; sempre pensar também em causa obstétrica (descolamento, trabalho de parto) → obstetra.',
+ '<b>Asma:</b> tratar igual (salbutamol, ipratrópio, prednisona 40 mg); alvo SatO₂ ≥ 95%.',
+ '<b>Constipação / hemorroida:</b> fibras, água, lactulose 15–30 mL/dia ou PEG; pomada de hemorroida, banho de assento.',
+ '<b>Lombalgia:</b> paracetamol, calor local, cinta, fisioterapia; dor que irradia com febre/disúria → pielonefrite.'],
+tab:{h:['Valores normais na gestação','O que muda'],r:[['FC','+10–15 bpm'],['PA','cai no 2º trimestre; ≥ 140/90 é anormal'],['Hb','anemia se &lt; 11 (1º e 3º tri) ou &lt; 10,5 (2º tri)'],['Leucócitos','até 15 mil (25 mil no parto)'],['Creatinina','0,4–0,8; &gt; 0,9 é anormal'],['PaCO₂','30–32 (alcalose respiratória compensada); 40 = retenção'],['D-dímero','aumenta — não exclui TEP sozinho']]}},
+
+{id:'gest-emerg',t:'Gestante grave: PCR, pré-eclâmpsia, TEP, sepse e trauma',g:'Gestante com queixa clínica',f:['v','l'],kw:'gestante parada pcr cesárea perimortem eclâmpsia sulfato de magnésio trauma anti-d',
+rx:w=>['<b>Posição:</b> &gt; 20 semanas, deslocar o útero para a esquerda (manual) ou decúbito lateral esquerdo 15–30° — evita compressão da cava.',
+ '<b>PCR:</b> RCP igual (mãos no centro do esterno), mesmas drogas e doses, desfibrilar normalmente, acesso acima do diafragma, deslocamento manual do útero contínuo. Útero na cicatriz umbilical ou acima: cesárea perimortem se não houver RCE em 4–5 min (chamar obstetra/cirurgião já). Suspender o sulfato de magnésio e dar gluconato de cálcio 10% 30 mL se em uso.',
+ '<b>Pré-eclâmpsia grave / eclâmpsia:</b> sulfato de magnésio 4 g EV (MgSO₄ 50% 8 mL + SF 100 mL em 15–20 min) + 1 g/h; PA ≥ 160/110: hidralazina 5 mg EV a cada 20 min ou nifedipina 10 mg VO a cada 20–30 min (prescrições prontas em Prescrições prontas ▸ Obstetrícia). Transferir para maternidade.',
+ `<b>TEP / TVP:</b> enoxaparina 1 mg/kg = ${c(w,0,'mg')} SC 12/12h (pelo peso atual); exame: doppler de MMII → angio-TC ou cintilografia. Instável: trombólise não é contraindicação absoluta.`,
+ '<b>Sepse:</b> mesma ressuscitação; ATB seguros (ceftriaxona, pip-tazo, meropenem, clindamicina, azitromicina); vancomicina se necessário. Pensar em corioamnionite, pielonefrite, endometrite, pneumonia.',
+ '<b>Trauma:</b> estabilizar a mãe primeiro (é o melhor para o feto); decúbito lateral; FAST; monitorização fetal &gt; 20–24 sem por ≥ 4–6 h; Rh negativo → imunoglobulina anti-D 300 mcg IM em até 72 h.',
+ '<b>IOT:</b> via aérea difícil (edema, aspiração): pré-oxigenar bem, tubo 0,5–1 número menor, sequência rápida, cabeceira elevada.',
+ '<b>Anafilaxia:</b> adrenalina IM 0,5 mg igual; volume; decúbito lateral.']},
+
+/* ---------- PROCEDIMENTOS ---------- */
+{id:'proc-local',t:'Anestesia local: doses máximas e toxicidade',g:'Procedimentos',f:['a','vd'],kw:'lidocaína bupivacaína anestesia local dose máxima toxicidade emulsão lipídica',
+html:w=>table({h:['Anestésico','Dose máxima','Para '+fmt(w)+' kg'],r:[
+ ['Lidocaína 1% (10 mg/mL) / 2% (20 mg/mL) sem vasoconstritor','4,5 mg/kg (máx. 300 mg)',cm(4.5*w,300,0,'mg')+' = '+cm(0.45*w,30,1,'mL a 1%')],
+ ['Lidocaína com vasoconstritor','7 mg/kg (máx. 500 mg)',cm(7*w,500,0,'mg')+' = '+cm(0.7*w,50,1,'mL a 1%')],
+ ['Bupivacaína 0,5% (5 mg/mL)','2,5 mg/kg (máx. 175 mg; 225 com vaso)',cm(2.5*w,175,0,'mg')+' = '+cm(0.5*w,35,1,'mL')],
+ ['Ropivacaína 0,75%','3 mg/kg (máx. 200 mg)',cm(3*w,200,0,'mg')]]}),
+rx:w=>['Aspirar antes de injetar; injetar devagar; bloquear com agulha fina (25–30G); tamponar a lidocaína com bicarbonato 8,4% (1 mL para 9 mL) diminui a dor.','Vasoconstritor pode em dedos, nariz e orelha se circulação normal (evitar em doença vascular).',
+ `<b>Toxicidade</b> (gosto metálico, zumbido, parestesia perioral, agitação → convulsão → arritmia/PCR): parar, chamar ajuda, O₂, benzodiazepínico se convulsão (midazolam 2–5 mg), <b>emulsão lipídica 20%</b> 1,5 mL/kg = ${c(1.5*w,0,'mL')} em 1 min + 0,25 mL/kg/min = ${c(0.25*w,1,'mL/min')} (repetir bolus até 2x; máx. 12 mL/kg). Na PCR, adrenalina em dose baixa (≤ 1 mcg/kg) e RCP prolongada.`]},
+
+{id:'cvc',t:'Acesso venoso central',g:'Procedimentos',f:['v','l'],kw:'cateter venoso central cvc jugular subclávia femoral seldinger ultrassom',
+rx:w=>['<b>Indicações:</b> vasopressor em dose alta/prolongada, sem acesso periférico, NPT, hemodiálise, drogas irritantes, monitorização de PVC/SvcO₂.',
+ '<b>Sítio:</b> jugular interna D guiada por USG (1ª escolha); subclávia (menor infecção, pior se coagulopatia/hemostasia difícil); femoral em PCR/urgência ou coagulopatia (trocar em até 48–72 h).',
+ '<b>Material:</b> kit (cateter duplo ou triplo lúmen 7 Fr, 20 cm), USG com capa estéril, gorro, máscara, avental e luvas estéreis, campo amplo, clorexidina alcoólica, lidocaína 1% 5–10 mL, SF para preencher as vias, fio de náilon 3-0, curativo transparente.',
+ '<b>Técnica (Seldinger):</b> Trendelenburg (jugular/subclávia); assepsia e barreira máxima; anestesia local; punção sob USG com seringa aspirando; confirmar veia (sangue escuro, não pulsátil; fio-guia visto na veia ao USG) antes de dilatar; fio-guia sem resistência, segurando sempre; pequena incisão, dilatador só até a profundidade do vaso; passar o cateter, retirar o fio, aspirar e lavar todas as vias; fixar.',
+ '<b>Profundidade:</b> jugular D 13–15 cm, jugular E 15–17 cm, subclávia D 15–17 cm, subclávia E 17–19 cm. Criança: cateter 4–5 Fr; profundidade ≈ altura (cm) ÷ 10 − 1 (jugular/subclávia D).',
+ '<b>Depois:</b> RX de tórax (ponta na junção cava-átrio; excluir pneumotórax) antes de usar droga vasoativa se não guiado por USG; anotar data; rever necessidade todo dia.',
+ '<b>Complicações:</b> punção arterial (comprimir 10 min; se já dilatou artéria: NÃO tirar, chamar vascular), pneumotórax, arritmia (fio-guia profundo → recuar), embolia gasosa (Trendelenburg, decúbito lateral E, O₂ 100%), infecção, trombose.']},
+
+{id:'io',t:'Acesso intraósseo',g:'Procedimentos',f:['v'],kw:'intraóssea io agulha tíbia úmero',
+rx:w=>['Quando: PCR, choque, criança ou adulto grave sem acesso venoso em 60–90 s.',
+ 'Sítios: tíbia proximal (2 cm abaixo da tuberosidade, face medial — 1–2 cm em criança), tíbia distal (acima do maléolo medial), úmero proximal (adulto: maior fluxo). Evitar osso fraturado, infectado ou já puncionado.',
+ 'Agulha: manual (criança) ou perfurador (EZ-IO: rosa 15 mm 3–39 kg, azul 25 mm ≥ 40 kg, amarela 45 mm obeso/úmero).',
+ `Confirmar: agulha firme, aspira medula (pode não aspirar), flush 10 mL SF (5 mL em criança) sem extravasar. Paciente consciente: lidocaína 2% sem vaso ${S.w?'40 mg (2 mL)':''} lenta (criança 0,5 mg/kg = ${cm(0.5*S.wp,40,1,'mg')}) antes do flush.`,
+ 'Infundir sob pressão (bolsa pressurizada); todas as drogas e hemocomponentes podem. Retirar em até 24 h. Complicações: extravasamento/síndrome compartimental (vigiar a perna), osteomielite.']},
+
+{id:'paracentese',t:'Paracentese diagnóstica e de alívio',g:'Procedimentos',f:['a','vd'],kw:'paracentese ascite pbe peritonite bacteriana espontânea albumina gasa',
+rx:w=>['<b>Diagnóstica:</b> toda ascite nova, cirrótico internado, ou com febre, dor abdominal, encefalopatia, piora renal ou HDA.',
+ '<b>Contraindicação:</b> CIVD clínica/fibrinólise; INR e plaquetas baixos não contraindicam (não transfundir de rotina). Evitar cicatriz, vasos visíveis, bexiga cheia (esvaziar).',
+ '<b>Técnica:</b> decúbito dorsal com leve lateralização; quadrante inferior esquerdo, 2–3 cm medial e cranial à espinha ilíaca anterossuperior (melhor com USG); assepsia, lidocaína 1%, técnica em Z, jelco 14–18G ou agulha de paracentese.',
+ '<b>Exames:</b> celularidade com diferencial, albumina (calcular GASA = albumina sérica − ascite), proteína total, glicose, LDH, Gram e cultura (10 mL em frasco de hemocultura à beira-leito); amilase, citologia, ADA se indicação.',
+ '<b>Interpretação:</b> PMN ≥ 250/mm³ = PBE → ceftriaxona 2 g/dia 5–7 dias + albumina 1,5 g/kg no D1 e 1 g/kg no D3. GASA ≥ 1,1 = hipertensão portal; &lt; 1,1 = peritoneal (TB, carcinomatose, pancreatite). Proteína &lt; 1,5 g/dL: profilaxia de PBE.',
+ `<b>Alívio:</b> retirar o necessário; &gt; 5 L → albumina 20% 6–8 g por litro retirado (ex.: 8 L → 48–64 g = ${'5–6 frascos de 10 g'}). Sem albumina, risco de disfunção circulatória e renal.`,
+ 'Vazamento pelo orifício: ponto em bolsa/curativo compressivo, decúbito do lado oposto.']},
+
+{id:'toracocentese',t:'Toracocentese',g:'Procedimentos',f:['a','l'],kw:'toracocentese derrame pleural light exsudato transudato',
+rx:w=>['<b>Indicação:</b> derrame novo sem causa clara (diagnóstica) ou dispneia (alívio). Derrame bilateral com IC compensando com diurético pode só ser observado.',
+ '<b>Técnica:</b> sentado, inclinado para frente com braços apoiados; idealmente marcar com USG; linha escapular/axilar posterior, 1–2 espaços abaixo do início da macicez (não abaixo do 8º–9º EIC); sempre na <b>borda superior da costela inferior</b> (feixe vasculonervoso passa na borda inferior).',
+ 'Lidocaína 1% até a pleura (aspirar líquido confirma); jelco 14–16G ou kit; aspirar com torneira de 3 vias.',
+ '<b>Exames:</b> proteína e LDH (pleura e soro), glicose, pH (gasometria em seringa heparinizada), celularidade com diferencial, Gram/cultura, ADA, citologia; triglicerídeos se aspecto leitoso.',
+ '<b>Light (exsudato se 1):</b> proteína pleura/soro &gt; 0,5 · LDH pleura/soro &gt; 0,6 · LDH pleural &gt; 2/3 do limite superior do soro. Empiema/derrame complicado (pus, pH &lt; 7,2, glicose &lt; 60, Gram+) → drenagem.',
+ '<b>Alívio:</b> retirar até 1–1,5 L por vez; parar se tosse, dor torácica ou desconforto (edema de reexpansão). RX após se suspeita de pneumotórax.']},
+
+{id:'puncaolombar',t:'Punção lombar e análise do LCR',g:'Procedimentos',f:['l','a'],kw:'punção lombar liquor lcr meningite pressão de abertura',
+rx:w=>['<b>TC antes</b> se: imunossuprimido, lesão de SNC prévia, convulsão recente (&lt; 1 semana), papiledema, rebaixamento, déficit focal. Não atrasar o antibiótico na suspeita de meningite (colher hemocultura e dar ATB antes da TC).',
+ '<b>Contraindicações:</b> sinais de herniação/HIC, infecção no local, plaquetas &lt; 40–50 mil, INR &gt; 1,5, anticoagulação plena (enoxaparina profilática: 12 h; plena: 24 h).',
+ '<b>Técnica:</b> decúbito lateral em posição fetal (mede pressão de abertura) ou sentado; espaço L3–L4 ou L4–L5 (linha entre as cristas ilíacas = L4); agulha 20–22G (adulto), 22G 1,5" lactente, 22G 2,5" criança; bisel paralelo às fibras (virado para o lado), direção ao umbigo.',
+ 'Colher 4 tubos (1–2 mL cada; 8–10 mL no total em adulto): bioquímica (glicose — colher glicemia junto, proteína), celularidade, Gram e cultura, reserva (PCR viral, VDRL, criptococo, citologia).',
+ '<b>Normal:</b> pressão 6–20 cmH₂O; leucócitos &lt; 5 (RN até 20–30); proteína 15–45; glicose &gt; 60% da sérica. Bacteriana: neutrófilos, proteína alta, glicose baixa. Viral: linfócitos, glicose normal. TB/fungo: linfócitos, glicose baixa, proteína muito alta.',
+ 'Cefaleia pós-punção (piora em pé): hidratação, analgesia, cafeína; persistente &gt; 72 h → blood patch (anestesia).']},
+
+{id:'sondas',t:'Sondagem vesical, gástrica e enteral',g:'Procedimentos',f:['a','vd'],kw:'sonda vesical foley sng sne nasogástrica alívio retenção tamanho',
+rx:w=>['<b>Sondagem vesical:</b> técnica estéril, lidocaína gel 2% (no homem, 10 mL na uretra e aguardar 3–5 min); Foley 14–16 Fr adulto (hematúria com coágulo: 20–22 Fr três vias); criança: Fr ≈ idade (anos) ÷ 2 + 8 (RN: sonda 5–6 Fr). Insuflar o balão só após saída de urina.',
+ 'Retenção &gt; 1 L: drenar tudo (a descompressão gradual não é necessária); hematúria ex vacuo transitória é comum. Não passa: não forçar — urologia (cistostomia).',
+ '<b>SNG:</b> medir nariz → lóbulo da orelha → apêndice xifoide (+ ~10 cm para estômago); lubrificar, cabeça fletida, pedir para engolir; 16–18 Fr adulto (descompressão 18 Fr Levin). Confirmar com aspirado (pH ≤ 5) ou RX; ausculta de ar não é confiável.',
+ '<b>SNE</b> para dieta: 10–12 Fr com fio-guia; confirmar posição com RX antes de iniciar a dieta; não reintroduzir o fio-guia com a sonda no paciente.',
+ 'Contraindicação de sonda nasal: fratura de base de crânio/face → via oral; varizes esofágicas recentes ligadas: cautela.']},
+
+{id:'drenagem',t:'Pneumotórax: punção de alívio e drenagem de tórax',g:'Procedimentos',f:['v','l'],kw:'dreno de tórax toracostomia punção de alívio pneumotórax hipertensivo hemotórax',
+rx:w=>['<b>Pneumotórax hipertensivo</b> (hipotensão, desvio de traqueia, MV abolido, turgência jugular): descompressão imediata, sem esperar RX — agulha/jelco 14G de 8 cm no 4º–5º EIC na linha axilar média (adulto) ou 2º EIC na linha hemiclavicular (criança). Depois, drenagem.',
+ '<b>Drenagem:</b> 4º–5º EIC, entre as linhas axilares anterior e média (triângulo de segurança), na borda superior da costela inferior.',
+ 'Calibre: pneumotórax espontâneo/estável — pigtail ou dreno 14–20 Fr; trauma/hemotórax — 24–32 Fr; criança — 12–28 Fr conforme peso/indicação.',
+ 'Técnica: anestesia ampla (lidocaína 1% até a pleura), incisão de 2–3 cm, dissecção romba sobre a costela, perfurar a pleura com pinça, dedo para checar a cavidade, introduzir o dreno direcionado (ápice para ar, posterior-basal para líquido), selo d’água, fixar com ponto em U; RX de controle.',
+ 'Hemotórax &gt; 1.500 mL na drenagem ou &gt; 200 mL/h por 2–4 h: toracotomia (cirurgia).',
+ 'Pneumotórax espontâneo pequeno (&lt; 2–3 cm do ápice) e estável: O₂ e observação, ou aspiração simples.']},
+
+{id:'cricoto',t:'Não intubo, não oxigeno: cricotireoidostomia',g:'Procedimentos',f:['v'],kw:'cricotireoidostomia via aérea cirúrgica cico bisturi',
+rx:w=>['Situação "não intubo, não oxigeno" (SatO₂ caindo após falha de IOT, de dispositivo supraglótico e de ventilação com máscara bem feita): declarar e ir para via aérea cirúrgica, sem atraso.',
+ '<b>Bisturi–bougie–tubo:</b> extensão do pescoço; identificar a membrana cricotireóidea (entre tireoide e cricoide); incisão transversal com lâmina 10 pela pele e membrana (vertical de 8–10 cm na pele se não palpa); girar a lâmina 90°; passar bougie pelo orifício; deslizar tubo 6.0 com cuff; insuflar, ventilar, capnografia.',
+ '&lt; 10–12 anos: punção com jelco 14G na membrana e oxigenação a jato como ponte (cirurgião/traqueostomia).']},
+
+/* ---------- ORTOPEDIA ---------- */
+{id:'rx-trauma',t:'Trauma de membros e coluna: quando pedir RX',g:'Dor e locomotor',f:['vd','a'],kw:'ottawa tornozelo joelho nexus canadense coluna cervical rx raio x',
+rx:w=>['<b>Tornozelo (Ottawa):</b> dor maleolar + (dor à palpação da borda posterior/ponta de um dos maléolos nos 6 cm distais <b>ou</b> incapaz de dar 4 passos logo após o trauma e no PS) → RX.',
+ '<b>Pé (Ottawa):</b> dor no mediopé + (dor na base do 5º metatarso ou no navicular <b>ou</b> não dá 4 passos) → RX.',
+ '<b>Joelho (Ottawa):</b> ≥ 55 anos, dor isolada na patela, dor na cabeça da fíbula, não flete a 90° ou não dá 4 passos → RX.',
+ '<b>Coluna cervical (NEXUS)</b> — dispensa imagem se TODOS: sem dor na linha média posterior, sem déficit focal, alerta, sem intoxicação, sem lesão dolorosa que distraia. Na dúvida, TC (melhor que RX em adulto).',
+ '<b>Regra canadense (C-spine)</b> — imagem se: ≥ 65 anos, mecanismo perigoso ou parestesia em extremidades; se não, e é capaz de girar o pescoço 45° para os dois lados, dispensa.',
+ 'Punho com dor na tabaqueira anatômica: imobilizar como fratura de escafoide mesmo com RX normal e repetir em 10–14 dias (ou RM).']},
+
+{id:'imobil',t:'Fraturas comuns e imobilizações',g:'Dor e locomotor',f:['a','vd','l'],kw:'fratura tala gesso imobilização colles escafoide clavícula boxer síndrome compartimental exposta',
+rx:w=>['<b>Analgesia</b> antes de manipular: dipirona 1 g EV + tramadol/morfina; bloqueio de hematoma (lidocaína 1% 5–10 mL no foco) para redução de punho.',
+ '<b>Rádio distal (Colles):</b> desvio → redução (tração + flexão palmar/desvio ulnar) e tala axilopalmar ou antebraquiopalmar; RX pós-redução; ortopedia. Sem desvio: tala antebraquiopalmar 4–6 semanas.',
+ '<b>Escafoide:</b> tala/gesso com polegar incluído (luva gessada) e reavaliação; fratura confirmada → ortopedia.',
+ '<b>Clavícula:</b> tipoia ou "oito" por 3–6 semanas; encurtamento &gt; 2 cm, pele ameaçada ou terço distal desviado → ortopedia.',
+ '<b>Metacarpo (boxer, 5º):</b> tala ulnar em posição intrínseca plus (punho 20–30° de extensão, MCF 70–90° de flexão, IFs estendidas); mordida humana = fratura exposta → amoxicilina-clavulanato.',
+ '<b>Tornozelo:</b> estável (maléolo lateral sem desvio) → bota ou tala suropodálica com carga conforme dor; bimaleolar/instável → tala e ortopedia.',
+ '<b>Costela:</b> analgesia potente (dipirona + AINE se possível + opioide), fisioterapia respiratória; ≥ 3 costelas, idoso ou contusão pulmonar → internar.',
+ '<b>Fratura exposta:</b> foto, curativo estéril, imobilizar, antitetânica; cefazolina 2 g EV (3 g se &gt; 120 kg) já; grau III/contaminação grosseira: + gentamicina 5 mg/kg; centro cirúrgico em até 6–24 h.',
+ '<b>Cuidados com gesso/tala:</b> elevar o membro, mexer os dedos, gelo; voltar se dedos frios, roxos, dormentes ou dor que aumenta.'],
+al:['Síndrome compartimental: dor desproporcional e à extensão passiva dos dedos, tensão do compartimento (parestesia e falta de pulso são tardias) → abrir tala/gesso até a pele e chamar ortopedia para fasciotomia.']},
+
+{id:'luxacoes',t:'Luxações: ombro, cotovelo da criança, dedo e patela',g:'Dor e locomotor',f:['a','vd'],kw:'luxação ombro redução pronação dolorosa cotovelo babá dedo patela mandíbula atm',
+rx:w=>['<b>Ombro (anterior, 95%):</b> RX antes (fratura associada) se mecanismo de alta energia ou &gt; 40 anos; checar nervo axilar (sensibilidade do deltoide) e pulsos antes e depois.',
+ 'Técnicas sem sedação ou com analgesia leve: Cunningham (massagem do bíceps com o paciente sentado), rotação externa lenta com cotovelo junto ao corpo, Milch/FARES. Se falhar: sedação (cetamina, propofol ou fentanil + midazolam) e tração-contratração.',
+ 'Após: RX de controle, tipoia 1–3 semanas (jovem) e ortopedia ambulatorial.',
+ '<b>Pronação dolorosa (cotovelo da babá, 1–4 anos):</b> criança não usa o braço após puxão, sem edema. Sem RX se história típica. Redução: hiperpronação do antebraço (mais eficaz) ou supinação + flexão do cotovelo, com o polegar sobre a cabeça do rádio (estalido). Em 10–15 min volta a usar o braço.',
+ '<b>Dedo (interfalângica):</b> bloqueio digital, tração e redução; testar estabilidade; tala ou esparadrapo com dedo vizinho 2–3 semanas.',
+ '<b>Patela (lateral):</b> estender o joelho empurrando a patela medialmente; RX e imobilizador em extensão; ortopedia.',
+ '<b>Mandíbula (ATM):</b> polegares (protegidos) nos molares inferiores, pressionar para baixo e para trás; dieta pastosa, evitar abrir muito a boca.']},
+
+{id:'entorse',t:'Entorse de tornozelo e contusões',g:'Dor e locomotor',f:['vd','az'],kw:'entorse tornozelo torção contusão gelo imobilização',
+rx:w=>['RX só pelos critérios de Ottawa (ver "Trauma de membros: quando pedir RX").','Grau I–II: proteção, carga conforme tolerância, gelo 15–20 min 3–4x/dia nas primeiras 48–72 h, compressão, elevação. Órtese/tornozeleira ou bota curta por 1–2 semanas; imobilização longa atrasa a recuperação.',
+ 'Grau III (instabilidade, não apoia): bota/imobilizador 10–14 dias e ortopedia.','Fisioterapia/propriocepção após a dor melhorar evita recidiva.'],
+alta:['Ibuprofeno 600 mg VO 8/8h por 3–5 dias (ou diclofenaco gel 3–4x/dia) + dipirona 1 g 6/6h se dor','Gelo 20 min 3–4x/dia por 3 dias, perna elevada; apoiar conforme a dor','Retornar se não conseguir apoiar em 5–7 dias ou dor que piora']}
 );
 
 /* ================= UTI ================= */
@@ -1915,14 +2085,14 @@ r:v=>`${big(fmt(v.dose/v.de*v.para,2),'mg')}<br><small>Hidrocortisona tem efeito
 {id:'enox',n:'Enoxaparina por peso e função renal',d:'Dose e intervalo por indicação.',tags:ALL,e:'Hematologia e TEV',
 fields:[{id:'peso',l:'Peso',u:'kg'},{id:'clcr',l:'ClCr',u:'mL/min',v:80},{id:'ind',l:'Indicação',o:[['Profilaxia',0],['Tratamento TEV/SCA',1],['SCA com ≥ 75 anos',2]]}],
 r:v=>{if(v.ind==0){if(v.clcr<30)return big('20 mg')+' SC 1x/dia';if(v.peso>=120)return big('40 mg')+' SC 12/12h (obesidade grave)';return big('40 mg')+' SC 1x/dia'}
-const k=v.ind==2?0.75:1;const d=Math.round(k*v.peso);return v.clcr<30?`${big(fmt(d,0)+' mg')} SC 1x/dia (ClCr < 30)`:`${big(fmt(d,0)+' mg')} SC 12/12h${v.ind==2?' (sem bolus EV)':''}<br><small>Seringas: 40, 60, 80, 100, 120 mg — arredondar para a mais próxima.</small>`}},
+if(v.clcr<30)return `${big(fmt(Math.round(v.peso),0)+' mg')} SC 1x/dia (1 mg/kg, ClCr < 30${v.ind==2?'; sem bolus EV':''})`;const k=v.ind==2?0.75:1;const d=Math.round(k*v.peso);return `${big(fmt(v.ind==2?Math.min(d,75):d,0)+' mg')} SC 12/12h${v.ind==2?' (0,75 mg/kg, sem bolus EV; máx. 75 mg nas 2 primeiras doses)':''}<br><small>Seringas: 40, 60, 80, 100, 120 mg — arredondar para a mais próxima.</small>`}},
 {id:'vanco',n:'Vancomicina: dose inicial',d:'Ataque e manutenção empírica até o nível.',tags:ALL,e:'Infectologia e sepse',
 fields:[{id:'peso',l:'Peso',u:'kg'},{id:'clcr',l:'ClCr',u:'mL/min',v:80}],
 r:v=>{const at=Math.min(3000,Math.round(25*v.peso/250)*250),m=Math.round(15*v.peso/250)*250;const int=v.clcr>=90?'8/8–12/12h':v.clcr>=50?'12/12h':v.clcr>=30?'24/24h':'por nível sérico (dose única e redosar)';
 return `Ataque ${big(fmt(at,0)+' mg')} (25 mg/kg, máx. 3 g)<br>Manutenção <b>${fmt(m,0)} mg ${int}</b> · nível de vale antes da 4ª dose (ou AUC 400–600)<br><small>Infundir em ≥ 1 h (≤ 10 mg/min); 1 g em 250 mL SF.</small>`}},
 {id:'hemo',n:'Hemocomponentes por peso',d:'Volume de hemácias, plaquetas, plasma e crio.',tags:ALL,e:'Hematologia e TEV',
 fields:[{id:'peso',l:'Peso',u:'kg'}],
-r:v=>`Hemácias (criança) 10–15 mL/kg: <b>${fmt(10*v.peso,0)}–${fmt(15*v.peso,0)} mL</b><br>Plaquetas 1 U/10 kg: <b>${Math.ceil(v.peso/10)} unidades</b> (ou 1 aférese)<br>Plasma 10–20 mL/kg: <b>${fmt(10*v.peso,0)}–${fmt(20*v.peso,0)} mL</b><br>Crioprecipitado 1 U/10 kg: <b>${Math.ceil(v.peso/10)} unidades</b>`},
+r:v=>`Hemácias adulto: 1 concentrado eleva Hb ~1 g/dL · criança 10–15 mL/kg: <b>${fmt(10*v.peso,0)}–${fmt(15*v.peso,0)} mL</b><br>Plaquetas 1 U/10 kg: <b>${Math.ceil(v.peso/10)} unidades</b> (ou 1 aférese)<br>Plasma 10–20 mL/kg: <b>${fmt(10*v.peso,0)}–${fmt(20*v.peso,0)} mL</b><br>Crioprecipitado 1 U/10 kg: <b>${Math.ceil(v.peso/10)} unidades</b>`},
 {id:'anest',n:'Dose máxima de anestésico local',d:'Lidocaína e bupivacaína por peso.',tags:PSE,e:'Doses e conversões',
 fields:[{id:'peso',l:'Peso',u:'kg'}],
 r:v=>`Lidocaína sem vaso (4,5 mg/kg, máx. 300 mg): <b>${fmt(Math.min(4.5*v.peso,300),0)} mg</b> = ${fmt(Math.min(4.5*v.peso,300)/10,1)} mL a 1% / ${fmt(Math.min(4.5*v.peso,300)/20,1)} mL a 2%<br>Lidocaína com vaso (7 mg/kg, máx. 500 mg): <b>${fmt(Math.min(7*v.peso,500),0)} mg</b> = ${fmt(Math.min(7*v.peso,500)/10,1)} mL a 1%<br>Bupivacaína (2,5 mg/kg, máx. 175 mg): <b>${fmt(Math.min(2.5*v.peso,175),0)} mg</b> = ${fmt(Math.min(2.5*v.peso,175)/5,1)} mL a 0,5%`},
@@ -2027,7 +2197,7 @@ items:[{l:'Reação há ≤ 5 anos',p:2},{l:'Anafilaxia/angioedema ou reação c
 r:s=>`${big(s)}<br>${s<3?'< 3: muito baixo risco (< 5%) — candidato a teste de provocação oral direto':'≥ 3: risco maior — alergologia'}`},
 // ---- Trauma / Ortopedia
 {id:'ctHead',n:'Canadian CT Head Rule',d:'TC no TCE leve (Glasgow 13–15 com perda de consciência, amnésia ou desorientação).',tags:['PS'],e:'Trauma e emergência',
-items:[{l:'Glasgow < 15 após 2 h do trauma',p:10},{l:'Suspeita de fratura aberta ou com afundamento',p:10},{l:'Sinal de fratura de base (hemotímpano, olhos de guaxinim, Battle, liquorreia)',p:10},{l:'≥ 2 episódios de vômito',p:10},{l:'Idade ≥ 65 anos',p:10},{l:'Amnésia anterógrada ≥ 30 min antes do impacto',p:1},{l:'Mecanismo perigoso (atropelamento, ejeção, queda > 1 m ou 5 degraus)',p:1}],
+items:[{l:'Glasgow < 15 após 2 h do trauma',p:10},{l:'Suspeita de fratura aberta ou com afundamento',p:10},{l:'Sinal de fratura de base (hemotímpano, olhos de guaxinim, Battle, liquorreia)',p:10},{l:'≥ 2 episódios de vômito',p:10},{l:'Idade ≥ 65 anos',p:10},{l:'Amnésia retrógrada > 30 min (do que aconteceu antes do impacto)',p:1},{l:'Mecanismo perigoso (atropelamento, ejeção, queda > 1 m ou 5 degraus)',p:1}],
 r:s=>s>=10?big('TC indicada')+' — alto risco de intervenção neurocirúrgica':s>0?big('TC indicada')+' — médio risco (lesão na TC)':big('Sem indicação de TC')+' pela regra'},
 {id:'ottawa',n:'Ottawa tornozelo e pé',d:'Decide radiografia no trauma de tornozelo/mediopé.',tags:['PS'],e:'Trauma e emergência',
 items:[{l:'Dor à palpação na borda posterior/ponta do maléolo lateral (6 cm distais)',p:1},{l:'Dor à palpação na borda posterior/ponta do maléolo medial',p:1},{l:'Dor na base do 5º metatarso',p:1},{l:'Dor no navicular',p:1},{l:'Incapaz de dar 4 passos (logo após e no PS)',p:1}],r:s=>s?big('Radiografia indicada'):big('Radiografia dispensável')},
@@ -2040,20 +2210,20 @@ fields:[{id:'id',l:'Idade',v:3},{id:'un',l:'Unidade',o:[['anos','a'],['meses','m
 r:v=>{const r=estPeso(v.id,v.un);return r.txt+(r.kg?` <button class="copy" onclick="setW('wp',${r.kg})">Usar ${fmt(r.kg)} kg nas doses</button>`:'')}},
 {id:'westley',n:'Westley (crupe)',d:'Gravidade da laringotraqueobronquite.',tags:['Pediatria','PS'],e:'Pediatria',
 items:[{l:'Estridor',o:[['Ausente',0],['Com agitação',1],['Em repouso',2]]},{l:'Retração',o:[['Ausente',0],['Leve',1],['Moderada',2],['Grave',3]]},{l:'Entrada de ar',o:[['Normal',0],['Diminuída',1],['Muito diminuída',2]]},{l:'Cianose',o:[['Ausente',0],['Com agitação',4],['Em repouso',5]]},{l:'Consciência',o:[['Normal',0],['Alterada',5]]}],
-r:s=>`${big(s)}<br>${s<=2?'Leve — dexametasona VO, alta':s<=5?'Moderado — dexametasona + observação (± adrenalina nebulizada)':s<=11?'Grave — adrenalina nebulizada + dexametasona, internar':'Falência iminente — via aérea'}`}
+r:s=>`${big(s)}<br>${s<=2?'Leve (≤ 2) — dexametasona VO, alta':s<=7?'Moderado (3–7) — dexametasona + observação (± adrenalina nebulizada)':s<=11?'Grave (8–11) — adrenalina nebulizada + dexametasona, internar':'Falência iminente — via aérea'}`}
 ];
 
 /* ================= MEDICAMENTOS A–Z ================= */
 const SA='Sem ajuste.';
 const MEDS=[
 {n:'AAS (ácido acetilsalicílico)',c:'Antiplaquetário',vo:'SCA: 300 mg mastigado, depois 100 mg 1x/dia após almoço.',r:SA,o:'Evitar com ClCr < 10 em dose analgésica. Contraindicado < 18 anos em virose (Reye).'},
-{n:'Acetilcisteína',c:'Antídoto e mucolítico',ev:w=>`Paracetamol (esquema 21 h): 150 mg/kg = ${c(150*w,0,'mg')} em SG 5% 200 mL em 1 h → 50 mg/kg = ${c(50*w,0,'mg')} em 500 mL em 4 h → 100 mg/kg = ${c(100*w,0,'mg')} em 1.000 mL em 16 h.`,vo:'Mucolítico: 600 mg 1x/dia.',r:SA},
+{n:'Acetilcisteína',c:'Antídoto e mucolítico',ev:w=>`Paracetamol (esquema 21 h): 150 mg/kg = ${c(150*Math.min(w,100),0,'mg')} em SG 5% 200 mL em 1 h → 50 mg/kg = ${c(50*Math.min(w,100),0,'mg')} em 500 mL em 4 h → 100 mg/kg = ${c(100*Math.min(w,100),0,'mg')} em 1.000 mL em 16 h (peso máx. 100 kg para o cálculo).`,vo:'Mucolítico: 600 mg 1x/dia.',r:SA},
 {n:'Aciclovir',c:'Antiviral',ev:w=>`10 mg/kg = ${c(10*w,0,'mg')} EV 8/8h em SF 100–250 mL em 1 h (encefalite, zóster disseminado). Hidratar.`,vo:'Zóster: 800 mg 5x/dia por 7 dias. Herpes labial/genital: 400 mg 8/8h por 5–7 dias.',r:[[50,999,'dose plena'],[25,50,'EV 12/12h; VO 800 mg 8/8h'],[10,25,'EV 24/24h; VO 800 mg 12/12h'],[0,10,'EV 50% 24/24h; VO 800 mg 12/12h']],o:'Nefrotoxicidade por cristalúria: hidratação.'},
 {n:'Adenosina',c:'Antiarrítmico',ev:'6 mg EV em bolus rápido + flush 20 mL SF; se não reverter, 12 mg. Reduzir para 3 mg se acesso central, dipiridamol ou transplante cardíaco.',r:SA,o:'Evitar em asma grave e FA pré-excitada.'},
 {n:'Adrenalina',c:'Vasopressor',ev:w=>`PCR: 1 mg EV a cada 3–5 min. Anafilaxia: 0,5 mg IM. Infusão: 4 mg + SG 5% 246 mL = 16 mcg/mL; 0,05 mcg/kg/min = ${c(mlh(0.05,w,16),1,'mL/h')}.`,r:SA},
 {n:'Albumina 20%',c:'Coloide',ev:'Paracentese > 5 L: 6–8 g/L retirado. PBE: 1,5 g/kg D1 e 1 g/kg D3. SHR: 1 g/kg/dia por 2 dias (máx. 100 g). 50 mL = 10 g.',r:SA},
 {n:'Alopurinol',c:'Redutor de urato',vo:'Iniciar 100 mg/dia (50 mg se DRC) e subir 100 mg a cada 2–4 semanas até urato < 6.',r:[[60,999,'iniciar 100 mg'],[30,60,'iniciar 50–100 mg'],[0,30,'iniciar 50 mg; titular devagar']],o:'HLA-B*58:01 (asiáticos): risco de SSJ. Não iniciar na crise sem profilaxia com colchicina.'},
-{n:'Alteplase',c:'Trombolítico',ev:w=>`AVCi: 0,9 mg/kg = ${cm(0.9*w,90,1,'mg')} (10% bolus, resto em 60 min). TEP: 100 mg em 2 h. IAM: 15 mg bolus + 0,75 mg/kg em 30 min + 0,5 mg/kg em 60 min.`,r:SA},
+{n:'Alteplase',c:'Trombolítico',ev:w=>`AVCi: 0,9 mg/kg = ${cm(0.9*w,90,1,'mg')} (10% bolus, resto em 60 min). TEP: 100 mg em 2 h. IAM: 15 mg bolus + 0,75 mg/kg = ${cm(0.75*w,50,0,'mg')} em 30 min + 0,5 mg/kg = ${cm(0.5*w,35,0,'mg')} em 60 min (máx. 100 mg).`,r:SA},
 {n:'Amicacina',c:'Aminoglicosídeo',ev:w=>`15 mg/kg = ${c(15*w,0,'mg')} EV 1x/dia em SF 100 mL em 30–60 min (choque/MR: 20–25 mg/kg).`,r:[[60,999,'24/24h'],[40,60,'36/36h'],[20,40,'48/48h'],[0,20,'dose única e redosar por nível']],o:'Nefro e ototóxico; dosar vale.'},
 {n:'Amiodarona',c:'Antiarrítmico',ev:w=>`PCR: 300 mg → 150 mg. Com pulso: 150 mg em SG 5% 100 mL em 10 min; 900 mg em SG 5% 500 mL: 1 mg/min (${c(60/1.8,0,'mL/h')}) por 6 h e 0,5 mg/min (${c(30/1.8,0,'mL/h')}) por 18 h.`,vo:'Ataque 200 mg 8/8h por 7 dias → 200 mg 12/12h por 7 dias → 200 mg/dia.',r:SA,o:'Somente SG 5%. Flebite: preferir acesso central. Interação com varfarina e digoxina; TSH e função hepática.'},
 {n:'Amitriptilina',c:'Antidepressivo tricíclico',vo:'Dor neuropática/enxaqueca: 12,5–25 mg à noite, subir até 75 mg.',r:SA,o:'Anticolinérgico (evitar no idoso), QT longo, letal em overdose.'},
@@ -2098,7 +2268,7 @@ const MEDS=[
 {n:'Dexametasona',c:'Corticoide',ev:'Meningite: 10 mg 6/6h por 4 dias. Edema cerebral tumoral: 10 mg ataque → 4 mg 6/6h. Enxaqueca: 10 mg dose única.',vo:'Crupe: 0,15–0,6 mg/kg dose única.',r:SA},
 {n:'Dexclorfeniramina',c:'Anti-histamínico 1ª geração',ev:'5 mg IM/EV.',vo:'2 mg 6/6–8/8h.',r:SA,o:'Sedação; evitar no idoso.'},
 {n:'Dexmedetomidina',c:'Sedativo alfa-2',ev:w=>`200 mcg + SF 48 mL = 4 mcg/mL; 0,2–1,4 mcg/kg/h = ${cr(0.2*w/4,1.4*w/4,1,'mL/h')}. Sem bolus no instável.`,r:SA,o:'Bradicardia e hipotensão.'},
-{n:'Diazepam',c:'Benzodiazepínico',ev:w=>`Crise: 0,15–0,2 mg/kg = ${cm(0.2*w,10,0,'mg')} EV (máx. 10 mg/dose), repetir 1x.`,vo:'Abstinência: 10–20 mg 1/1h por CIWA. Ansiedade: 5–10 mg.',r:SA,o:'Não diluir (precipita). Notificação B.'},
+{n:'Diazepam',c:'Benzodiazepínico',ev:w=>`Crise: 0,15–0,2 mg/kg (máx. 10 mg/dose) = ${cm(0.2*w,10,0,'mg')} EV em 2 min, sem diluir; repetir 1x em 5 min.`,vo:'Abstinência: 10–20 mg 1/1h por CIWA. Ansiedade: 5–10 mg.',r:SA,o:'Não diluir (precipita). Notificação B.'},
 {n:'Diclofenaco',c:'AINE',ev:'75 mg IM profundo.',vo:'50 mg 8/8h por até 5 dias.',r:[[60,999,'dose plena'],[0,60,'evitar']]},
 {n:'Digoxina',c:'Digitálico',vo:'0,125–0,25 mg/dia (idoso/DRC: 0,0625–0,125).',ev:'Deslanosídeo 0,4 mg EV (até 0,8 mg/dia) para controle agudo de FC.',r:[[50,999,'dose habitual'],[10,50,'reduzir 25–75%; nível sérico'],[0,10,'evitar ou 0,0625 mg em dias alternados']],o:'Nível 0,5–0,9 ng/mL. Hipocalemia potencializa toxicidade.'},
 {n:'Diltiazem',c:'Bloqueador de canal de cálcio',ev:w=>`0,25 mg/kg = ${c(0.25*w,0,'mg')} EV em 2 min; 2ª dose 0,35 mg/kg após 15 min. Infusão 5–15 mg/h.`,vo:'30–90 mg 6/6–8/8h; liberação prolongada 120–360 mg/dia.',r:SA,o:'Evitar se FE reduzida e na FA pré-excitada.'},
@@ -2141,7 +2311,7 @@ const MEDS=[
 {n:'Levetiracetam',c:'Anticonvulsivante',ev:w=>`Estado de mal: 60 mg/kg = ${cm(60*w,4500,0,'mg')} em SF 100 mL em 10 min. Manutenção 500–1.500 mg 12/12h.`,vo:'500–1.500 mg 12/12h.',r:[[80,999,'500–1.500 mg 12/12h'],[50,80,'500–1.000 mg 12/12h'],[30,50,'250–750 mg 12/12h'],[0,30,'250–500 mg 12/12h (diálise: + 250–500 após)']],o:'Irritabilidade.'},
 {n:'Levofloxacino',c:'Quinolona',ev:'750 mg EV 1x/dia.',vo:'750 mg 1x/dia (PAC 5 dias).',r:[[50,999,'750 mg 24/24h'],[20,50,'750 mg 48/48h'],[0,20,'750 mg → 500 mg 48/48h']]},
 {n:'Levotiroxina',c:'Hormônio tireoidiano',vo:'1,6 mcg/kg/dia em jejum (idoso/coronariopata: 25–50 mcg e subir devagar).',r:SA},
-{n:'Lidocaína',c:'Anestésico local e antiarrítmico',ev:w=>`PCR: 1–1,5 mg/kg = ${cr(w,1.5*w,0,'mg')}. Anestesia: máx. 4,5 mg/kg = ${c(4.5*w,0,'mg')} (7 mg/kg com vasoconstritor).`,r:SA},
+{n:'Lidocaína',c:'Anestésico local e antiarrítmico',ev:w=>`PCR: 1–1,5 mg/kg = ${cr(w,1.5*w,0,'mg')}. Anestesia: máx. 4,5 mg/kg = ${cm(4.5*w,300,0,'mg')} (com vasoconstritor 7 mg/kg = ${cm(7*w,500,0,'mg')}).`,r:SA},
 {n:'Linezolida',c:'Oxazolidinona',ev:'600 mg EV 12/12h.',vo:'600 mg 12/12h.',r:SA,o:'Mielossupressão > 2 semanas; síndrome serotoninérgica com ISRS.'},
 {n:'Loratadina',c:'Anti-histamínico 2ª geração',vo:'10 mg 1x/dia.',r:[[30,999,'10 mg/dia'],[0,30,'10 mg em dias alternados']]},
 {n:'Losartana',c:'BRA',vo:'50–100 mg/dia (IC: iniciar 25 mg).',r:SA,o:'Hipercalemia; não associar a IECA.'},
@@ -2194,6 +2364,43 @@ const MEDS=[
 {n:'Varfarina',c:'Anticoagulante oral',vo:'Iniciar 5 mg/dia (idoso 2,5) e ajustar pelo INR (alvo 2–3; prótese mitral 2,5–3,5).',r:SA,o:'Muitas interações. INR > 9 sem sangramento: vitamina K 2,5–5 mg VO.'},
 {n:'Vasopressina',c:'Vasopressor',ev:'0,03 UI/min (20 UI em 100 mL = 9 mL/h).',r:SA},
 {n:'Vitamina K (fitomenadiona)',c:'Vitamina',ev:'10 mg EV lento em SF 50 mL (sangramento com varfarina).',vo:'INR alto sem sangramento: 1–5 mg VO.',r:SA}
+
+,{n:'Ácido tranexâmico',c:'Antifibrinolítico',ev:'Trauma/HPP: 1 g EV em 10 min (até 3 h) + 1 g em 8 h. Epistaxe/sangramento: 1 g EV 8/8h. Tópico: 500 mg em gaze.',vo:'1–1,5 g 8/8h (menorragia).',r:[[50,999,'dose plena'],[25,50,'1 g 12/12h'],[0,25,'1 g 24/24h (EV 10 mg/kg 24/24h)']],o:'Evitar se trombose ativa; hematúria alta (coágulos).'}
+,{n:'Protamina',c:'Reversor de heparina',ev:'1 mg para cada 100 UI de HNF recebidas nas últimas 2–3 h (máx. 50 mg), EV em 10 min. Enoxaparina < 8 h: 1 mg/mg.',r:SA,o:'Hipotensão e anafilaxia se rápida.'}
+,{n:'Idarucizumabe',c:'Reversor de dabigatrana',ev:'5 g EV (2 frascos de 2,5 g) em bolus ou 2 infusões seguidas.',r:SA}
+,{n:'Cefuroxima',c:'Cefalosporina 2ª',ev:'750 mg–1,5 g EV 8/8h.',vo:'500 mg 12/12h (sinusite, PAC, ITU, Lyme).',r:[[30,999,'dose plena'],[10,30,'EV 750 mg 12/12h; VO 250–500 mg 12/12h'],[0,10,'EV 750 mg 24/24h; VO 250 mg 24/24h']]}
+,{n:'Ceftazidima',c:'Cefalosporina 3ª (antipseudomonas)',ev:'2 g EV 8/8h.',r:[[50,999,'2 g 8/8h'],[30,50,'2 g 12/12h'],[15,30,'2 g 24/24h'],[0,15,'1 g 24/24h']],o:'Sem boa cobertura de gram-positivos.'}
+,{n:'Penicilina G cristalina',c:'Penicilina',ev:'Neurossífilis/meningite: 3–4 milhões UI EV 4/4h. Endocardite estreptocócica: 2–3 milhões UI 4/4h. GBS intraparto: 5 milhões → 2,5 milhões 4/4h.',r:[[50,999,'dose plena'],[10,50,'75% da dose'],[0,10,'25–50% da dose']]}
+,{n:'Micafungina',c:'Equinocandina',ev:'Candidemia: 100 mg EV 1x/dia (esofágica 150 mg).',r:SA,o:'1ª escolha na candidemia do paciente grave.'}
+,{n:'Daptomicina',c:'Lipopeptídeo',ev:w=>`Bacteremia/endocardite: 8–10 mg/kg = ${cr(8*w,10*w,0,'mg')} EV 1x/dia.`,r:[[30,999,'24/24h'],[0,30,'48/48h']],o:'Não serve para pneumonia (inativada pelo surfactante). CPK semanal.'}
+,{n:'Teicoplanina',c:'Glicopeptídeo',ev:w=>`Ataque 6–12 mg/kg = ${cr(6*w,12*w,0,'mg')} 12/12h × 3 doses → 6–12 mg/kg 1x/dia.`,r:[[60,999,'dose plena'],[30,60,'manutenção a cada 48 h'],[0,30,'manutenção a cada 72 h']]}
+,{n:'Quetiapina',c:'Antipsicótico atípico',vo:'Delirium/agitação: 12,5–25 mg 12/12h (até 100 mg/dia). Insônia não é indicação.',r:SA,o:'Hipotensão postural, sedação; preferível no Parkinson.'}
+,{n:'Risperidona',c:'Antipsicótico atípico',vo:'Agitação: 1–2 mg VO (solução 1 mg/mL); idoso 0,25–0,5 mg.',r:[[30,999,'dose habitual'],[0,30,'iniciar 0,25–0,5 mg 12/12h']],o:'Extrapiramidal em dose alta.'}
+,{n:'Sertralina',c:'Antidepressivo ISRS',vo:'25 mg/dia por 7 dias → 50 mg/dia (até 200 mg).',r:SA,o:'Segura na gestação, amamentação e cardiopatia. Receita C1.'}
+,{n:'Clonidina',c:'Alfa-2 agonista',vo:'0,1–0,2 mg VO, repetir em 1 h se necessário (máx. 0,6 mg).',ev:'150 mcg/mL: 1 mL + 9 mL AD, EV lento (abstinência, HAS em sedação).',r:SA,o:'Rebote hipertensivo se suspensa abruptamente.'}
+,{n:'Metildopa',c:'Anti-hipertensivo (gestação)',vo:'250 mg 8/8–12/12h, até 2 g/dia (máx. 3 g).',r:[[30,999,'8/8h'],[0,30,'12/12–24/24h']],o:'Sonolência; hepatite rara.'}
+,{n:'Pantoprazol',c:'IBP',ev:'40 mg EV 1x/dia; HDA: 80 mg → 40 mg 12/12h.',vo:'40 mg em jejum.',r:SA}
+,{n:'Insulina NPH',c:'Insulina intermediária',vo:'SC: 0,2–0,3 UI/kg/dia (basal) em 2 doses (2/3 manhã, 1/3 às 22h); basal-bolus total 0,4–0,5 UI/kg/dia.',r:[[50,999,'habitual'],[10,50,'reduzir ~25%'],[0,10,'reduzir ~50%']]}
+,{n:'Insulina glargina',c:'Insulina basal',vo:'SC 1x/dia: 0,2 UI/kg (ou 80% da NPH total ao trocar).',r:[[50,999,'habitual'],[0,50,'reduzir 25–50%']]}
+,{n:'Cetorolaco',c:'AINE',ev:'10–30 mg EV/IM 6/6–8/8h (≥ 65 anos ou < 50 kg: 15 mg); máx. 5 dias.',vo:'10 mg SL 6/6–8/8h.',r:[[60,999,'dose plena'],[0,60,'evitar']]}
+,{n:'Tenoxicam',c:'AINE',ev:'20–40 mg EV/IM 1x/dia.',vo:'20 mg 1x/dia.',r:[[60,999,'dose plena'],[0,60,'evitar']]}
+,{n:'Codeína',c:'Opioide fraco',vo:'30 mg (com paracetamol 500 mg) 6/6h.',r:[[30,999,'habitual'],[0,30,'evitar']],o:'Metabolizadores ultrarrápidos; contraindicada < 12 anos.'}
+,{n:'Hidroxizina',c:'Anti-histamínico 1ª geração',vo:'25 mg 8/8h ou à noite (prurido).',r:[[50,999,'habitual'],[0,50,'50% da dose']],o:'Sedação; QT.'}
+,{n:'Prednisolona',c:'Corticoide',vo:'Adulto: 40 mg/dia. Criança 1–2 mg/kg/dia (máx. 40–60 mg) — solução 3 mg/mL.',r:SA}
+,{n:'Budesonida inalatória',c:'Corticoide inalatório',vo:'Spray 200 mcg: 1–2 jatos 12/12h. Nebulização 0,25–0,5 mg/mL: 1–2 mg/dia (crupe: 2 mg).',r:SA,o:'Lavar a boca após (candidíase).'}
+,{n:'Montelucaste',c:'Antileucotrieno',vo:'Adulto 10 mg à noite; 6–14 anos 5 mg; 2–5 anos 4 mg.',r:SA,o:'Alerta para efeitos neuropsiquiátricos.'}
+,{n:'Loperamida',c:'Antidiarreico',vo:'4 mg após a 1ª evacuação, depois 2 mg após cada evacuação (máx. 16 mg/dia).',r:SA,o:'Não usar se febre, sangue nas fezes ou C. difficile; contraindicada < 2 anos.'}
+,{n:'Bisacodil',c:'Laxante estimulante',vo:'5–10 mg à noite.',r:SA}
+,{n:'Nistatina',c:'Antifúngico',vo:'Oral: 100.000 UI/mL 5 mL bochechar e engolir 6/6h por 7–14 dias.',r:SA}
+,{n:'Albendazol',c:'Antiparasitário',vo:'400 mg dose única (estrongiloidíase/teníase: 400 mg/dia 3 dias; neurocisticercose: 15 mg/kg/dia).',r:SA}
+,{n:'Permetrina',c:'Escabicida/pediculicida',vo:'Loção 5%: aplicar do pescoço aos pés à noite, lavar após 8–12 h; repetir em 7 dias. Pediculose: 1% por 10 min.',r:SA}
+,{n:'Propiltiouracil',c:'Antitireoidiano',vo:'Tempestade tireoidiana: 500–1.000 mg ataque → 250 mg 4/4h. Gestação 1º tri: 50–150 mg 8/8h.',r:SA,o:'Hepatotoxicidade; preferir metimazol fora do 1º trimestre.'}
+,{n:'Metimazol',c:'Antitireoidiano',vo:'10–30 mg/dia (dose única).',r:SA,o:'Agranulocitose: suspender se febre/dor de garganta e pedir hemograma.'}
+,{n:'Sulfato ferroso',c:'Ferro oral',vo:'40 mg de ferro elementar 1x/dia ou em dias alternados, longe de leite e antiácidos.',r:SA}
+,{n:'Ácido fólico',c:'Vitamina',vo:'5 mg/dia (anemia megaloblástica, etilista, hemólise). Gestação: 0,4 mg/dia (5 mg se alto risco).',r:SA}
+,{n:'Cianocobalamina (B12)',c:'Vitamina',ev:'1.000 mcg IM 1x/dia por 7 dias → semanal × 4 → mensal.',vo:'1.000–2.000 mcg/dia (deficiência leve).',r:SA}
+,{n:'Hidroxocobalamina',c:'Antídoto (cianeto)',ev:'5 g EV em 15 min (repetir 5 g se grave).',r:SA,o:'Urina e pele avermelhadas; interfere em exames colorimétricos.'}
+,{n:'Fosfato de potássio',c:'Eletrólito',ev:'Hipofosfatemia: 15–30 mmol em SF 250 mL em 4–6 h (grave &lt; 1: 30–45 mmol). Confira mmol de P e mEq de K da apresentação.',r:[[30,999,'habitual'],[0,30,'reduzir 50%; dosar P e K']]}
 ];
 
 
@@ -2212,6 +2419,7 @@ const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.tex
 const MODS=[
  {k:'home',n:'Início',ic:'⌂'},
  {k:'sala',n:'Sala vermelha',ic:'🚨',d:'Doses de emergência já calculadas pelo peso, adulto e criança, com diluição.',h:'Plantão'},
+ {k:'pcr',n:'Cronômetro de PCR',ic:'⏱',d:'Ciclos de 2 min, adrenalina 3–5 min, choques e evolução pronta para copiar.'},
  {k:'ps',n:'Emergência',ic:'⚡',d:'Por cor de ficha: conduta, prescrição, exames, fluxograma e receita de alta.'},
  {k:'hosp',n:'Prescrições prontas',ic:'🏥',d:'Formato "1 amp + X mL AD": medicação rápida, internação, obstetrícia e receitas.'},
  {k:'meus',n:'Meus textos',ic:'📋',d:'Anamnese, evolução, condutas e receitas para copiar (adulto e criança).'},
@@ -2225,6 +2433,7 @@ const MODS=[
  {k:'calc',n:'Calculadoras',ic:'∑',d:'Escores e fórmulas com busca e filtro por cenário.'},
  {k:'receita',n:'Montar receita',ic:'📝',d:'Junte itens de vários temas numa receita para copiar ou imprimir.',h:'Ferramentas'},
  {k:'fund',n:'Fundamentos',ic:'📐',d:'Estrutura da prescrição, receituário, soluções, gotejamento e conversões.'},
+ {k:'notas',n:'Erros anotados',ic:'⚑',d:'O que você marcou como errado ou faltando nos temas.'},
  {k:'salvos',n:'Salvos',ic:'★',d:'Os temas que você marcou com estrela.'}
 ];
 const TOPICMODS={meus:()=>MEUS,hosp:()=>HOSP,ecg:()=>ECG,ps:()=>PS,enf:()=>ENF,uti:()=>UTI,ped:()=>PED,atb:()=>ATB,fund:()=>FUND};
@@ -2261,7 +2470,7 @@ function topicBody(tp,mod){
   const alta=arr(tp.alta,w); if(alta.length)h+=`<div class="blk b-ok"><h4>🏠 Receita para casa<button class="copy" data-rxall>＋ tudo na receita</button><button class="copy" data-c style="margin-left:6px">Copiar</button></h4><ol>${alta.map(i=>`<li>${i} <button class="addrx" data-rx title="Adicionar à receita">＋</button></li>`).join('')}</ol></div>`;
   const fix=arr(tp.fix,w); if(fix.length)h+=`<div class="blk b-fx"><h4>📌 Para fixar</h4>${list(fix)}</div>`;
   const al=arr(tp.al,w); if(al.length)h+=`<div class="blk b-al"><h4>🚨 Não deixar passar</h4>${list(al)}</div>`;
-  if(tp.src)h+=`<div class="b-src">Base: ${tp.src}</div>`;
+  h+=topicFoot(tp,mod);
   return h;
 }
 function topicHTML(tp,mod){
@@ -2287,7 +2496,7 @@ const V={};
 V.home=()=>`
  <div class="hero"><span class="tag">Offline · conteúdo revisado dez/2026</span><h1>Prescrição de Bolso</h1>
  <p>Emergência, enfermaria, UTI e pediatria. O que prescrever, dose, via, diluição, exames e receita de alta, com as doses recalculadas pelo peso informado no topo.</p></div>
- <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">🚨</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><h3 class="grp">Acesso rápido</h3><div class="chips">${[['#ps/sri','🫁 IOT adulto'],['#ped/h-iot','🧸 IOT criança'],['#ps/pcr','💔 PCR'],['#uti/vaso','💉 Vasoativas'],['#uti/sedo','😴 Sedação UTI'],['#ps/sepse','🦠 Sepse'],['#ps/anafilaxia','⚠️ Anafilaxia'],['#ps/ese','⚡ Convulsão'],['#ps/intox','☠️ Intoxicação'],['#ps/taqui','〰 Taquiarritmia'],['#ped/h-seringa','🧸 Seringa 24 mL'],['#meus/h-hv','🧸 Hidratação venosa'],['#ped/formulas','🍼 Fórmulas infantis'],['#hosp/m-iot','📋 IOT pronta'],['#aih','🧾 Procedimento + CID']].map(x=>`<a class="chip" href="${x[0]}">${x[1]}</a>`).join('')}</div><div class="grid">${MODS.slice(2).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
+ <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">🚨</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><h3 class="grp">Acesso rápido</h3><div class="chips">${[['#pcr','⏱ Cronômetro de PCR'],['#ps/sri','🫁 IOT adulto'],['#ped/h-iot','🧸 IOT criança'],['#ps/pcr','💔 PCR'],['#uti/vaso','💉 Vasoativas'],['#uti/sedo','😴 Sedação UTI'],['#ps/sepse','🦠 Sepse'],['#ps/anafilaxia','⚠️ Anafilaxia'],['#ps/ese','⚡ Convulsão'],['#ps/intox','☠️ Intoxicação'],['#ps/taqui','〰 Taquiarritmia'],['#ped/h-seringa','🧸 Seringa 24 mL'],['#meus/h-hv','🧸 Hidratação venosa'],['#ped/formulas','🍼 Fórmulas infantis'],['#hosp/m-iot','📋 IOT pronta'],['#aih','🧾 Procedimento + CID']].map(x=>`<a class="chip" href="${x[0]}">${x[1]}</a>`).join('')}</div><div class="grid">${MODS.slice(2).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
  <h3 class="grp">Cor da ficha (Manchester)</h3>
  <div class="chips">${Object.entries(FICHA).map(([k,v])=>`<a class="chip" href="#ps" onclick="psFilter='${k}'"><span class="dot ${v[1]}"></span>${v[0]} · ${PS.filter(t=>t.f.includes(k)).length}</a>`).join('')}</div>
  <div class="note"><b>Uso responsável.</b> Material de apoio para médicos. Não substitui julgamento clínico, protocolo institucional nem bula. Doses de adulto com função renal e hepática normais, salvo indicação. Conferir alergias, gestação, interações, apresentação disponível no hospital e ajuste renal antes de prescrever.</div>
@@ -2301,6 +2510,8 @@ function countOf(k){
   if(k=='sala')return 'adulto e criança';
   if(k=='meus')return MEUS.length+' blocos';
   if(k=='aih')return AIH.length+' procedimentos';
+  if(k=='notas')return (S.notes||[]).length+' anotações';
+  if(k=='pcr')return 'adulto e criança';
   return '';
 }
 V.ps=()=>{
@@ -2457,7 +2668,7 @@ function buildIdx(){
   CALCS.forEach(c=>IDX.push({n:c.n,s:'Calculadora · '+c.e,h:'#calc/'+c.id,x:norm(c.n+' '+c.d)}));
   MEDS.forEach(m=>IDX.push({n:m.n,s:'Medicamento · '+m.c,h:'#med',x:norm(m.n+' '+m.c),med:m.n}));
 }
-function doSearch(q){
+function doSearchOld(q){
   if(!IDX)buildIdx();const r=$('#sres');q=norm(q.trim());
   if(q.length<2){r.style.display='none';return}
   const words=q.split(/\s+/);
@@ -3891,6 +4102,7 @@ function meusBody(tp){
  (tp.blocks||[]).forEach(b=>{const body=typeof b[1]=='function'?b[1](w):esc(b[1]);h+=`<div class="blk b-rx"><h4>📋 ${b[0]}<button class="copy" data-ct>Copiar</button></h4><pre class="mytxt">${body}</pre></div>`});
  if(tp.html)h+=tp.html(w);
  if(tp.fix)h+=`<div class="blk b-fx"><h4>📌 Observação</h4><ul>${tp.fix.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ h+=topicFoot(tp,'meus');
  return h;
 }
 {const i=MP.findIndex(t=>t.id=='h-doses');const HD=MP.splice(i,1)[0];HD.t='Doses de urgência em mL (IM/EV)';HD.g='Prescrição hospitalar em mL';PED.push(HD)}
@@ -4598,6 +4810,158 @@ cd.fix=['Diagnóstico: glicemia &gt; 200 + pH venoso &lt; 7,3 e/ou HCO₃ &lt; 1
 {const cd=PED.find(t=>t.id=='cadped');if(cd)cd.rx=w=>[`<b>1ª hora:</b> SF 0,9% 10 mL/kg = ${cm(10*w,1000,0,'mL')} (choque: 20 mL/kg em bolus).`,`<b>2ª hora:</b> insulina regular EV 0,1 UI/kg/h = ${c(0.1*w,1,'UI/h')} sem bolus + hidratação em 36 h (reposição 100 mL/kg: metade em 12 h, metade em 24 h, somada à manutenção de Holliday-Segar) com potássio 30 mEq/L.`,`Glicemia &lt; 250: soro passa a ter glicose 5%; ajustar a insulina, não suspender, até pH &gt; 7,3 e HCO₃ &gt; 15.`,'Prescrição completa calculada no bloco abaixo.'];}
 const _biAih=buildIdx;buildIdx=function(){_biAih();AIH.forEach(r=>IDX.push({n:r[1]+' — '+r[2],s:'Procedimentos + CID (AIH)',h:'#aih/'+r[2],x:norm(r.join(' '))}))};
 
+/* ================= FERRAMENTAS: rodapé + anotar erro, recentes, busca inteligente, aviso de versão, cronômetro de PCR, conversor de infusão ================= */
+
+/* ---- rodapé de cada tema e anotações de erro ---- */
+function topicFoot(tp,mod){return `<div class="tfoot"><span>Revisado em dez/2026${tp.src?' · Base: '+tp.src:''}</span><button class="copy" data-note="${mod}:${tp.id}">⚑ Anotar erro</button></div>`}
+if(!S.notes)S.notes=[];if(!S.recent)S.recent=[];
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-note]');
+ if(b){const f=b.closest('.tfoot');if(f.nextElementSibling&&f.nextElementSibling.classList.contains('notebox')){f.nextElementSibling.remove();return}
+  f.insertAdjacentHTML('afterend',`<div class="notebox"><textarea placeholder="O que está errado ou faltando? (dose, diluição, conduta…)"></textarea><div style="display:flex;gap:6px"><button class="copy" data-notesave="${b.dataset.note}" style="margin-left:0">Salvar anotação</button><button class="copy" data-notecancel style="margin-left:0">Cancelar</button></div></div>`);f.nextElementSibling.querySelector('textarea').focus();return}
+ const s=e.target.closest('[data-notesave]');
+ if(s){const box=s.closest('.notebox'),txt=box.querySelector('textarea').value.trim();if(!txt){toast('Escreva a anotação');return}
+  const k=s.dataset.notesave,[m,id]=k.split(':');const tp=(TOPICMODS[m]?TOPICMODS[m]():[]).find(x=>x.id==id);
+  S.notes.push({k,t:tp?tp.t:k,txt,d:new Date().toLocaleString('pt-BR')});save();box.remove();toast('Anotado em Erros anotados');return}
+ if(e.target.closest('[data-notecancel]')){e.target.closest('.notebox').remove();return}
+ const del=e.target.closest('[data-notedel]');if(del){S.notes.splice(+del.dataset.notedel,1);save();rerender();return}
+ if(e.target.closest('#notesCopy')){const txt=S.notes.map((n,i)=>`${i+1}. [${n.t}] (${n.d})\n${n.txt}`).join('\n\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copiado — cole na conversa comigo'),()=>toast('Não consegui copiar'));return}
+});
+V.notas=()=>`<h2 class="sec">Erros anotados</h2><p class="lead">O que você marcou com "⚑ Anotar erro" durante o plantão. Copie tudo e me mande para eu corrigir. Fica salvo só neste aparelho.</p>
+${S.notes.length?`<button class="copy" id="notesCopy" style="margin:0 0 10px">Copiar todas (${S.notes.length})</button>`+S.notes.map((n,i)=>`<div class="panel"><div style="display:flex;justify-content:space-between;gap:8px"><a href="#${n.k.replace(':','/')}"><b>${n.t}</b></a><button class="copy" data-notedel="${i}">Apagar</button></div><small style="color:var(--mut)">${n.d}</small><p style="margin:6px 0 0;white-space:pre-wrap">${esc(n.txt)}</p></div>`).join(''):'<div class="note">Nenhuma anotação ainda. Em qualquer tema, toque em "⚑ Anotar erro" no fim do texto.</div>'}`;
+
+/* ---- recentes ---- */
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.topic')||!d.open)return;const k=d.dataset.k;S.recent=[k].concat(S.recent.filter(x=>x!==k)).slice(0,6);save()},true);
+const _home=V.home;V.home=()=>{let h=_home();const it=S.recent.map(k=>{const [m,id]=k.split(':');const tp=TOPICMODS[m]&&TOPICMODS[m]().find(x=>x.id==id);return tp?`<a class="chip" href="#${m}/${id}">🕘 ${tp.t}</a>`:''}).join('');
+ if(it)h=h.replace('<h3 class="grp">Acesso rápido</h3>',`<h3 class="grp">Abertos recentemente</h3><div class="chips">${it}</div><h3 class="grp">Acesso rápido</h3>`);return h};
+
+/* ---- busca inteligente: siglas, apelidos, erros de digitação e ranking ---- */
+const SYN={nora:'noradrenalina',norepinefrina:'noradrenalina',epinefrina:'adrenalina',iot:'intubacao sequencia rapida',sri:'sequencia rapida intubacao',intubar:'intubacao',pcr:'parada pcr',rcp:'parada pcr',iam:'infarto sindrome coronariana',sca:'sindrome coronariana',iamcsst:'supra infarto',tep:'tromboembolismo embolia pulmonar',tvp:'trombose venosa',cad:'cetoacidose',ehh:'hiperosmolar',bic:'bomba infusao',dva:'vasoativas noradrenalina',dvas:'vasoativas',atb:'antibiotico antimicrobiano',avc:'avc acidente vascular',ave:'avc',ait:'ait transitorio',has:'hipertensao',dpoc:'dpoc',itu:'urinaria',pac:'pneumonia',pnm:'pneumonia',ic:'insuficiencia cardiaca',icc:'insuficiencia cardiaca',fa:'fibrilacao atrial',tsv:'taquicardia supraventricular',hda:'hemorragia digestiva alta',eap:'edema agudo pulmao',aplv:'alergia leite',drge:'refluxo',rge:'refluxo',ira:'lesao renal',lra:'lesao renal',drc:'renal cronica',tfg:'clearance',clcr:'clearance',bnm:'bloqueador neuromuscular',vm:'ventilacao mecanica',vni:'vni',cnaf:'alto fluxo',sdra:'sdra',hic:'intracraniana',tce:'traumatismo cranio',hsa:'subaracnoidea',ese:'estado de mal',convulsao:'convulsiva crise',convulsionando:'convulsiva',crise:'crise',anafilatico:'anafilaxia',choque:'choque',hipoglicemia:'hipoglicemia',gestante:'gestante gravidez',gravida:'gestante gravidez',plaq:'plaquetas',ch:'hemacias transfusao',pfc:'plasma',dipi:'dipirona',buscopan:'escopolamina',plasil:'metoclopramida',tramal:'tramadol',dormonid:'midazolam',diazepam:'diazepam',hidantal:'fenitoina',gardenal:'fenobarbital',rocefin:'ceftriaxona',ceftriaxone:'ceftriaxona',tazocin:'piperacilina',clexane:'enoxaparina',heparina:'heparina',decadron:'dexametasona',solumedrol:'metilprednisolona',lasix:'furosemida',berotec:'fenoterol',aerolin:'salbutamol',atrovent:'ipratropio',fenergan:'prometazina',haldol:'haloperidol',amplictil:'clorpromazina',nipride:'nitroprussiato',tridil:'nitroglicerina',precedex:'dexmedetomidina',ketamina:'cetamina',quetamina:'cetamina',succinil:'succinilcolina',cid:'cid aih procedimento',aih:'aih procedimento',sigtap:'procedimento',crianca:'crianca',bebe:'lactente',rn:'recem-nascido',leite:'formula leite'};
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i]}for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]}
+const PRIO={'#sala':0,'#ps':1,'#uti':2,'#ped':2,'#hosp':3,'#enf':3,'#meus':3,'#calc':4,'#ecg':4,'#atb':4,'#med':5,'#aih':6,'#fund':6};
+function doSearch(q){
+ if(!IDX)buildIdx();const r=$('#sres');q=norm(q.trim());
+ if(q.length<2){r.style.display='none';return}
+ IDX.forEach(i=>{if(!i.tk)i.tk=[...new Set(i.x.split(/[^a-z0-9]+/).filter(Boolean))];if(!i.nn)i.nn=norm(i.n)});
+ const words=q.split(/\s+/).filter(Boolean);
+ const alts=words.map(w=>[w].concat((SYN[w]||'').split(' ').filter(Boolean)));
+ const res=[];
+ IDX.forEach(i=>{let score=0;
+  for(const al of alts){let best=0;
+   for(const a of al){if(i.nn.includes(a))best=Math.max(best,a===al[0]?6:4);else if(i.x.includes(a))best=Math.max(best,a===al[0]?3:2);
+    else if(a.length>=5&&i.tk.some(t=>t.length>=4&&lev(a,t)<=(a.length>=8?2:1)))best=Math.max(best,1)}
+   if(!best)return;score+=best}
+  if(i.nn.startsWith(words[0]))score+=3;
+  const p=PRIO[i.h.split('/')[0]];score-=(p===undefined?5:p)*0.3;
+  res.push([score,i])});
+ res.sort((a,b)=>b[0]-a[0]);
+ const top=res.slice(0,25).map(x=>x[1]);
+ r.innerHTML=top.length?top.map(i=>`<a href="${i.h}" ${i.med?`data-med="${esc(i.med)}"`:''}>${i.n}<br><small>${i.s}</small></a>`).join(''):'<a>Nada encontrado — tente outra palavra ou sigla</a>';
+ r.style.display='block';
+}
+
+const _biT=buildIdx;buildIdx=function(){_biT();IDX.push({n:'Cronômetro de PCR',s:'Plantão',h:'#pcr',x:'cronometro pcr parada rcp timer adrenalina choque evolucao'},{n:'Erros anotados',s:'Ferramentas',h:'#notas',x:'erros anotados anotacoes correcoes'})};
+/* ---- aviso de nova versão ---- */
+function checkVersion(){if(typeof APPVER=='undefined'||!location.protocol.startsWith('http')||!navigator.onLine)return;
+ fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(v=>{v=v.trim();if(/^\d+$/.test(v)&&v!==APPVER&&!document.querySelector('.updbar')){document.body.insertAdjacentHTML('beforeend','<div class="updbar" id="updBar">🔄 Nova versão do site — toque para atualizar</div>')}}).catch(()=>{})}
+document.addEventListener('click',e=>{if(e.target.closest('#updBar')){if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r)r.update()}).finally(()=>location.reload());else location.reload()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')checkVersion()});
+setTimeout(checkVersion,4000);setInterval(checkVersion,15*60*1000);
+
+/* ---- cronômetro de PCR ---- */
+let PC=(()=>{try{return JSON.parse(localStorage.getItem('rxpcr'))||null}catch(e){return null}})();
+function pcSave(){try{localStorage.setItem('rxpcr',JSON.stringify(PC))}catch(e){}}
+const mmss=ms=>{const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const hhmm=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+let pcAlarmed={cyc:0,adr:0};
+function beep(n=2){try{const a=new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<n;i++){const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.value=.25;o.start(a.currentTime+i*.35);o.stop(a.currentTime+i*.35+.2)}}catch(e){}if(navigator.vibrate)navigator.vibrate([200,100,200])}
+function pcDose(kind){const ped=PC&&PC.ped,w=ped?S.wp:S.w;
+ if(kind=='adr')return ped?`adrenalina ${fmt(Math.min(0.01*w,1),2)} mg (${fmt(Math.min(0.1*w,10),1)} mL da 0,1 mg/mL)`:'adrenalina 1 mg EV';
+ if(kind=='choque'){const n=PC.events.filter(e=>e.k=='choque').length;return ped?`choque ${fmt(Math.min(n?4*w:2*w,200),0)} J`:'choque 200 J bifásico (360 J monofásico)'}
+ if(kind=='amio'){const n=PC.events.filter(e=>e.k=='amio').length;return ped?`amiodarona ${fmt(Math.min(5*w,300),0)} mg`:`amiodarona ${n?150:300} mg EV`}
+ if(kind=='lido')return ped?`lidocaína ${fmt(Math.min(w,100),0)} mg`:`lidocaína ${fmt(1.5*S.w,0)} mg (1–1,5 mg/kg) EV`;
+ return ''}
+function pcLog(k,label){if(!PC)return;PC.events.push({t:Date.now(),k,l:label});if(k=='adr')PC.adr=Date.now();if(k=='ciclo')PC.cyc=Date.now();pcSave();pcRender()}
+V.pcr=()=>`<h2 class="sec">Cronômetro de PCR</h2><p class="lead">Marque os eventos com um toque. Avisa (som e vibração) a checagem de ritmo a cada 2 min e a adrenalina a cada 3–5 min. No fim, gera o texto da evolução.</p><div id="pcrBox"></div>`;
+function pcRender(){const box=$('#pcrBox');if(!box)return;
+ if(!PC){box.innerHTML=`<div class="pcr-btns"><button class="go" data-pc="start">▶ Iniciar PCR — adulto (${fmt(S.w)} kg)</button><button class="go" data-pc="startp">▶ Iniciar PCR — criança (${fmt(S.wp)} kg)</button></div><div class="note">Compressões 100–120/min, 5–6 cm (adulto) ou 1/3 do tórax (criança), retorno completo, trocar o compressor a cada 2 min. 30:2 sem via aérea (15:2 em criança com 2 socorristas); com via aérea avançada, contínuo e 1 ventilação a cada 6 s (criança 2–3 s).</div>`;return}
+ const ev=PC.events,n=k=>ev.filter(e=>e.k==k).length;const fim=PC.end;
+ box.innerHTML=`<div class="pcr-grid"><div class="pcr-card"><small>Tempo total</small><div class="pcr-big" id="pcT">00:00</div></div><div class="pcr-card"><small>Ciclo (checar ritmo em 2 min)</small><div class="pcr-big" id="pcC">02:00</div></div><div class="pcr-card"><small>Desde a última adrenalina</small><div class="pcr-big" id="pcA">—</div></div><div class="pcr-card"><small>Contagem</small><div style="font-weight:700;line-height:1.6">💉 Adrenalina: ${n('adr')}<br>⚡ Choques: ${n('choque')}<br>🔁 Ciclos: ${n('ciclo')}</div></div></div>
+ ${fim?'':`<div class="pcr-btns">
+ <button data-pc="ciclo">🔁 Checar ritmo / novo ciclo</button>
+ <button class="go" data-pc="adr">💉 ${pcDose('adr')}</button>
+ <button class="go" data-pc="choque">⚡ ${pcDose('choque')}</button>
+ <button data-pc="amio">💊 ${pcDose('amio')}</button>
+ <button data-pc="lido">💊 ${pcDose('lido')}</button>
+ <button data-pc="ritmo:FV/TV sem pulso">Ritmo: FV/TV</button>
+ <button data-pc="ritmo:AESP">Ritmo: AESP</button>
+ <button data-pc="ritmo:Assistolia">Ritmo: assistolia</button>
+ <button data-pc="iot">🫁 Via aérea avançada</button>
+ <button data-pc="outro">✎ Outro evento</button>
+ <button class="ok" data-pc="rce">✅ RCE</button>
+ <button data-pc="obito">✝ Encerrar sem RCE</button></div>`}
+ <div class="pcr-btns" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))"><button data-pc="undo">↶ Desfazer último</button><button data-pc="texto">📋 Copiar evolução</button><button data-pc="reset">🗑 Nova PCR</button></div>
+ <div class="panel"><b>Registro</b><div class="pcr-log">${ev.slice().reverse().map(e=>`<div><b>${hhmm(e.t)}</b> (${mmss(e.t-PC.t0)}) — ${e.l}</div>`).join('')}</div></div>
+ <div class="panel"><b>Causas reversíveis (5H / 5T)</b><div style="font-size:.9rem;margin-top:6px">Hipóxia · Hipovolemia · H⁺ (acidose) · Hipo/hipercalemia · Hipotermia · Tensão no tórax (pneumotórax) · Tamponamento · Tóxicos · Trombose pulmonar · Trombose coronária</div></div>`;
+ pcTick()}
+function pcTick(){if(!PC||!$('#pcT'))return;const now=PC.end||Date.now();
+ $('#pcT').textContent=mmss(now-PC.t0);
+ const c=120000-(now-(PC.cyc||PC.t0)),ce=$('#pcC');ce.textContent=c>0?mmss(c):'CHECAR';ce.className='pcr-big'+(c<=15000?(c<=0?' alarm':' warn'):'');
+ if(c<=0&&!PC.end&&pcAlarmed.cyc!==PC.cyc){pcAlarmed.cyc=PC.cyc;beep(3)}
+ const ae=$('#pcA');if(PC.adr){const a=now-PC.adr;ae.textContent=mmss(a);ae.className='pcr-big'+(a>=300000?' alarm':a>=180000?' warn':'');if(a>=180000&&!PC.end&&pcAlarmed.adr!==PC.adr){pcAlarmed.adr=PC.adr;beep(2)}}}
+setInterval(pcTick,500);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;const a=b.dataset.pc;
+ if(a=='start'||a=='startp'){PC={t0:Date.now(),cyc:Date.now(),adr:0,ped:a=='startp',events:[]};PC.events.push({t:PC.t0,k:'ini',l:'Início da RCP ('+(PC.ped?'criança '+fmt(S.wp)+' kg':'adulto '+fmt(S.w)+' kg')+')'});pcSave();pcRender();return}
+ if(!PC)return;
+ if(a=='ciclo')return pcLog('ciclo','Checagem de ritmo / troca de compressor');
+ if(a=='adr')return pcLog('adr',pcDose('adr'));
+ if(a=='choque')return pcLog('choque',pcDose('choque'));
+ if(a=='amio')return pcLog('amio',pcDose('amio'));
+ if(a=='lido')return pcLog('lido',pcDose('lido'));
+ if(a.startsWith('ritmo:'))return pcLog('ritmo','Ritmo: '+a.slice(6));
+ if(a=='iot')return pcLog('iot','Via aérea avançada (IOT) — capnografia');
+ if(a=='outro'){const t=prompt('Evento:');if(t)pcLog('outro',t);return}
+ if(a=='rce'){pcLog('rce','RCE — retorno da circulação espontânea');PC.end=Date.now();pcSave();pcRender();return}
+ if(a=='obito'){pcLog('obito','Encerrados esforços de reanimação');PC.end=Date.now();pcSave();pcRender();return}
+ if(a=='undo'){if(PC.events.length>1){const x=PC.events.pop();if(x.k=='rce'||x.k=='obito')delete PC.end;const lastA=PC.events.filter(e=>e.k=='adr').pop();PC.adr=lastA?lastA.t:0;const lastC=PC.events.filter(e=>e.k=='ciclo').pop();PC.cyc=lastC?lastC.t:PC.t0;pcSave();pcRender()}return}
+ if(a=='reset'){if(confirm('Apagar o registro desta PCR e começar outra?')){PC=null;try{localStorage.removeItem('rxpcr')}catch(x){}pcRender()}return}
+ if(a=='texto'){const ev=PC.events,n=k=>ev.filter(e=>e.k==k).length,fimT=PC.end||Date.now();
+  const ritmos=ev.filter(e=>e.k=='ritmo').map(e=>e.l.replace('Ritmo: ','')+' ('+hhmm(e.t)+')').join(', ');
+  const txt=`#PCR
+INÍCIO DA RCP ÀS ${hhmm(PC.t0)}. RITMO(S): ${ritmos||'___'}.
+REALIZADA RCP DE ALTA QUALIDADE POR ${mmss(fimT-PC.t0)} (MIN:SEG), ${n('ciclo')} CHECAGEM(NS) DE RITMO.
+ADRENALINA: ${n('adr')} DOSE(S)${n('adr')?' ('+ev.filter(e=>e.k=='adr').map(e=>hhmm(e.t)).join(', ')+')':''}. CHOQUES: ${n('choque')}${n('choque')?' ('+ev.filter(e=>e.k=='choque').map(e=>e.l.replace('choque ','')+' às '+hhmm(e.t)).join('; ')+')':''}.
+${n('amio')?'AMIODARONA: '+ev.filter(e=>e.k=='amio').map(e=>e.l.replace('amiodarona ','')+' às '+hhmm(e.t)).join('; ')+'.\n':''}${n('lido')?'LIDOCAÍNA: '+ev.filter(e=>e.k=='lido').map(e=>hhmm(e.t)).join(', ')+'.\n':''}${n('iot')?'VIA AÉREA AVANÇADA ÀS '+ev.filter(e=>e.k=='iot').map(e=>hhmm(e.t)).join(', ')+'.\n':''}${ev.filter(e=>e.k=='outro').map(e=>e.l.toUpperCase()+' ÀS '+hhmm(e.t)+'.').join('\n')}${ev.some(e=>e.k=='outro')?'\n':''}${n('rce')?'RETORNO DA CIRCULAÇÃO ESPONTÂNEA ÀS '+hhmm(ev.find(e=>e.k=='rce').t)+' APÓS '+mmss(ev.find(e=>e.k=='rce').t-PC.t0)+'. SEGUE CUIDADOS PÓS-PCR.':n('obito')?'SEM RESPOSTA ÀS MANOBRAS. ENCERRADOS OS ESFORÇOS ÀS '+hhmm(ev.find(e=>e.k=='obito').t)+'. CONSTATADO ÓBITO.':'RCP EM ANDAMENTO.'}`;
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Evolução copiada'),()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Evolução copiada')}catch(x){}ta.remove()});return}
+});
+window.addEventListener('hashchange',()=>setTimeout(pcRender,30));setTimeout(pcRender,50);
+
+/* ---- conversor universal de infusão (UTI) ---- */
+UTI.push({id:'convu',t:'Conversor universal de infusão (qualquer droga)',g:'Sedação, analgesia e drogas vasoativas',kw:'conversor infusão bomba ml/h dose diluição calculadora',
+html:w=>`<div class="panel"><div class="fields">
+<div class="fld"><label>Quantidade de droga na solução</label><div style="display:flex;gap:6px"><input id="cuQ" type="number" step="any" placeholder="ex.: 16"><select id="cuQu"><option value="mg">mg</option><option value="mcg">mcg</option><option value="g">g</option><option value="UI">UI</option></select></div></div>
+<div class="fld"><label>Volume total da solução (mL)</label><input id="cuV" type="number" step="any" placeholder="ex.: 250"></div>
+<div class="fld"><label>Peso (kg)</label><input id="cuW" type="number" step="any" value="${S.w}"></div>
+<div class="fld"><label>Unidade da dose</label><select id="cuDu">${['mcg/kg/min','mcg/min','mcg/kg/h','mcg/h','mg/kg/h','mg/h','mg/kg/min','mg/min','UI/kg/h','UI/h','UI/min','UI/kg/min'].map(u=>`<option>${u}</option>`).join('')}</select></div>
+<div class="fld"><label>Dose desejada</label><input id="cuD" type="number" step="any" placeholder="ex.: 0,1"></div>
+<div class="fld"><label>ou vazão atual (mL/h)</label><input id="cuM" type="number" step="any" placeholder="ex.: 10"></div>
+</div><div id="cuR" class="res" style="margin-top:8px">Preencha a solução e a dose (ou a vazão).</div></div>`,
+fix:['Serve para qualquer diluição do seu serviço: informe quanto de droga foi colocado e o volume final (droga + diluente).','Mesma unidade-base: dose em UI só com solução em UI; mcg/mg convertem entre si.']});
+document.addEventListener('input',e=>{if(!/^cu/.test(e.target.id||''))return;
+ const q=+String($('#cuQ').value).replace(',','.'),qu=$('#cuQu').value,v=+$('#cuV').value,w=+$('#cuW').value,du=$('#cuDu').value,d=+String($('#cuD').value).replace(',','.'),m=+$('#cuM').value,r=$('#cuR');
+ if(!(q>0&&v>0)){r.innerHTML='Preencha a quantidade de droga e o volume.';return}
+ const toMcg={g:1e6,mg:1000,mcg:1,UI:1},isUI=qu=='UI',duUI=du.startsWith('UI');
+ if(isUI!==duUI){r.innerHTML='<b>Unidades incompatíveis:</b> solução em '+qu+' e dose em '+du.split('/')[0]+'.';return}
+ const conc=q*toMcg[qu]/v; // mcg (ou UI) por mL
+ const [bu,...rest]=du.split('/'),perkg=rest.includes('kg'),permin=rest.includes('min');
+ const f=(bu=='mg'?1000:1)*(perkg?(w||0):1)*(permin?60:1); // dose → mcg(UI)/h
+ if(perkg&&!(w>0)){r.innerHTML='Informe o peso.';return}
+ const cTxt=isUI?fmt(conc,3)+' UI/mL':(conc>=1000?fmt(conc/1000,3)+' mg/mL':fmt(conc,2)+' mcg/mL');
+ if(d>0){r.innerHTML=`Concentração: <b>${cTxt}</b><br>${fmt(d,3)} ${du} = <span class="big">${fmt(d*f/conc,1)} mL/h</span>`;return}
+ if(m>0){r.innerHTML=`Concentração: <b>${cTxt}</b><br>${fmt(m,1)} mL/h = <span class="big">${fmt(m*conc/f,3)} ${du}</span>`;return}
+ r.innerHTML=`Concentração: <b>${cTxt}</b>. Agora informe a dose ou a vazão.`});
+
+const APPVER="26";
 applyTheme();syncInputs();route();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>

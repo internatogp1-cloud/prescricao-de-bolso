@@ -2,13 +2,13 @@
 const SA='Sem ajuste.';
 const MEDS=[
 {n:'AAS (ácido acetilsalicílico)',c:'Antiplaquetário',vo:'SCA: 300 mg mastigado, depois 100 mg 1x/dia após almoço.',r:SA,o:'Evitar com ClCr < 10 em dose analgésica. Contraindicado < 18 anos em virose (Reye).'},
-{n:'Acetilcisteína',c:'Antídoto e mucolítico',ev:w=>`Paracetamol (esquema 21 h): 150 mg/kg = ${c(150*w,0,'mg')} em SG 5% 200 mL em 1 h → 50 mg/kg = ${c(50*w,0,'mg')} em 500 mL em 4 h → 100 mg/kg = ${c(100*w,0,'mg')} em 1.000 mL em 16 h.`,vo:'Mucolítico: 600 mg 1x/dia.',r:SA},
+{n:'Acetilcisteína',c:'Antídoto e mucolítico',ev:w=>`Paracetamol (esquema 21 h): 150 mg/kg = ${c(150*Math.min(w,100),0,'mg')} em SG 5% 200 mL em 1 h → 50 mg/kg = ${c(50*Math.min(w,100),0,'mg')} em 500 mL em 4 h → 100 mg/kg = ${c(100*Math.min(w,100),0,'mg')} em 1.000 mL em 16 h (peso máx. 100 kg para o cálculo).`,vo:'Mucolítico: 600 mg 1x/dia.',r:SA},
 {n:'Aciclovir',c:'Antiviral',ev:w=>`10 mg/kg = ${c(10*w,0,'mg')} EV 8/8h em SF 100–250 mL em 1 h (encefalite, zóster disseminado). Hidratar.`,vo:'Zóster: 800 mg 5x/dia por 7 dias. Herpes labial/genital: 400 mg 8/8h por 5–7 dias.',r:[[50,999,'dose plena'],[25,50,'EV 12/12h; VO 800 mg 8/8h'],[10,25,'EV 24/24h; VO 800 mg 12/12h'],[0,10,'EV 50% 24/24h; VO 800 mg 12/12h']],o:'Nefrotoxicidade por cristalúria: hidratação.'},
 {n:'Adenosina',c:'Antiarrítmico',ev:'6 mg EV em bolus rápido + flush 20 mL SF; se não reverter, 12 mg. Reduzir para 3 mg se acesso central, dipiridamol ou transplante cardíaco.',r:SA,o:'Evitar em asma grave e FA pré-excitada.'},
 {n:'Adrenalina',c:'Vasopressor',ev:w=>`PCR: 1 mg EV a cada 3–5 min. Anafilaxia: 0,5 mg IM. Infusão: 4 mg + SG 5% 246 mL = 16 mcg/mL; 0,05 mcg/kg/min = ${c(mlh(0.05,w,16),1,'mL/h')}.`,r:SA},
 {n:'Albumina 20%',c:'Coloide',ev:'Paracentese > 5 L: 6–8 g/L retirado. PBE: 1,5 g/kg D1 e 1 g/kg D3. SHR: 1 g/kg/dia por 2 dias (máx. 100 g). 50 mL = 10 g.',r:SA},
 {n:'Alopurinol',c:'Redutor de urato',vo:'Iniciar 100 mg/dia (50 mg se DRC) e subir 100 mg a cada 2–4 semanas até urato < 6.',r:[[60,999,'iniciar 100 mg'],[30,60,'iniciar 50–100 mg'],[0,30,'iniciar 50 mg; titular devagar']],o:'HLA-B*58:01 (asiáticos): risco de SSJ. Não iniciar na crise sem profilaxia com colchicina.'},
-{n:'Alteplase',c:'Trombolítico',ev:w=>`AVCi: 0,9 mg/kg = ${cm(0.9*w,90,1,'mg')} (10% bolus, resto em 60 min). TEP: 100 mg em 2 h. IAM: 15 mg bolus + 0,75 mg/kg em 30 min + 0,5 mg/kg em 60 min.`,r:SA},
+{n:'Alteplase',c:'Trombolítico',ev:w=>`AVCi: 0,9 mg/kg = ${cm(0.9*w,90,1,'mg')} (10% bolus, resto em 60 min). TEP: 100 mg em 2 h. IAM: 15 mg bolus + 0,75 mg/kg = ${cm(0.75*w,50,0,'mg')} em 30 min + 0,5 mg/kg = ${cm(0.5*w,35,0,'mg')} em 60 min (máx. 100 mg).`,r:SA},
 {n:'Amicacina',c:'Aminoglicosídeo',ev:w=>`15 mg/kg = ${c(15*w,0,'mg')} EV 1x/dia em SF 100 mL em 30–60 min (choque/MR: 20–25 mg/kg).`,r:[[60,999,'24/24h'],[40,60,'36/36h'],[20,40,'48/48h'],[0,20,'dose única e redosar por nível']],o:'Nefro e ototóxico; dosar vale.'},
 {n:'Amiodarona',c:'Antiarrítmico',ev:w=>`PCR: 300 mg → 150 mg. Com pulso: 150 mg em SG 5% 100 mL em 10 min; 900 mg em SG 5% 500 mL: 1 mg/min (${c(60/1.8,0,'mL/h')}) por 6 h e 0,5 mg/min (${c(30/1.8,0,'mL/h')}) por 18 h.`,vo:'Ataque 200 mg 8/8h por 7 dias → 200 mg 12/12h por 7 dias → 200 mg/dia.',r:SA,o:'Somente SG 5%. Flebite: preferir acesso central. Interação com varfarina e digoxina; TSH e função hepática.'},
 {n:'Amitriptilina',c:'Antidepressivo tricíclico',vo:'Dor neuropática/enxaqueca: 12,5–25 mg à noite, subir até 75 mg.',r:SA,o:'Anticolinérgico (evitar no idoso), QT longo, letal em overdose.'},
@@ -53,7 +53,7 @@ const MEDS=[
 {n:'Dexametasona',c:'Corticoide',ev:'Meningite: 10 mg 6/6h por 4 dias. Edema cerebral tumoral: 10 mg ataque → 4 mg 6/6h. Enxaqueca: 10 mg dose única.',vo:'Crupe: 0,15–0,6 mg/kg dose única.',r:SA},
 {n:'Dexclorfeniramina',c:'Anti-histamínico 1ª geração',ev:'5 mg IM/EV.',vo:'2 mg 6/6–8/8h.',r:SA,o:'Sedação; evitar no idoso.'},
 {n:'Dexmedetomidina',c:'Sedativo alfa-2',ev:w=>`200 mcg + SF 48 mL = 4 mcg/mL; 0,2–1,4 mcg/kg/h = ${cr(0.2*w/4,1.4*w/4,1,'mL/h')}. Sem bolus no instável.`,r:SA,o:'Bradicardia e hipotensão.'},
-{n:'Diazepam',c:'Benzodiazepínico',ev:w=>`Crise: 0,15–0,2 mg/kg = ${cm(0.2*w,10,0,'mg')} EV (máx. 10 mg/dose), repetir 1x.`,vo:'Abstinência: 10–20 mg 1/1h por CIWA. Ansiedade: 5–10 mg.',r:SA,o:'Não diluir (precipita). Notificação B.'},
+{n:'Diazepam',c:'Benzodiazepínico',ev:w=>`Crise: 0,15–0,2 mg/kg (máx. 10 mg/dose) = ${cm(0.2*w,10,0,'mg')} EV em 2 min, sem diluir; repetir 1x em 5 min.`,vo:'Abstinência: 10–20 mg 1/1h por CIWA. Ansiedade: 5–10 mg.',r:SA,o:'Não diluir (precipita). Notificação B.'},
 {n:'Diclofenaco',c:'AINE',ev:'75 mg IM profundo.',vo:'50 mg 8/8h por até 5 dias.',r:[[60,999,'dose plena'],[0,60,'evitar']]},
 {n:'Digoxina',c:'Digitálico',vo:'0,125–0,25 mg/dia (idoso/DRC: 0,0625–0,125).',ev:'Deslanosídeo 0,4 mg EV (até 0,8 mg/dia) para controle agudo de FC.',r:[[50,999,'dose habitual'],[10,50,'reduzir 25–75%; nível sérico'],[0,10,'evitar ou 0,0625 mg em dias alternados']],o:'Nível 0,5–0,9 ng/mL. Hipocalemia potencializa toxicidade.'},
 {n:'Diltiazem',c:'Bloqueador de canal de cálcio',ev:w=>`0,25 mg/kg = ${c(0.25*w,0,'mg')} EV em 2 min; 2ª dose 0,35 mg/kg após 15 min. Infusão 5–15 mg/h.`,vo:'30–90 mg 6/6–8/8h; liberação prolongada 120–360 mg/dia.',r:SA,o:'Evitar se FE reduzida e na FA pré-excitada.'},
@@ -96,7 +96,7 @@ const MEDS=[
 {n:'Levetiracetam',c:'Anticonvulsivante',ev:w=>`Estado de mal: 60 mg/kg = ${cm(60*w,4500,0,'mg')} em SF 100 mL em 10 min. Manutenção 500–1.500 mg 12/12h.`,vo:'500–1.500 mg 12/12h.',r:[[80,999,'500–1.500 mg 12/12h'],[50,80,'500–1.000 mg 12/12h'],[30,50,'250–750 mg 12/12h'],[0,30,'250–500 mg 12/12h (diálise: + 250–500 após)']],o:'Irritabilidade.'},
 {n:'Levofloxacino',c:'Quinolona',ev:'750 mg EV 1x/dia.',vo:'750 mg 1x/dia (PAC 5 dias).',r:[[50,999,'750 mg 24/24h'],[20,50,'750 mg 48/48h'],[0,20,'750 mg → 500 mg 48/48h']]},
 {n:'Levotiroxina',c:'Hormônio tireoidiano',vo:'1,6 mcg/kg/dia em jejum (idoso/coronariopata: 25–50 mcg e subir devagar).',r:SA},
-{n:'Lidocaína',c:'Anestésico local e antiarrítmico',ev:w=>`PCR: 1–1,5 mg/kg = ${cr(w,1.5*w,0,'mg')}. Anestesia: máx. 4,5 mg/kg = ${c(4.5*w,0,'mg')} (7 mg/kg com vasoconstritor).`,r:SA},
+{n:'Lidocaína',c:'Anestésico local e antiarrítmico',ev:w=>`PCR: 1–1,5 mg/kg = ${cr(w,1.5*w,0,'mg')}. Anestesia: máx. 4,5 mg/kg = ${cm(4.5*w,300,0,'mg')} (com vasoconstritor 7 mg/kg = ${cm(7*w,500,0,'mg')}).`,r:SA},
 {n:'Linezolida',c:'Oxazolidinona',ev:'600 mg EV 12/12h.',vo:'600 mg 12/12h.',r:SA,o:'Mielossupressão > 2 semanas; síndrome serotoninérgica com ISRS.'},
 {n:'Loratadina',c:'Anti-histamínico 2ª geração',vo:'10 mg 1x/dia.',r:[[30,999,'10 mg/dia'],[0,30,'10 mg em dias alternados']]},
 {n:'Losartana',c:'BRA',vo:'50–100 mg/dia (IC: iniciar 25 mg).',r:SA,o:'Hipercalemia; não associar a IECA.'},
@@ -149,4 +149,41 @@ const MEDS=[
 {n:'Varfarina',c:'Anticoagulante oral',vo:'Iniciar 5 mg/dia (idoso 2,5) e ajustar pelo INR (alvo 2–3; prótese mitral 2,5–3,5).',r:SA,o:'Muitas interações. INR > 9 sem sangramento: vitamina K 2,5–5 mg VO.'},
 {n:'Vasopressina',c:'Vasopressor',ev:'0,03 UI/min (20 UI em 100 mL = 9 mL/h).',r:SA},
 {n:'Vitamina K (fitomenadiona)',c:'Vitamina',ev:'10 mg EV lento em SF 50 mL (sangramento com varfarina).',vo:'INR alto sem sangramento: 1–5 mg VO.',r:SA}
+
+,{n:'Ácido tranexâmico',c:'Antifibrinolítico',ev:'Trauma/HPP: 1 g EV em 10 min (até 3 h) + 1 g em 8 h. Epistaxe/sangramento: 1 g EV 8/8h. Tópico: 500 mg em gaze.',vo:'1–1,5 g 8/8h (menorragia).',r:[[50,999,'dose plena'],[25,50,'1 g 12/12h'],[0,25,'1 g 24/24h (EV 10 mg/kg 24/24h)']],o:'Evitar se trombose ativa; hematúria alta (coágulos).'}
+,{n:'Protamina',c:'Reversor de heparina',ev:'1 mg para cada 100 UI de HNF recebidas nas últimas 2–3 h (máx. 50 mg), EV em 10 min. Enoxaparina < 8 h: 1 mg/mg.',r:SA,o:'Hipotensão e anafilaxia se rápida.'}
+,{n:'Idarucizumabe',c:'Reversor de dabigatrana',ev:'5 g EV (2 frascos de 2,5 g) em bolus ou 2 infusões seguidas.',r:SA}
+,{n:'Cefuroxima',c:'Cefalosporina 2ª',ev:'750 mg–1,5 g EV 8/8h.',vo:'500 mg 12/12h (sinusite, PAC, ITU, Lyme).',r:[[30,999,'dose plena'],[10,30,'EV 750 mg 12/12h; VO 250–500 mg 12/12h'],[0,10,'EV 750 mg 24/24h; VO 250 mg 24/24h']]}
+,{n:'Ceftazidima',c:'Cefalosporina 3ª (antipseudomonas)',ev:'2 g EV 8/8h.',r:[[50,999,'2 g 8/8h'],[30,50,'2 g 12/12h'],[15,30,'2 g 24/24h'],[0,15,'1 g 24/24h']],o:'Sem boa cobertura de gram-positivos.'}
+,{n:'Penicilina G cristalina',c:'Penicilina',ev:'Neurossífilis/meningite: 3–4 milhões UI EV 4/4h. Endocardite estreptocócica: 2–3 milhões UI 4/4h. GBS intraparto: 5 milhões → 2,5 milhões 4/4h.',r:[[50,999,'dose plena'],[10,50,'75% da dose'],[0,10,'25–50% da dose']]}
+,{n:'Micafungina',c:'Equinocandina',ev:'Candidemia: 100 mg EV 1x/dia (esofágica 150 mg).',r:SA,o:'1ª escolha na candidemia do paciente grave.'}
+,{n:'Daptomicina',c:'Lipopeptídeo',ev:w=>`Bacteremia/endocardite: 8–10 mg/kg = ${cr(8*w,10*w,0,'mg')} EV 1x/dia.`,r:[[30,999,'24/24h'],[0,30,'48/48h']],o:'Não serve para pneumonia (inativada pelo surfactante). CPK semanal.'}
+,{n:'Teicoplanina',c:'Glicopeptídeo',ev:w=>`Ataque 6–12 mg/kg = ${cr(6*w,12*w,0,'mg')} 12/12h × 3 doses → 6–12 mg/kg 1x/dia.`,r:[[60,999,'dose plena'],[30,60,'manutenção a cada 48 h'],[0,30,'manutenção a cada 72 h']]}
+,{n:'Quetiapina',c:'Antipsicótico atípico',vo:'Delirium/agitação: 12,5–25 mg 12/12h (até 100 mg/dia). Insônia não é indicação.',r:SA,o:'Hipotensão postural, sedação; preferível no Parkinson.'}
+,{n:'Risperidona',c:'Antipsicótico atípico',vo:'Agitação: 1–2 mg VO (solução 1 mg/mL); idoso 0,25–0,5 mg.',r:[[30,999,'dose habitual'],[0,30,'iniciar 0,25–0,5 mg 12/12h']],o:'Extrapiramidal em dose alta.'}
+,{n:'Sertralina',c:'Antidepressivo ISRS',vo:'25 mg/dia por 7 dias → 50 mg/dia (até 200 mg).',r:SA,o:'Segura na gestação, amamentação e cardiopatia. Receita C1.'}
+,{n:'Clonidina',c:'Alfa-2 agonista',vo:'0,1–0,2 mg VO, repetir em 1 h se necessário (máx. 0,6 mg).',ev:'150 mcg/mL: 1 mL + 9 mL AD, EV lento (abstinência, HAS em sedação).',r:SA,o:'Rebote hipertensivo se suspensa abruptamente.'}
+,{n:'Metildopa',c:'Anti-hipertensivo (gestação)',vo:'250 mg 8/8–12/12h, até 2 g/dia (máx. 3 g).',r:[[30,999,'8/8h'],[0,30,'12/12–24/24h']],o:'Sonolência; hepatite rara.'}
+,{n:'Pantoprazol',c:'IBP',ev:'40 mg EV 1x/dia; HDA: 80 mg → 40 mg 12/12h.',vo:'40 mg em jejum.',r:SA}
+,{n:'Insulina NPH',c:'Insulina intermediária',vo:'SC: 0,2–0,3 UI/kg/dia (basal) em 2 doses (2/3 manhã, 1/3 às 22h); basal-bolus total 0,4–0,5 UI/kg/dia.',r:[[50,999,'habitual'],[10,50,'reduzir ~25%'],[0,10,'reduzir ~50%']]}
+,{n:'Insulina glargina',c:'Insulina basal',vo:'SC 1x/dia: 0,2 UI/kg (ou 80% da NPH total ao trocar).',r:[[50,999,'habitual'],[0,50,'reduzir 25–50%']]}
+,{n:'Cetorolaco',c:'AINE',ev:'10–30 mg EV/IM 6/6–8/8h (≥ 65 anos ou < 50 kg: 15 mg); máx. 5 dias.',vo:'10 mg SL 6/6–8/8h.',r:[[60,999,'dose plena'],[0,60,'evitar']]}
+,{n:'Tenoxicam',c:'AINE',ev:'20–40 mg EV/IM 1x/dia.',vo:'20 mg 1x/dia.',r:[[60,999,'dose plena'],[0,60,'evitar']]}
+,{n:'Codeína',c:'Opioide fraco',vo:'30 mg (com paracetamol 500 mg) 6/6h.',r:[[30,999,'habitual'],[0,30,'evitar']],o:'Metabolizadores ultrarrápidos; contraindicada < 12 anos.'}
+,{n:'Hidroxizina',c:'Anti-histamínico 1ª geração',vo:'25 mg 8/8h ou à noite (prurido).',r:[[50,999,'habitual'],[0,50,'50% da dose']],o:'Sedação; QT.'}
+,{n:'Prednisolona',c:'Corticoide',vo:'Adulto: 40 mg/dia. Criança 1–2 mg/kg/dia (máx. 40–60 mg) — solução 3 mg/mL.',r:SA}
+,{n:'Budesonida inalatória',c:'Corticoide inalatório',vo:'Spray 200 mcg: 1–2 jatos 12/12h. Nebulização 0,25–0,5 mg/mL: 1–2 mg/dia (crupe: 2 mg).',r:SA,o:'Lavar a boca após (candidíase).'}
+,{n:'Montelucaste',c:'Antileucotrieno',vo:'Adulto 10 mg à noite; 6–14 anos 5 mg; 2–5 anos 4 mg.',r:SA,o:'Alerta para efeitos neuropsiquiátricos.'}
+,{n:'Loperamida',c:'Antidiarreico',vo:'4 mg após a 1ª evacuação, depois 2 mg após cada evacuação (máx. 16 mg/dia).',r:SA,o:'Não usar se febre, sangue nas fezes ou C. difficile; contraindicada < 2 anos.'}
+,{n:'Bisacodil',c:'Laxante estimulante',vo:'5–10 mg à noite.',r:SA}
+,{n:'Nistatina',c:'Antifúngico',vo:'Oral: 100.000 UI/mL 5 mL bochechar e engolir 6/6h por 7–14 dias.',r:SA}
+,{n:'Albendazol',c:'Antiparasitário',vo:'400 mg dose única (estrongiloidíase/teníase: 400 mg/dia 3 dias; neurocisticercose: 15 mg/kg/dia).',r:SA}
+,{n:'Permetrina',c:'Escabicida/pediculicida',vo:'Loção 5%: aplicar do pescoço aos pés à noite, lavar após 8–12 h; repetir em 7 dias. Pediculose: 1% por 10 min.',r:SA}
+,{n:'Propiltiouracil',c:'Antitireoidiano',vo:'Tempestade tireoidiana: 500–1.000 mg ataque → 250 mg 4/4h. Gestação 1º tri: 50–150 mg 8/8h.',r:SA,o:'Hepatotoxicidade; preferir metimazol fora do 1º trimestre.'}
+,{n:'Metimazol',c:'Antitireoidiano',vo:'10–30 mg/dia (dose única).',r:SA,o:'Agranulocitose: suspender se febre/dor de garganta e pedir hemograma.'}
+,{n:'Sulfato ferroso',c:'Ferro oral',vo:'40 mg de ferro elementar 1x/dia ou em dias alternados, longe de leite e antiácidos.',r:SA}
+,{n:'Ácido fólico',c:'Vitamina',vo:'5 mg/dia (anemia megaloblástica, etilista, hemólise). Gestação: 0,4 mg/dia (5 mg se alto risco).',r:SA}
+,{n:'Cianocobalamina (B12)',c:'Vitamina',ev:'1.000 mcg IM 1x/dia por 7 dias → semanal × 4 → mensal.',vo:'1.000–2.000 mcg/dia (deficiência leve).',r:SA}
+,{n:'Hidroxocobalamina',c:'Antídoto (cianeto)',ev:'5 g EV em 15 min (repetir 5 g se grave).',r:SA,o:'Urina e pele avermelhadas; interfere em exames colorimétricos.'}
+,{n:'Fosfato de potássio',c:'Eletrólito',ev:'Hipofosfatemia: 15–30 mmol em SF 250 mL em 4–6 h (grave &lt; 1: 30–45 mmol). Confira mmol de P e mEq de K da apresentação.',r:[[30,999,'habitual'],[0,30,'reduzir 50%; dosar P e K']]}
 ];

@@ -876,6 +876,7 @@ function meusBody(tp){
  (tp.blocks||[]).forEach(b=>{const body=typeof b[1]=='function'?b[1](w):esc(b[1]);h+=`<div class="blk b-rx"><h4>📋 ${b[0]}<button class="copy" data-ct>Copiar</button></h4><pre class="mytxt">${body}</pre></div>`});
  if(tp.html)h+=tp.html(w);
  if(tp.fix)h+=`<div class="blk b-fx"><h4>📌 Observação</h4><ul>${tp.fix.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ h+=topicFoot(tp,'meus');
  return h;
 }
 {const i=MP.findIndex(t=>t.id=='h-doses');const HD=MP.splice(i,1)[0];HD.t='Doses de urgência em mL (IM/EV)';HD.g='Prescrição hospitalar em mL';PED.push(HD)}

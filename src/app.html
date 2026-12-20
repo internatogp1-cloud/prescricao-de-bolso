@@ -55,6 +55,21 @@ button,input,select{font:inherit;color:inherit}
 .sres a:hover,.sres a.hl{background:var(--pri-soft)}
 .sres small{color:var(--mut)}
 .mob-w{display:none}
+.tfoot{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:.75rem;color:var(--mut)}
+.notebox{margin-top:8px;display:flex;flex-direction:column;gap:6px}.notebox textarea{border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:9px;padding:8px;font:inherit;min-height:70px}
+.updbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--pri);color:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:80;cursor:pointer;font-weight:600}
+.pcr-big{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.pcr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.pcr-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.pcr-card small{display:block;color:var(--mut);margin-bottom:4px}
+.pcr-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.pcr-btns button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:14px 10px;font-weight:700;font-size:.95rem;cursor:pointer;min-height:54px}
+.pcr-btns button.go{background:#b42318;color:#fff;border-color:#b42318}
+.pcr-btns button.ok{background:#157f3b;color:#fff;border-color:#157f3b}
+.warn{color:#b54708}.alarm{color:#b42318;animation:blink 1s infinite}@keyframes blink{50%{opacity:.35}}
+.pcr-log{font-size:.88rem;max-height:260px;overflow:auto}.pcr-log div{padding:4px 0;border-bottom:1px solid var(--line)}
+@media (max-width:900px){.copy{min-height:34px;padding:6px 11px;font-size:.8rem}.chip{min-height:36px}details.topic>summary{padding:14px 14px;min-height:52px}.addrx{min-width:34px;min-height:34px}}
+
 .qbar{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
 .qi{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 9px;font-size:.82rem;color:var(--mut);box-shadow:var(--sh);white-space:nowrap;cursor:text}
 .qi input{width:46px;border:0;background:transparent;text-align:right;font-weight:700;font-size:.95rem;color:var(--pri);padding:2px 0}
@@ -249,6 +264,7 @@ tr.hit td{background:#fff3a3 !important;color:#3d2e00}
 </script>
 <script>
 /*SALA*/
+/*APPVER*/
 applyTheme();syncInputs();route();
 </script>
 </body>

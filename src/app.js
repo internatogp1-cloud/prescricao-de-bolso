@@ -11,6 +11,7 @@ const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.tex
 const MODS=[
  {k:'home',n:'Início',ic:'⌂'},
  {k:'sala',n:'Sala vermelha',ic:'🚨',d:'Doses de emergência já calculadas pelo peso, adulto e criança, com diluição.',h:'Plantão'},
+ {k:'pcr',n:'Cronômetro de PCR',ic:'⏱',d:'Ciclos de 2 min, adrenalina 3–5 min, choques e evolução pronta para copiar.'},
  {k:'ps',n:'Emergência',ic:'⚡',d:'Por cor de ficha: conduta, prescrição, exames, fluxograma e receita de alta.'},
  {k:'hosp',n:'Prescrições prontas',ic:'🏥',d:'Formato "1 amp + X mL AD": medicação rápida, internação, obstetrícia e receitas.'},
  {k:'meus',n:'Meus textos',ic:'📋',d:'Anamnese, evolução, condutas e receitas para copiar (adulto e criança).'},
@@ -24,6 +25,7 @@ const MODS=[
  {k:'calc',n:'Calculadoras',ic:'∑',d:'Escores e fórmulas com busca e filtro por cenário.'},
  {k:'receita',n:'Montar receita',ic:'📝',d:'Junte itens de vários temas numa receita para copiar ou imprimir.',h:'Ferramentas'},
  {k:'fund',n:'Fundamentos',ic:'📐',d:'Estrutura da prescrição, receituário, soluções, gotejamento e conversões.'},
+ {k:'notas',n:'Erros anotados',ic:'⚑',d:'O que você marcou como errado ou faltando nos temas.'},
  {k:'salvos',n:'Salvos',ic:'★',d:'Os temas que você marcou com estrela.'}
 ];
 const TOPICMODS={meus:()=>MEUS,hosp:()=>HOSP,ecg:()=>ECG,ps:()=>PS,enf:()=>ENF,uti:()=>UTI,ped:()=>PED,atb:()=>ATB,fund:()=>FUND};
@@ -60,7 +62,7 @@ function topicBody(tp,mod){
   const alta=arr(tp.alta,w); if(alta.length)h+=`<div class="blk b-ok"><h4>🏠 Receita para casa<button class="copy" data-rxall>＋ tudo na receita</button><button class="copy" data-c style="margin-left:6px">Copiar</button></h4><ol>${alta.map(i=>`<li>${i} <button class="addrx" data-rx title="Adicionar à receita">＋</button></li>`).join('')}</ol></div>`;
   const fix=arr(tp.fix,w); if(fix.length)h+=`<div class="blk b-fx"><h4>📌 Para fixar</h4>${list(fix)}</div>`;
   const al=arr(tp.al,w); if(al.length)h+=`<div class="blk b-al"><h4>🚨 Não deixar passar</h4>${list(al)}</div>`;
-  if(tp.src)h+=`<div class="b-src">Base: ${tp.src}</div>`;
+  h+=topicFoot(tp,mod);
   return h;
 }
 function topicHTML(tp,mod){
@@ -86,7 +88,7 @@ const V={};
 V.home=()=>`
  <div class="hero"><span class="tag">Offline · conteúdo revisado dez/2026</span><h1>Prescrição de Bolso</h1>
  <p>Emergência, enfermaria, UTI e pediatria. O que prescrever, dose, via, diluição, exames e receita de alta, com as doses recalculadas pelo peso informado no topo.</p></div>
- <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">🚨</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><h3 class="grp">Acesso rápido</h3><div class="chips">${[['#ps/sri','🫁 IOT adulto'],['#ped/h-iot','🧸 IOT criança'],['#ps/pcr','💔 PCR'],['#uti/vaso','💉 Vasoativas'],['#uti/sedo','😴 Sedação UTI'],['#ps/sepse','🦠 Sepse'],['#ps/anafilaxia','⚠️ Anafilaxia'],['#ps/ese','⚡ Convulsão'],['#ps/intox','☠️ Intoxicação'],['#ps/taqui','〰 Taquiarritmia'],['#ped/h-seringa','🧸 Seringa 24 mL'],['#meus/h-hv','🧸 Hidratação venosa'],['#ped/formulas','🍼 Fórmulas infantis'],['#hosp/m-iot','📋 IOT pronta'],['#aih','🧾 Procedimento + CID']].map(x=>`<a class="chip" href="${x[0]}">${x[1]}</a>`).join('')}</div><div class="grid">${MODS.slice(2).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
+ <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">🚨</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><h3 class="grp">Acesso rápido</h3><div class="chips">${[['#pcr','⏱ Cronômetro de PCR'],['#ps/sri','🫁 IOT adulto'],['#ped/h-iot','🧸 IOT criança'],['#ps/pcr','💔 PCR'],['#uti/vaso','💉 Vasoativas'],['#uti/sedo','😴 Sedação UTI'],['#ps/sepse','🦠 Sepse'],['#ps/anafilaxia','⚠️ Anafilaxia'],['#ps/ese','⚡ Convulsão'],['#ps/intox','☠️ Intoxicação'],['#ps/taqui','〰 Taquiarritmia'],['#ped/h-seringa','🧸 Seringa 24 mL'],['#meus/h-hv','🧸 Hidratação venosa'],['#ped/formulas','🍼 Fórmulas infantis'],['#hosp/m-iot','📋 IOT pronta'],['#aih','🧾 Procedimento + CID']].map(x=>`<a class="chip" href="${x[0]}">${x[1]}</a>`).join('')}</div><div class="grid">${MODS.slice(2).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
  <h3 class="grp">Cor da ficha (Manchester)</h3>
  <div class="chips">${Object.entries(FICHA).map(([k,v])=>`<a class="chip" href="#ps" onclick="psFilter='${k}'"><span class="dot ${v[1]}"></span>${v[0]} · ${PS.filter(t=>t.f.includes(k)).length}</a>`).join('')}</div>
  <div class="note"><b>Uso responsável.</b> Material de apoio para médicos. Não substitui julgamento clínico, protocolo institucional nem bula. Doses de adulto com função renal e hepática normais, salvo indicação. Conferir alergias, gestação, interações, apresentação disponível no hospital e ajuste renal antes de prescrever.</div>
@@ -100,6 +102,8 @@ function countOf(k){
   if(k=='sala')return 'adulto e criança';
   if(k=='meus')return MEUS.length+' blocos';
   if(k=='aih')return AIH.length+' procedimentos';
+  if(k=='notas')return (S.notes||[]).length+' anotações';
+  if(k=='pcr')return 'adulto e criança';
   return '';
 }
 V.ps=()=>{
@@ -256,7 +260,7 @@ function buildIdx(){
   CALCS.forEach(c=>IDX.push({n:c.n,s:'Calculadora · '+c.e,h:'#calc/'+c.id,x:norm(c.n+' '+c.d)}));
   MEDS.forEach(m=>IDX.push({n:m.n,s:'Medicamento · '+m.c,h:'#med',x:norm(m.n+' '+m.c),med:m.n}));
 }
-function doSearch(q){
+function doSearchOld(q){
   if(!IDX)buildIdx();const r=$('#sres');q=norm(q.trim());
   if(q.length<2){r.style.display='none';return}
   const words=q.split(/\s+/);

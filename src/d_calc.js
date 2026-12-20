@@ -65,14 +65,14 @@ r:v=>`${big(fmt(v.dose/v.de*v.para,2),'mg')}<br><small>Hidrocortisona tem efeito
 {id:'enox',n:'Enoxaparina por peso e função renal',d:'Dose e intervalo por indicação.',tags:ALL,e:'Hematologia e TEV',
 fields:[{id:'peso',l:'Peso',u:'kg'},{id:'clcr',l:'ClCr',u:'mL/min',v:80},{id:'ind',l:'Indicação',o:[['Profilaxia',0],['Tratamento TEV/SCA',1],['SCA com ≥ 75 anos',2]]}],
 r:v=>{if(v.ind==0){if(v.clcr<30)return big('20 mg')+' SC 1x/dia';if(v.peso>=120)return big('40 mg')+' SC 12/12h (obesidade grave)';return big('40 mg')+' SC 1x/dia'}
-const k=v.ind==2?0.75:1;const d=Math.round(k*v.peso);return v.clcr<30?`${big(fmt(d,0)+' mg')} SC 1x/dia (ClCr < 30)`:`${big(fmt(d,0)+' mg')} SC 12/12h${v.ind==2?' (sem bolus EV)':''}<br><small>Seringas: 40, 60, 80, 100, 120 mg — arredondar para a mais próxima.</small>`}},
+if(v.clcr<30)return `${big(fmt(Math.round(v.peso),0)+' mg')} SC 1x/dia (1 mg/kg, ClCr < 30${v.ind==2?'; sem bolus EV':''})`;const k=v.ind==2?0.75:1;const d=Math.round(k*v.peso);return `${big(fmt(v.ind==2?Math.min(d,75):d,0)+' mg')} SC 12/12h${v.ind==2?' (0,75 mg/kg, sem bolus EV; máx. 75 mg nas 2 primeiras doses)':''}<br><small>Seringas: 40, 60, 80, 100, 120 mg — arredondar para a mais próxima.</small>`}},
 {id:'vanco',n:'Vancomicina: dose inicial',d:'Ataque e manutenção empírica até o nível.',tags:ALL,e:'Infectologia e sepse',
 fields:[{id:'peso',l:'Peso',u:'kg'},{id:'clcr',l:'ClCr',u:'mL/min',v:80}],
 r:v=>{const at=Math.min(3000,Math.round(25*v.peso/250)*250),m=Math.round(15*v.peso/250)*250;const int=v.clcr>=90?'8/8–12/12h':v.clcr>=50?'12/12h':v.clcr>=30?'24/24h':'por nível sérico (dose única e redosar)';
 return `Ataque ${big(fmt(at,0)+' mg')} (25 mg/kg, máx. 3 g)<br>Manutenção <b>${fmt(m,0)} mg ${int}</b> · nível de vale antes da 4ª dose (ou AUC 400–600)<br><small>Infundir em ≥ 1 h (≤ 10 mg/min); 1 g em 250 mL SF.</small>`}},
 {id:'hemo',n:'Hemocomponentes por peso',d:'Volume de hemácias, plaquetas, plasma e crio.',tags:ALL,e:'Hematologia e TEV',
 fields:[{id:'peso',l:'Peso',u:'kg'}],
-r:v=>`Hemácias (criança) 10–15 mL/kg: <b>${fmt(10*v.peso,0)}–${fmt(15*v.peso,0)} mL</b><br>Plaquetas 1 U/10 kg: <b>${Math.ceil(v.peso/10)} unidades</b> (ou 1 aférese)<br>Plasma 10–20 mL/kg: <b>${fmt(10*v.peso,0)}–${fmt(20*v.peso,0)} mL</b><br>Crioprecipitado 1 U/10 kg: <b>${Math.ceil(v.peso/10)} unidades</b>`},
+r:v=>`Hemácias adulto: 1 concentrado eleva Hb ~1 g/dL · criança 10–15 mL/kg: <b>${fmt(10*v.peso,0)}–${fmt(15*v.peso,0)} mL</b><br>Plaquetas 1 U/10 kg: <b>${Math.ceil(v.peso/10)} unidades</b> (ou 1 aférese)<br>Plasma 10–20 mL/kg: <b>${fmt(10*v.peso,0)}–${fmt(20*v.peso,0)} mL</b><br>Crioprecipitado 1 U/10 kg: <b>${Math.ceil(v.peso/10)} unidades</b>`},
 {id:'anest',n:'Dose máxima de anestésico local',d:'Lidocaína e bupivacaína por peso.',tags:PSE,e:'Doses e conversões',
 fields:[{id:'peso',l:'Peso',u:'kg'}],
 r:v=>`Lidocaína sem vaso (4,5 mg/kg, máx. 300 mg): <b>${fmt(Math.min(4.5*v.peso,300),0)} mg</b> = ${fmt(Math.min(4.5*v.peso,300)/10,1)} mL a 1% / ${fmt(Math.min(4.5*v.peso,300)/20,1)} mL a 2%<br>Lidocaína com vaso (7 mg/kg, máx. 500 mg): <b>${fmt(Math.min(7*v.peso,500),0)} mg</b> = ${fmt(Math.min(7*v.peso,500)/10,1)} mL a 1%<br>Bupivacaína (2,5 mg/kg, máx. 175 mg): <b>${fmt(Math.min(2.5*v.peso,175),0)} mg</b> = ${fmt(Math.min(2.5*v.peso,175)/5,1)} mL a 0,5%`},
@@ -177,7 +177,7 @@ items:[{l:'Reação há ≤ 5 anos',p:2},{l:'Anafilaxia/angioedema ou reação c
 r:s=>`${big(s)}<br>${s<3?'< 3: muito baixo risco (< 5%) — candidato a teste de provocação oral direto':'≥ 3: risco maior — alergologia'}`},
 // ---- Trauma / Ortopedia
 {id:'ctHead',n:'Canadian CT Head Rule',d:'TC no TCE leve (Glasgow 13–15 com perda de consciência, amnésia ou desorientação).',tags:['PS'],e:'Trauma e emergência',
-items:[{l:'Glasgow < 15 após 2 h do trauma',p:10},{l:'Suspeita de fratura aberta ou com afundamento',p:10},{l:'Sinal de fratura de base (hemotímpano, olhos de guaxinim, Battle, liquorreia)',p:10},{l:'≥ 2 episódios de vômito',p:10},{l:'Idade ≥ 65 anos',p:10},{l:'Amnésia anterógrada ≥ 30 min antes do impacto',p:1},{l:'Mecanismo perigoso (atropelamento, ejeção, queda > 1 m ou 5 degraus)',p:1}],
+items:[{l:'Glasgow < 15 após 2 h do trauma',p:10},{l:'Suspeita de fratura aberta ou com afundamento',p:10},{l:'Sinal de fratura de base (hemotímpano, olhos de guaxinim, Battle, liquorreia)',p:10},{l:'≥ 2 episódios de vômito',p:10},{l:'Idade ≥ 65 anos',p:10},{l:'Amnésia retrógrada > 30 min (do que aconteceu antes do impacto)',p:1},{l:'Mecanismo perigoso (atropelamento, ejeção, queda > 1 m ou 5 degraus)',p:1}],
 r:s=>s>=10?big('TC indicada')+' — alto risco de intervenção neurocirúrgica':s>0?big('TC indicada')+' — médio risco (lesão na TC)':big('Sem indicação de TC')+' pela regra'},
 {id:'ottawa',n:'Ottawa tornozelo e pé',d:'Decide radiografia no trauma de tornozelo/mediopé.',tags:['PS'],e:'Trauma e emergência',
 items:[{l:'Dor à palpação na borda posterior/ponta do maléolo lateral (6 cm distais)',p:1},{l:'Dor à palpação na borda posterior/ponta do maléolo medial',p:1},{l:'Dor na base do 5º metatarso',p:1},{l:'Dor no navicular',p:1},{l:'Incapaz de dar 4 passos (logo após e no PS)',p:1}],r:s=>s?big('Radiografia indicada'):big('Radiografia dispensável')},
@@ -190,5 +190,5 @@ fields:[{id:'id',l:'Idade',v:3},{id:'un',l:'Unidade',o:[['anos','a'],['meses','m
 r:v=>{const r=estPeso(v.id,v.un);return r.txt+(r.kg?` <button class="copy" onclick="setW('wp',${r.kg})">Usar ${fmt(r.kg)} kg nas doses</button>`:'')}},
 {id:'westley',n:'Westley (crupe)',d:'Gravidade da laringotraqueobronquite.',tags:['Pediatria','PS'],e:'Pediatria',
 items:[{l:'Estridor',o:[['Ausente',0],['Com agitação',1],['Em repouso',2]]},{l:'Retração',o:[['Ausente',0],['Leve',1],['Moderada',2],['Grave',3]]},{l:'Entrada de ar',o:[['Normal',0],['Diminuída',1],['Muito diminuída',2]]},{l:'Cianose',o:[['Ausente',0],['Com agitação',4],['Em repouso',5]]},{l:'Consciência',o:[['Normal',0],['Alterada',5]]}],
-r:s=>`${big(s)}<br>${s<=2?'Leve — dexametasona VO, alta':s<=5?'Moderado — dexametasona + observação (± adrenalina nebulizada)':s<=11?'Grave — adrenalina nebulizada + dexametasona, internar':'Falência iminente — via aérea'}`}
+r:s=>`${big(s)}<br>${s<=2?'Leve (≤ 2) — dexametasona VO, alta':s<=7?'Moderado (3–7) — dexametasona + observação (± adrenalina nebulizada)':s<=11?'Grave (8–11) — adrenalina nebulizada + dexametasona, internar':'Falência iminente — via aérea'}`}
 ];
