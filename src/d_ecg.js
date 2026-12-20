@@ -60,17 +60,18 @@ tab:w=>({h:['Ritmo','No ECG','Risco'],r:[['BAV 1º grau','PR &gt; 200 ms, toda P
 rx:w=>['<b>Instável</b> (hipotensão, rebaixamento, dor, congestão):',`Atropina 1 mg EV a cada 3–5 min (máx 3 mg) — pouco efeito em Mobitz II/BAVT com QRS largo`,`Se não responder: marcapasso transcutâneo <i>ou</i> dopamina 5–20 mcg/kg/min <i>ou</i> adrenalina 2–10 mcg/min`,'Chamar cardiologia para marcapasso transvenoso.'],
 fix:['Bradicardia com hipercalemia, intoxicação por betabloqueador/bloqueador de canal de cálcio/digital: tratar a causa (cálcio, glucagon, insulina em dose alta, antídoto).','Dopamina e adrenalina: veja preparo e mL/h em UTI ▸ Drogas vasoativas.']},
 
-{id:'eletrolitos',t:'ECG em hipercalemia, TEP, pericardite e outras',g:'Situações especiais',kw:'hipercalemia hipocalemia tep pericardite brugada wpw digital',
-tab:w=>({h:['Situação','Achados'],r:[
-['Hipercalemia','T apiculada e estreita → PR longo e P achatada → QRS largo → padrão sinusoidal. Gluconato de cálcio 10% 10–30 mL se houver alteração no ECG'],
-['Hipocalemia','Infra de ST, T achatada, onda U proeminente, QT(U) longo'],
-['Hipercalcemia / hipocalcemia','QT curto / QT longo (pelo ST)'],
-['TEP','Taquicardia sinusal (mais comum), BRD novo, S1Q3T3, T invertida V1–V4, desvio do eixo à direita'],
-['Pericardite','Supra difuso e côncavo, infra de PR, supra de PR em aVR, sem espelho (exceto aVR/V1)'],
-['Brugada tipo 1','Supra em "barbatana" ≥ 2 mm em V1–V2 seguido de T negativa; síncope ou TV = encaminhar'],
-['WPW','PR curto + onda delta + QRS alargado'],
-['Efeito digital','Infra de ST "em colher" (não é intoxicação por si só)'],
-['Hipotermia','Onda J de Osborn, bradicardia']]})}
+{id:'eletrolitos',t:'ECG em hipercalemia, TEP, pericardite e outras',g:'Situações especiais',kw:'hipercalemia hipocalemia tep pericardite brugada wpw digital hipotermia',
+tab:w=>({h:['Situação','No ECG','O que fazer'],r:[
+['Hipercalemia','T apiculada → PR longo, P some → QRS largo → onda sinusoidal',`Gluconato de cálcio 10% 30 mL EV em 5–10 min (repetir se ECG não melhorar) + insulina regular 10 UI + G50% 100 mL EV + salbutamol NBZ 10–20 mg; bicarbonato se acidose; furosemida/resina; diálise se refratária`],
+['Hipocalemia','Infra de ST, T achatada, onda U, QT(U) longo',`KCl 19,1% 10 mL (25 mEq) em 250–500 mL SF em 2–3 h (periférico ≤ 10 mEq/h); repor magnésio junto`],
+['Hipercalcemia','QT curto',`SF 0,9% 200–300 mL/h (diurese 100–150 mL/h) + zoledronato 4 mg EV em 15 min; calcitonina 4 UI/kg se grave`],
+['Hipocalcemia','QT longo (pelo segmento ST)',`Gluconato de cálcio 10% 10–20 mL EV em 10 min, depois infusão; corrigir magnésio`],
+['TEP','Taquicardia sinusal, BRD novo, S1Q3T3, T invertida V1–V4, desvio à direita',`Wells/PERC → D-dímero ou angio-TC. Anticoagular (enoxaparina ${c(w,0,'mg')} SC 12/12h). Instável: alteplase 100 mg em 2 h`],
+['Pericardite','Supra difuso côncavo, infra de PR, supra de PR em aVR, sem espelho',`Ibuprofeno 600 mg 8/8h (ou AAS 750–1.000 mg 8/8h) por 1–2 semanas + colchicina 0,5 mg 12/12h (1x/dia se &lt; 70 kg) por 3 meses; ECO para derrame`],
+['Brugada tipo 1','Supra "em barbatana" ≥ 2 mm em V1–V2 + T negativa',`Tratar febre agressivamente; evitar bloqueadores de sódio; síncope/TV → internar e cardiologia (CDI)`],
+['WPW','PR curto + onda delta + QRS alargado',`TRAV ortodrômica: adenosina. FA pré-excitada: CVE ou procainamida/amiodarona — nunca adenosina, BCC, betabloqueador ou digital. Encaminhar para ablação`],
+['Intoxicação digitálica','Infra "em colher" + arritmias (TA com bloqueio, bidirecional, BAV)',`Suspender digoxina, corrigir K e Mg; arritmia grave/K &gt; 5 → anticorpo antidigoxina; bradicardia: atropina`],
+['Hipotermia','Onda J de Osborn, bradicardia, QT longo',`Reaquecer (ativo externo; interno se &lt; 30 °C); manusear com cuidado (FV); na PCR, até 3 choques e adiar drogas até &gt; 30 °C`]]})}
 ];
 V.ecg=()=>`<h2 class="sec">ECG na prática</h2><p class="lead">Conferir o exame, ler em ordem, reconhecer o que muda conduta e saber o que fazer na hora. Doses para <b>${fmt(S.w)} kg</b>.</p>`+groups(ECG,'ecg');
 document.addEventListener('input',e=>{if(!['qtm','qtf'].includes(e.target.id))return;const qt=+$('#qtm').value,fc=+$('#qtf').value,r=$('#qtr');if(!(qt>0&&fc>0)){r.innerHTML='';return}

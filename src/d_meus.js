@@ -797,7 +797,7 @@ ESCOPOLAMINA (evitar em < 6 anos)
 • Buscopan composto gotas — 5 a 7 gotas (1 a 3 anos) / 7 a 12 gotas (3 a 6 anos) / 13 a 20 gotas (7 a 11 anos), 6/6h
 
 DIMENIDRINATO (1,25 mg/kg/dose 6/6h)
-Dramin B6 50 mg/mL injetável — §dra§ IM puro (seu macete peso x 0,02 = 1 mg/kg)
+Dramin B6 50 mg/mL injetável — §dra§ IM puro (peso × 0,02 mL = 1 mg/kg)
 Dramin B6 DL 30 mg/10mL injetável — §drd§ (peso x 0,4) EV diluído em SF0,9% 50 mL em 30 min`,{ome:cr(0.7*w,Math.min(w,20),1,'mg'),ond:cr(0.1*w/2,Math.min(0.15*w,8)/2,2,'mL'),ibu:k(Math.min(Math.round(w),40),0,'gotas'),dra:km(1.25*w/50,1,2,'mL'),drd:k(0.4*w,1,'mL')})]]},
 
 {id:'h-doses',t:'Doses no hospital (seus macetes em mL)',g:'No hospital — criança',p:1,
@@ -808,19 +808,19 @@ html:w=>table({h:['Medicação','Macete','Para '+fmt(w)+' kg','Dose'],r:[
  ['Hidrocortisona 100 mg + 2 mL AD','peso × 0,1 mL + 20 mL AD EV lento',km(0.1*w,4,2,'mL'),'5 mg/kg 6/6h (máx. 200 mg)'],
  ['Hidrocortisona 500 mg + 5 mL AD','peso × 0,05 mL + 20 mL AD EV lento',km(0.05*w,2,2,'mL'),'5 mg/kg'],
  ['Metilprednisolona 125 mg + 2 mL (62,5 mg/mL) EV asma','peso × 0,02 mL em 20–50 mL SF, 30 min',km(0.02*w,60/62.5,2,'mL'),'1,25 mg/kg (máx. 60 mg)'],
- ['Metilprednisolona 125 ou 500 mg (62,5 mg/mL) IM 12/12h','⚠️ para 1 mg/kg: peso × 0,016 mL',km(w/62.5,60/62.5,2,'mL'),'1 mg/kg (máx. 60 mg) — seu macete peso × 0,01 dá 0,6 mg/kg'],
+ ['Metilprednisolona 125 ou 500 mg (62,5 mg/mL) IM 12/12h','peso × 0,016 mL',km(w/62.5,60/62.5,2,'mL'),'1 mg/kg (máx. 60 mg)'],
  ['Prometazina 25 mg/mL IM (> 2 anos)','peso × 0,02 mL',km(0.02*w,1,2,'mL'),'0,5 mg/kg'],
  ['Adrenalina 1 mg/mL IM (anafilaxia)','peso ÷ 100 mL (máx. 0,3)',km(w/100,0.3,2,'mL'),'0,01 mg/kg'],
  ['Adrenalina NBZ (laringite)','0,5 mL/kg puro (máx. 3 mL)',km(0.5*w,3,1,'mL'),''],
  ['Sulfato de magnésio 10%','peso × 0,5 mL em 60 mL SF, 30 min',km(0.5*w,20,1,'mL'),'50 mg/kg (máx. 2 g)'],
  ['Atrovent 0,25 mg/mL NBZ','< 20 kg 20 gotas · ≥ 20 kg 40 gotas',k(w<20?20:40,0,'gotas'),''],
  ['Diazepam 10 mg/2 mL EV','peso × 0,06 mL sem diluir',km(0.06*w,2,2,'mL'),'0,3 mg/kg (máx. 10 mg)'],
- ['Midazolam 5 mg/mL IM','⚠️ usual: peso × 0,04 mL',km(0.04*w,2,2,'mL'),'0,2 mg/kg (máx. 10 mg) — seu macete peso × 0,1 dá 0,5 mg/kg'],
+ ['Midazolam 5 mg/mL IM','peso × 0,04 mL',km(0.04*w,2,2,'mL'),'0,2 mg/kg (máx. 10 mg)'],
  ['Fenitoína 50 mg/mL — ataque','peso × 0,4 mL + 100 mL SF, 20–30 min',km(0.4*w,30,1,'mL'),'20 mg/kg (máx. 1.500 mg)'],
  ['Fenitoína — 1 amp + 245 mL SF (1 mg/mL)','peso × 20 mL',k(20*w,0,'mL'),'20 mg/kg'],
  ['Fenitoína — 2 mL + 8 mL SF (10 mg/mL)','peso × 2 mL',k(2*w,1,'mL'),'20 mg/kg'],
  ['Fenitoína — manutenção','5 mg/kg/dia 12/12h (12 h após ataque)',k(2.5*w,0,'mg por dose'),'1 mg/kg/min'],
- ['Fenobarbital 100 mg/mL — ataque','⚠️ peso × 0,2 mL da AMPOLA PURA, depois diluir em SG 5%',k(0.2*w,1,'mL'),'20 mg/kg'],
+ ['Fenobarbital 100 mg/mL — ataque','peso × 0,2 mL da ampola pura, depois diluir em SF/SG 5% e correr em 20 min',k(0.2*w,1,'mL'),'20 mg/kg'],
  ['Glicose (hipoglicemia)','2 mL/kg de SG 10% (1 parte G50% + 4 AD)',k(2*w,0,'mL')+` = ${k(0.4*w,1,'mL')} G50% + ${k(1.6*w,1,'mL')} AD`,'0,2 g/kg'],
  ['Ondansetrona 2 mg/mL EV','0,15 mg/kg (≤ 3 anos 0,1)',cr(0.05*w,Math.min(0.075*w,4),2,'mL'),'máx. 8 mg'],
  ['Naloxona 0,4 mg/mL','0,1 mg/kg (máx. 2 mg)',km(0.25*w,5,2,'mL'),'repetir a cada 2–3 min'],
@@ -829,7 +829,7 @@ html:w=>table({h:['Medicação','Macete','Para '+fmt(w)+' kg','Dose'],r:[
  ['Carvão ativado','1 g/kg (máx. 50 g) a 10% em água/suco',km(w,50,0,'g'),'até 1 h da ingestão'],
  ['Concentrado de hemácias','10–15 mL/kg em 1–2 h (máx. 4 h)',cr(10*w,15*w,0,'mL'),''],
  ['Plaquetas','1 U/7–10 kg (< 15 kg: 5–10 mL/kg)',w<15?cr(5*w,10*w,0,'mL'):cr(Math.ceil(w/10),Math.ceil(w/7),0,'U'),'em 30 min']]}),
-fix:['⚠️ = pontos em que o macete do bloco de notas não bate com a dose escrita ao lado. Mantive a dose padrão e deixei o seu macete anotado para você conferir.','Sem ⚠️ = conferi e o macete bate com a dose.']},
+fix:['Volumes calculados pelo peso da criança e limitados à dose máxima (marcados "máx." quando o teto é atingido).','Diluir EV em AD ou SF conforme a droga; IM sempre puro e no vasto lateral da coxa em &lt; 2 anos.']},
 {id:'h-hv',t:'Hidratação venosa (seu método)',g:'No hospital — criança',p:1,
 html:w=>{const vol=w<=10?100*w:w<=20?1000+50*(w-10):1500+20*(w-20);const pc=vol/100;
  const na=3*pc/1.7,kk=2*pc/1.3,ca=pc/0.5,mg=0.5*pc/0.8;const et=vol<=500?1:vol<=1000?2:vol<=1500?3:4;const hrs=24/et;
@@ -878,9 +878,11 @@ function meusBody(tp){
  if(tp.fix)h+=`<div class="blk b-fx"><h4>📌 Observação</h4><ul>${tp.fix.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
  return h;
 }
-MP.push(...MP2);const MEUS=MA.concat(MP);
+{const i=MP.findIndex(t=>t.id=='h-doses');const HD=MP.splice(i,1)[0];HD.t='Doses de urgência em mL (IM/EV)';HD.g='Prescrição hospitalar em mL';PED.push(HD)}
+MP2.forEach(t=>{t.g={'h-iot':'Sedação e analgesia','h-seringa':'Sedação e analgesia','h-rcp':'Emergências','h-neo':'Recém-nascido e lactente'}[t.id]||'Prescrição hospitalar em mL';PED.push(t)});
+const MEUS=MA.concat(MP);
 V.meus=(id)=>{if(id){const t0=MEUS.find(x=>x.id==id);if(t0)meusMode=t0.p?'p':'a'}const it=MEUS.filter(t=>meusMode=='a'?t.a:t.p);
- return `<h2 class="sec">Meus textos</h2><p class="lead">Seus blocos de notas (thayhanna e thayllahanna) organizados, com botão de copiar. Na criança, os espaços em branco já vêm preenchidos pelo peso.</p>
+ return `<h2 class="sec">Meus textos</h2><p class="lead">Seus textos do dia a dia (anamnese, evolução, condutas e receitas), com botão de copiar. Na criança, os espaços já vêm preenchidos pelo peso.</p>
  <div class="chips"><button class="chip ${meusMode=='a'?'on':''}" data-meus="a">Adulto · ${MA.length}</button><button class="chip ${meusMode=='p'?'on':''}" data-meus="p">Criança · ${MP.length}</button>${meusMode=='p'?`<span class="inline-in" style="margin-left:8px">Peso da criança <input type="number" id="pedW" value="${S.wp}" inputmode="decimal"> kg</span>`:''}</div>`+groups(it,'meus')};
 document.addEventListener('click',e=>{const t=e.target;
  if(t.dataset.meus){meusMode=t.dataset.meus;rerender();return}

@@ -1043,6 +1043,108 @@ alta:w=>['Limpar com água/soro; não romper bolhas íntegras','Sulfadiazina de 
 al:['Encaminhar a centro de queimados: > 10% SCQ (adulto), face, mãos, pés, genitais, articulações, elétrica/química, circunferencial, inalação.']}
 ];
 
+/* ================= EMERGÊNCIA — temas adicionais ================= */
+PS.push(
+{id:'intox',t:'Intoxicação exógena: abordagem e antídotos',g:'Abordagem inicial',f:['v','l','a'],kw:'intoxicação envenenamento antídoto carvão ativado overdose paracetamol organofosforado tricíclico ciatox',
+rx:w=>['ABCDE, monitor, glicemia capilar, ECG (QRS &gt; 100 ms e QTc), gasometria com ânion gap e osmolar gap, paracetamol e salicilato séricos se ingestão desconhecida.',
+ '<b>CIATox: 0800 722 6001</b> (24 h) — ligar para conduta específica.',
+ `Carvão ativado 1 g/kg = ${cm(w,50,0,'g')} VO/SNG em até 1–2 h da ingestão, só com via aérea protegida. Não adsorve: álcoois, ferro, lítio, cáusticos, hidrocarbonetos, metais.`,
+ 'Lavagem gástrica: excepcional (ingesta letal &lt; 1 h). Nunca em cáusticos ou hidrocarbonetos.',
+ 'Hemodiálise: lítio, metanol, etilenoglicol, salicilato, valproato e metformina graves.',
+ 'Agitação/convulsão tóxica: benzodiazepínico (diazepam 10 mg EV, repetir). Evitar fenitoína.',
+ 'Tentativa de suicídio: observação contínua, retirar objetos de risco, avaliação psiquiátrica antes da alta, notificação.'],
+tab:w=>({h:['Tóxico','Antídoto / conduta'],r:[
+ ['Paracetamol','N-acetilcisteína EV (21 h): 150 mg/kg em 1 h = '+cm(150*w,15000,0,'mg')+' · 50 mg/kg em 4 h = '+cm(50*w,5000,0,'mg')+' · 100 mg/kg em 16 h = '+cm(100*w,10000,0,'mg')+'. VO: 140 mg/kg e 70 mg/kg 4/4h × 17. Iniciar se nível acima da linha de tratamento (nomograma) ou &gt; 150 mg/kg ingeridos'],
+ ['Opioide','Naloxona 0,04–0,4 mg EV, repetindo a cada 2–3 min até FR ≥ 12 (apneia sem dependência: 2 mg). Infusão: 2/3 da dose eficaz por hora'],
+ ['Benzodiazepínico','Suporte. Flumazenil 0,2 mg EV (máx. 1 mg) só se uso agudo isolado, sem convulsivante e sem uso crônico'],
+ ['Organofosforado / carbamato','Atropina 1–2 mg EV, dobrar a cada 5 min até secar secreções e ausculta limpa (pode precisar de dezenas de mg) + pralidoxima 30 mg/kg EV. Retirar roupas e lavar a pele'],
+ ['Tricíclico (QRS &gt; 100 ms, arritmia)','Bicarbonato de sódio 8,4% 1–2 mEq/kg = '+cr(w,2*w,0,'mL')+' EV em bolus, repetir até QRS &lt; 100; manter pH 7,45–7,55'],
+ ['Betabloqueador','Glucagon 5 mg EV em 2 min (repetir) + insulina regular 1 UI/kg em bolus = '+c(w,0,'UI')+' e 0,5–1 UI/kg/h com glicose 25–50%; cálcio; vasopressor'],
+ ['Bloqueador de canal de cálcio','Gluconato de cálcio 10% 30–60 mL EV + insulina em dose alta (como acima) + vasopressor'],
+ ['Digoxina','Suspender; corrigir K e Mg; anticorpo antidigoxina se arritmia grave ou K &gt; 5. Bradicardia: atropina'],
+ ['Varfarina','Vitamina K 10 mg EV + complexo protrombínico 25–50 UI/kg se sangramento grave (ver Anticoagulação e reversão na UTI)'],
+ ['Heparina','Protamina 1 mg para cada 100 UI de heparina das últimas 2–3 h (máx. 50 mg), EV lento'],
+ ['Metanol / etilenoglicol','Etanol 10% EV (ataque 8 mL/kg) ou fomepizol + bicarbonato + hemodiálise; ácido fólico (metanol), tiamina e piridoxina (etilenoglicol)'],
+ ['Sulfonilureia','Glicose 25–50% em bolus + SG 10% contínuo; octreotida 50 mcg SC 6/6h; observar 24 h'],
+ ['Isoniazida (convulsão)','Piridoxina 1 g para cada g ingerido (5 g se desconhecido) EV'],
+ ['Monóxido de carbono','O₂ 100% em máscara com reservatório; câmara hiperbárica se síncope, neurológico, gestante, COHb &gt; 25%'],
+ ['Cianeto (incêndio em local fechado)','Hidroxocobalamina 5 g EV em 15 min'],
+ ['Anestésico local (toxicidade sistêmica)','Emulsão lipídica 20% 1,5 mL/kg = '+c(1.5*w,0,'mL')+' em bolus, depois 0,25 mL/kg/min'],
+ ['Distonia por neuroléptico/metoclopramida','Biperideno 2–5 mg IM/EV ou difenidramina 50 mg EV'],
+ ['Síndrome serotoninérgica','Suspender; benzodiazepínico; ciproeptadina 12 mg VO e 2 mg 2/2h; resfriar'],
+ ['Ferro','Desferroxamina 15 mg/kg/h EV se sintomas sistêmicos ou ferro &gt; 500 mcg/dL'],
+ ['Picada de cobra / escorpião','Soro específico pelo número de ampolas da gravidade (ver CIATox); analgesia (lidocaína local no escorpião)']]}),
+al:['Toxídromes: colinérgica (miose, secreção, bradicardia), anticolinérgica (midríase, pele seca e quente, retenção, delirium), simpaticomimética (midríase, sudorese, taquicardia, HAS), opioide (miose, apneia, coma).']},
+
+{id:'avch',t:'AVC hemorrágico, HSA e AIT',g:'Neurológico',f:['v','l','a'],kw:'avc hemorrágico hematoma hsa hemorragia subaracnóidea ait abcd2 nimodipino',
+rx:w=>['<b>AVC hemorrágico (TC confirma):</b>',
+ 'PAS alvo ~140 mmHg (manter 130–150) em até 1 h: nitroprussiato 50 mg + SG 5% 248 mL (0,3–3 mcg/kg/min) ou metoprolol 5 mg EV até 3x. Evitar queda &gt; 70 mmHg.',
+ `Reverter anticoagulação: varfarina → complexo protrombínico 25–50 UI/kg = ${cr(25*w,50*w,0,'UI')} + vitamina K 10 mg EV · dabigatrana → idarucizumabe 5 g · rivaroxabana/apixabana → complexo protrombínico 50 UI/kg · heparina → protamina.`,
+ 'Cabeceira 30°, glicemia 140–180, Tax &lt; 37,5, sem profilaxia anticonvulsivante, sem plaquetas de rotina (exceto se &lt; 100 mil e vai operar).',
+ 'Neurocirurgia: hematoma cerebelar &gt; 3 cm ou com compressão/hidrocefalia, hidrocefalia (DVE), piora neurológica.',
+ '<b>HSA:</b> cefaleia súbita "a pior da vida" → TC sem contraste (&lt; 6 h quase 100% sensível); TC normal e suspeita → punção lombar (xantocromia).',
+ 'Nimodipino 60 mg VO/SNG 4/4h por 21 dias. PAS &lt; 160 até tratar o aneurisma. Analgesia (dipirona, opioide), antiemético, reverter anticoagulação, angio-TC e neurocirurgia.',
+ '<b>AIT:</b> calcular ABCD2 (Calculadoras). ABCD2 ≥ 4 ou estenose: AAS 300 mg + clopidogrel 300 mg de ataque, depois AAS 100 mg + clopidogrel 75 mg por 21 dias e AAS isolado após. Investigar em até 24–48 h: angio-TC ou doppler de carótidas, ECG/Holter, ECO, glicemia e lipídios.',
+ 'AIT com FA: anticoagulação (início em 1–3 dias). Estenose carotídea sintomática ≥ 50–70%: endarterectomia em até 2 semanas.'],
+ex:w=>['TC de crânio (angio-TC se HSA ou suspeita de malformação)','Hemograma, coagulograma, função renal, glicemia, tipagem'],
+al:['Rebaixamento (Glasgow ≤ 8): IOT. Sinais de herniação: cabeceira 30°, manitol 1 g/kg ou NaCl 3% 250 mL, neurocirurgia já.']},
+
+{id:'trauma',t:'Trauma: politraumatizado e TCE no PS',g:'Abordagem inicial',f:['v','l','a'],kw:'trauma politrauma atls tce traumatismo crânio ácido tranexâmico regra canadense',
+rx:w=>['<b>XABCDE:</b> X = hemorragia exsanguinante (compressão, torniquete) · A = via aérea com proteção cervical · B = ventilação (pneumotórax hipertensivo → punção no 5º EIC linha axilar média) · C = 2 acessos calibrosos, FAST, pelve · D = Glasgow e pupilas · E = expor e aquecer.',
+ `Choque hemorrágico: cristaloide no máximo 1 L, depois sangue (1:1:1). Ácido tranexâmico 1 g EV em 10 min (até 3 h do trauma) + 1 g em 8 h. Hipotensão permissiva (PAS 80–90) exceto TCE (PAS ≥ 110).`,
+ '<b>TCE leve (Glasgow 13–15) — TC se (regra canadense):</b> Glasgow &lt; 15 após 2 h, suspeita de fratura aberta/afundamento, sinal de fratura de base (hemotímpano, Battle, guaxinim, rinoliquorreia), ≥ 2 vômitos, ≥ 65 anos, amnésia &gt; 30 min antes do trauma, mecanismo perigoso. Anticoagulado ou antiagregado: TC sempre.',
+ 'TCE sem indicação de TC ou TC normal: observar até Glasgow 15 e alta com acompanhante e orientações.',
+ 'TCE moderado/grave: Glasgow ≤ 8 → IOT; SatO₂ &gt; 94%, PaCO₂ 35–40, PAS ≥ 110, cabeceira 30°, glicemia normal, neurocirurgia.',
+ 'Profilaxia antitetânica conforme vacinação (Ferimentos).'],
+alta:w=>['Repouso relativo 24–48 h com um adulto acompanhando','Dipirona 1 g VO até 6/6h se dor (evitar AINE nas primeiras 24 h)','Voltar já se: sonolência, vômitos repetidos, piora da dor de cabeça, confusão, convulsão, fraqueza ou formigamento, saída de líquido pelo nariz/ouvido'],
+al:['Idoso com queda e anticoagulante: TC mesmo com trauma leve; hematoma subdural pode aparecer horas depois.']},
+
+{id:'epistaxe',t:'Epistaxe',g:'Vias aéreas e ORL',f:['l','a','vd'],kw:'epistaxe sangramento nasal tamponamento nitrato de prata',
+rx:w=>['Sentar, cabeça inclinada para a <b>frente</b>, comprimir as asas do nariz contra o septo por 10–15 min contínuos (sem soltar para olhar).',
+ 'Algodão com vasoconstritor (oximetazolina) ± lidocaína 2% na narina por 10 min.',
+ 'Ponto sangrante anterior visível: cauterização com nitrato de prata (um lado do septo por vez).',
+ 'Sem controle: tamponamento anterior (esponja nasal ou gaze com vaselina) por 48 h; ácido tranexâmico 500 mg (ampola) em algodão ajuda.',
+ 'Sangramento que desce pela orofaringe apesar do anterior = posterior: sonda de Foley 12–14 Fr insuflada com 10–15 mL de AD na rinofaringe + tamponamento anterior; internar e chamar ORL.',
+ 'Checar PA (tratar dor/ansiedade; anti-hipertensivo se muito elevada), hemoglobina e anticoagulação (INR); grave: ácido tranexâmico 1 g EV.'],
+alta:['Soro fisiológico nasal 3x/dia e vaselina/pomada na narina 2x/dia por 7 dias','Não assoar o nariz, não fazer esforço nem tomar banho muito quente por 48 h; não usar AAS/AINE','Retirar tampão em 48 h no PS; voltar se sangrar de novo']},
+
+{id:'ist',t:'IST: corrimentos, úlcera genital e sífilis',g:'Urinário e IST',f:['vd','az'],kw:'uretrite gonorreia clamídia corrimento vaginose candidíase tricomoníase sífilis herpes genital dip',
+rx:w=>['<b>Uretrite / cervicite:</b> ceftriaxona 500 mg IM + azitromicina 1 g VO dose única.',
+ '<b>Vaginose bacteriana</b> (odor de peixe, pH &gt; 4,5): metronidazol 500 mg VO 12/12h por 7 dias (gestante também).',
+ '<b>Candidíase</b> (prurido, grumos): fluconazol 150 mg VO dose única ou miconazol 2% creme vaginal à noite por 7 dias (gestante: só creme).',
+ '<b>Tricomoníase:</b> metronidazol 2 g VO dose única (ou 500 mg 12/12h por 7 dias) e tratar parceria.',
+ '<b>DIP leve/moderada:</b> ceftriaxona 500 mg IM dose única + doxiciclina 100 mg 12/12h + metronidazol 500 mg 12/12h por 14 dias; retirar DIU não é obrigatório. Grave/abscesso/gestante: internar.',
+ '<b>Úlcera genital:</b> sífilis primária (indolor, borda endurecida) → penicilina benzatina 2,4 milhões UI IM dose única (1,2 em cada glúteo); herpes (vesículas dolorosas) → aciclovir 400 mg 8/8h por 7–10 dias (recorrência 5 dias); cancroide (dolorosa, purulenta) → azitromicina 1 g dose única.',
+ '<b>Sífilis latente tardia ou de tempo indeterminado:</b> benzatina 2,4 milhões UI IM 1x/semana por 3 semanas. Alergia: doxiciclina 100 mg 12/12h 15 dias (30 se tardia) — gestante: dessensibilizar.',
+ 'Sempre: testes rápidos de HIV, sífilis, hepatites B e C; tratar parcerias; preservativo; notificar sífilis.'],
+al:['Sífilis na gestante: só penicilina benzatina trata o feto; parceiro tratado junto e VDRL mensal.']},
+
+{id:'violencia',t:'Violência sexual: profilaxias em até 72 h',g:'Urinário e IST',f:['l','a'],kw:'violência sexual estupro abuso pep profilaxia contracepção de emergência',
+rx:w=>['Acolher em local reservado; atendimento não depende de boletim de ocorrência. Notificação compulsória (e Conselho Tutelar se &lt; 18 anos).',
+ '<b>PEP HIV</b> (até 72 h, quanto antes melhor) por 28 dias: tenofovir/lamivudina 300/300 mg 1 cp + dolutegravir 50 mg 1 cp VO 1x/dia.',
+ '<b>Contracepção de emergência:</b> levonorgestrel 1,5 mg VO dose única (até 5 dias; melhor &lt; 72 h).',
+ '<b>IST:</b> ceftriaxona 500 mg IM + azitromicina 1 g VO + penicilina benzatina 2,4 milhões UI IM + metronidazol 2 g VO (pode ser adiado para não somar náusea à PEP).',
+ '<b>Hepatite B:</b> não vacinada ou incompleta → vacina + imunoglobulina anti-HBs 0,06 mL/kg IM (até 14 dias).',
+ 'Exames basais: teste rápido de HIV, sífilis, hepatites B e C, β-hCG. Coletar vestígios se possível. Profilaxia antitetânica se lesões.',
+ 'Seguimento: HIV, sífilis e hepatites em 30 e 90 dias; apoio psicológico.']},
+
+{id:'biologico',t:'Acidente com material biológico',g:'Abordagem inicial',f:['a','vd'],kw:'acidente perfurocortante agulha material biológico pep hiv hepatite b profissional',
+rx:w=>['Lavar com água e sabão (mucosa: soro fisiológico abundante). Não espremer, não usar cáusticos.',
+ 'Fonte conhecida: teste rápido de HIV, sífilis, hepatites B e C da fonte (com consentimento). Acidentado: mesmos testes basais.',
+ '<b>PEP HIV</b> se fonte positiva ou desconhecida com exposição de risco (até 72 h, ideal &lt; 2 h): tenofovir/lamivudina 300/300 mg + dolutegravir 50 mg VO 1x/dia por 28 dias. Fonte com teste rápido negativo: não iniciar.',
+ '<b>Hepatite B:</b> vacinado com anti-HBs ≥ 10 → nada. Não vacinado → vacina + imunoglobulina anti-HBs 0,06 mL/kg se fonte HBsAg+ ou desconhecida de alto risco. Vacinado sem resposta conhecida → dosar anti-HBs.',
+ 'Hepatite C: não há profilaxia; seguimento com anti-HCV e PCR.',
+ 'Notificar (SINAN) e abrir CAT. Seguimento em 30 e 90 dias.']},
+
+{id:'ansiedade',t:'Crise de ansiedade / ataque de pânico',g:'Psiquiatria e álcool',f:['a','vd'],kw:'ansiedade pânico hiperventilação benzodiazepínico',
+rx:w=>['Excluir causa orgânica conforme o quadro: ECG, glicemia capilar, SatO₂ (SCA, arritmia, TEP, hipoglicemia, hipertireoidismo, abstinência, drogas).',
+ 'Ambiente calmo, explicar que não é perigoso; respiração lenta (inspirar 4 s, expirar 6 s). Não usar saco de papel.',
+ 'Se necessário: clonazepam 0,5 mg SL/VO ou diazepam 5–10 mg VO ou alprazolam 0,5 mg VO (dose única).',
+ 'Recorrente: iniciar ISRS (sertralina 25 mg por 7 dias, depois 50 mg/dia) e encaminhar ao CAPS/psiquiatria/psicoterapia. Benzodiazepínico só por poucos dias.',
+ 'Ideação suicida: avaliar risco e não dar alta sem avaliação psiquiátrica.'],
+alta:['Sertralina 50 mg ---- 1 cp VO pela manhã (começar com meio cp por 7 dias)','Encaminhamento para CAPS/psiquiatria e psicoterapia','Orientar técnica de respiração e retornar se dor no peito, falta de ar persistente ou pensamentos de se machucar']}
+);
+
 /* ================= UTI ================= */
 const VASO=[
  // n, prep, conc (por mL), unid dose, faixa, inicial, unidConc
@@ -1133,16 +1235,16 @@ rx:w=>[`HNF (TEV): 80 UI/kg = ${c(80*w,0,'UI')} bolus + 18 UI/kg/h = ${c(18*w,0,
 
 /* ================= PADRÃO DE DILUIÇÃO: HGV × APP =================
  formato: [nome, preparo, concentração (unid/mL), unidade da dose, [faixa], dose inicial, unid. concentração, observação] */
-const NOTHGV='não consta na folha do HGV: padrão do app';
+const NOTHGV='';
 const VASO_HGV=[
- ['Noradrenalina','4 ampolas de 4 mg/4 mL (16 mL) + 234 mL SG 5%',64,'mcg/kg/min',[0.05,1.5],0.1,'mcg','A folha arredonda para 60 mcg/mL; a conta exata é 16 mg ÷ 250 mL = 64 mcg/mL. Confira se a ampola é em base ou hemitartarato.'],
+ ['Noradrenalina','4 ampolas de 4 mg/4 mL (16 mL) + 234 mL SG 5%',64,'mcg/kg/min',[0.05,1.5],0.1,'mcg','Confira o rótulo: 8 mg/4 mL de hemitartarato = 4 mg de base.'],
  ['Noradrenalina concentrada','8 ampolas (32 mL) + 218 mL SG 5%',128,'mcg/kg/min',[0.05,1.5],0.1,'mcg','Para restrição hídrica ou dose alta'],
  ['Adrenalina','6 ampolas de 1 mg (6 mL) + 94 mL SF 0,9%',60,'mcg/min',[1,20],2,'mcg','1 mcg/min = 1 mL/h'],
  ['Vasopressina','1 ampola de 20 UI (1 mL) + 99 mL SF 0,9%',0.2,'UI/min',[0.01,0.04],0.03,'UI','Dose fixa, não por kg: 0,03 UI/min = 9 mL/h'],
  ['Dobutamina','1 ampola de 250 mg/20 mL + 230 mL SF 0,9%',1000,'mcg/kg/min',[2.5,20],5,'mcg',''],
  ['Dobutamina concentrada','2 ampolas (40 mL) + 210 mL SF 0,9%',2000,'mcg/kg/min',[2.5,20],5,'mcg',''],
  ['Dopamina','5 ampolas de 50 mg/10 mL (50 mL) + 200 mL SF 0,9%',1000,'mcg/kg/min',[5,20],5,'mcg',''],
- ['Nitroglicerina','1 ampola de 50 mg/10 mL + 240 mL SF 0,9%',200,'mcg/min',[5,200],10,'mcg','A folha traz 0,5–10 mcg/kg/min; usei a faixa habitual em mcg/min (5–200), porque 10 mcg/kg/min daria 700 mcg/min em 70 kg.'],
+ ['Nitroglicerina','1 ampola de 50 mg/10 mL + 240 mL SF 0,9%',200,'mcg/min',[5,200],10,'mcg','Iniciar 5–10 mcg/min e subir 5–10 a cada 3–5 min até a dor/PA. Evitar se PAS < 90, IAM de VD ou inibidor de PDE-5.'],
  ['Nitroprussiato','1 ampola de 50 mg/2 mL + 248 mL SG 5%',200,'mcg/kg/min',[0.5,10],0.5,'mcg','Proteger da luz. Acima de 2 mcg/kg/min por mais de 24 h: risco de cianeto; 10 só por poucos minutos.'],
  ['Amiodarona (manutenção)','900 mg + SG 5% até 500 mL',1.8,'mg/min',[0.5,1],1,'mg',NOTHGV],
  ['Esmolol','2.500 mg em 250 mL',10000,'mcg/kg/min',[50,300],50,'mcg',NOTHGV],
@@ -1157,13 +1259,13 @@ const SEDO_HGV=[
  ['Dexmedetomidina','2 ampolas de 200 mcg/2 mL (4 mL) + 96 mL SF 0,9%',4,'mcg/kg/h',[0.2,1.5],0.4,'mcg','Ataque opcional 1 mcg/kg em 10 min (evitar no instável). Pode dar bradicardia.'],
  ['Atracúrio','20 mL (200 mg) + 80 mL SF 0,9%',2,'mg/kg/h',[0.24,1.2],0.5,'mg','Trocar a solução a cada 6 h.'],
  ['Cisatracúrio','50 mL (100 mg) + 50 mL SF 0,9%',1,'mg/kg/h',[0.06,0.18],0.1,'mg','Trocar a solução a cada 6 h. Não passar de 18 mL/h.'],
- ['Rocurônio','1 frasco de 50 mg/5 mL + 45 mL SF 0,9%',1000,'mcg/kg/min',[4,12],6,'mcg','⚠️ A folha diz 2 mg/mL, mas 50 mg em 50 mL dá 1 mg/mL (a conta aqui usa 1 mg/mL). Para 2 mg/mL: 2 frascos (10 mL) + 40 mL. Ataque 1,2 mg/kg; trocar a cada 6 h.'],
+ ['Rocurônio','1 frasco de 50 mg/5 mL + 45 mL SF 0,9%',1000,'mcg/kg/min',[4,12],6,'mcg','50 mg em 50 mL = 1 mg/mL. Para 2 mg/mL: 2 frascos (10 mL) + 40 mL. Ataque 1,2 mg/kg; trocar a cada 6 h.'],
  ['Insulina regular','100 UI (1 mL) + 99 mL SF 0,9%',1,'UI/kg/h',[0.05,0.14],0.1,'UI',NOTHGV]
 ];
 const curVaso=()=>(S.std||'hgv')=='hgv'?VASO_HGV:VASO;
 const curSedo=()=>(S.std||'hgv')=='hgv'?SEDO_HGV:SEDO;
-function stdChips(){return `<div class="chips" style="margin:4px 0 10px"><span style="font-size:.85rem;color:var(--mut);align-self:center">Diluição padrão:</span><button class="chip ${(S.std||'hgv')=='hgv'?'on':''}" data-std="hgv">HGV (Teresina)</button><button class="chip ${S.std=='app'?'on':''}" data-std="app">Padrão do app</button></div>`}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-std]');if(!t)return;S.std=t.dataset.std;save();rerender();toast('Diluição padrão: '+(S.std=='hgv'?'HGV':'app'))});
+function stdChips(){return `<div class="chips" style="margin:4px 0 10px"><span style="font-size:.85rem;color:var(--mut);align-self:center">Diluição padrão:</span><button class="chip ${(S.std||'hgv')=='hgv'?'on':''}" data-std="hgv">Padrão principal</button><button class="chip ${S.std=='app'?'on':''}" data-std="app">Padrão alternativo</button></div>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-std]');if(!t)return;S.std=t.dataset.std;save();rerender();toast('Diluição: '+(S.std=='hgv'?'padrão principal':'alternativa'))});
 
 /* ================= PEDIATRIA ================= */
 // [droga, mg/kg/dose, máx mg/dose, apresentação, mg/mL, posologia, observação]
@@ -1802,18 +1904,18 @@ const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.tex
 // ===== Módulos =====
 const MODS=[
  {k:'home',n:'Início',ic:'⌂'},
- {k:'sala',n:'Sala vermelha',ic:'🚨',d:'Doses de emergência já calculadas pelo peso, adulto e criança.',h:'Plantão'},
- {k:'meus',n:'Meus textos',ic:'📋',d:'Seus blocos de notas (adulto e criança) com copiar e doses preenchidas pelo peso.'},
- {k:'hosp',n:'Modelos do hospital',ic:'🏥',d:'Prescrições no formato do serviço (amp + mL AD), modelos de internação, maternidade e receitas.'},
- {k:'ps',n:'Pronto-socorro',ic:'⚡',d:'Por cor de ficha: prescrição no PS, exames, fluxograma e receita de alta.'},
- {k:'enf',h:'Módulos',n:'Enfermaria',ic:'🛏',d:'Prescrição de internação completa e receita de alta.'},
- {k:'uti',n:'UTI',ic:'❤',d:'Diluição, dose e vazão em mL/h pelo peso.'},
- {k:'ped',n:'Pediatria',ic:'🧸',d:'Doses pelo peso da criança, com volume e dose máxima.'},
- {k:'atb',n:'Antimicrobianos',ic:'🦠',d:'Espectro, empírico por síndrome, multirresistentes e ajuste renal.'},
- {k:'calc',h:'Ferramentas',n:'Calculadoras',ic:'∑',d:'Escores e fórmulas com busca e filtro por cenário.'},
- {k:'ecg',n:'ECG na prática',ic:'〰',d:'Conferir o exame, ler em 7 passos, supra e equivalentes, arritmias com conduta.'},
+ {k:'sala',n:'Sala vermelha',ic:'🚨',d:'Doses de emergência já calculadas pelo peso, adulto e criança, com diluição.',h:'Plantão'},
+ {k:'ps',n:'Emergência',ic:'⚡',d:'Por cor de ficha: conduta, prescrição, exames, fluxograma e receita de alta.'},
+ {k:'hosp',n:'Prescrições prontas',ic:'🏥',d:'Formato "1 amp + X mL AD": medicação rápida, internação, obstetrícia e receitas.'},
+ {k:'meus',n:'Meus textos',ic:'📋',d:'Anamnese, evolução, condutas e receitas para copiar (adulto e criança).'},
+ {k:'enf',n:'Enfermaria',ic:'🛏',d:'Evoluções, intercorrências e prescrição de internação com diluições.',h:'Internação'},
+ {k:'uti',n:'UTI',ic:'❤',d:'Drogas vasoativas e sedação em mL/h, ventilação, choque e checklist diário.'},
+ {k:'ped',n:'Pediatria',ic:'🧸',d:'Doses pelo peso em mg e mL: emergência, sedação, antibióticos, lactente e fórmulas.',h:'Pediatria'},
+ {k:'atb',n:'Antimicrobianos',ic:'🦠',d:'Espectro, empírico por síndrome, multirresistentes e ajuste renal.',h:'Consulta rápida'},
  {k:'med',n:'Medicamentos',ic:'💊',d:'A–Z: dose EV com preparo, receita VO e ajuste pela TFG.'},
- {k:'receita',n:'Montar receita',ic:'📝',d:'Junte itens de vários temas numa receita para copiar ou imprimir.'},
+ {k:'ecg',n:'ECG na prática',ic:'〰',d:'Conferir o exame, ler em 7 passos, supra e equivalentes, arritmias com conduta.'},
+ {k:'calc',n:'Calculadoras',ic:'∑',d:'Escores e fórmulas com busca e filtro por cenário.'},
+ {k:'receita',n:'Montar receita',ic:'📝',d:'Junte itens de vários temas numa receita para copiar ou imprimir.',h:'Ferramentas'},
  {k:'fund',n:'Fundamentos',ic:'📐',d:'Estrutura da prescrição, receituário, soluções, gotejamento e conversões.'},
  {k:'salvos',n:'Salvos',ic:'★',d:'Os temas que você marcou com estrela.'}
 ];
@@ -1825,6 +1927,7 @@ function buildNav(){
   const cur=(location.hash.slice(1)||'home').split('/')[0];
   $('#nav').innerHTML=MODS.map((m,i)=>(m.h?`<div class="nav-h">${m.h}</div>`:'')+`<a href="#${m.k}" class="${cur==m.k?'on':''}"><span class="ic">${m.ic}</span>${m.n}</a>`).join('');
   if(typeof updRxBadge=='function')updRxBadge();
+  if(typeof syncInputs=='function')syncInputs();
 }
 
 // ===== Render de tema =====
@@ -1875,8 +1978,8 @@ function groups(items,mod,order){
 const V={};
 V.home=()=>`
  <div class="hero"><span class="tag">Offline · conteúdo revisado dez/2026</span><h1>Prescrição de Bolso</h1>
- <p>Pronto-socorro, enfermaria, UTI, pediatria e antimicrobianos. O que prescrever, dose, via, diluição, exames e receita de alta, com as doses recalculadas pelo peso informado no menu.</p></div>
- <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">🚨</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><div class="grid">${MODS.slice(2).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
+ <p>Emergência, enfermaria, UTI e pediatria. O que prescrever, dose, via, diluição, exames e receita de alta, com as doses recalculadas pelo peso informado no menu.</p></div>
+ <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">🚨</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><h3 class="grp">Acesso rápido</h3><div class="chips">${[['#ps/sri','🫁 IOT adulto'],['#ped/h-iot','🧸 IOT criança'],['#ps/pcr','💔 PCR'],['#uti/vaso','💉 Vasoativas'],['#uti/sedo','😴 Sedação UTI'],['#ps/sepse','🦠 Sepse'],['#ps/anafilaxia','⚠️ Anafilaxia'],['#ps/ese','⚡ Convulsão'],['#ps/intox','☠️ Intoxicação'],['#ps/taqui','〰 Taquiarritmia'],['#ped/h-seringa','🧸 Seringa 24 mL'],['#meus/h-hv','🧸 Hidratação venosa'],['#ped/formulas','🍼 Fórmulas infantis'],['#hosp/m-iot','📋 IOT pronta']].map(x=>`<a class="chip" href="${x[0]}">${x[1]}</a>`).join('')}</div><div class="grid">${MODS.slice(2).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
  <h3 class="grp">Cor da ficha (Manchester)</h3>
  <div class="chips">${Object.entries(FICHA).map(([k,v])=>`<a class="chip" href="#ps" onclick="psFilter='${k}'"><span class="dot ${v[1]}"></span>${v[0]} · ${PS.filter(t=>t.f.includes(k)).length}</a>`).join('')}</div>
  <div class="note"><b>Uso responsável.</b> Material de apoio para médicos. Não substitui julgamento clínico, protocolo institucional nem bula. Doses de adulto com função renal e hepática normais, salvo indicação. Conferir alergias, gestação, interações, apresentação disponível no hospital e ajuste renal antes de prescrever.</div>
@@ -1896,7 +1999,7 @@ V.ps=()=>{
   const chips=[['todas','Todas',PS.length,'']].concat(Object.entries(FICHA).map(([k,v])=>[k,'Ficha '+v[0].toLowerCase(),PS.filter(t=>t.f.includes(k)).length,v[1]]));
   const hi=items.filter(t=>t.f.some(f=>['v','l','a'].includes(f)));
   const lo=items.filter(t=>!t.f.some(f=>['v','l','a'].includes(f)));
-  return `<h2 class="sec">Pronto-socorro</h2><p class="lead">Escolha a cor da ficha. Cada tema traz prescrição no PS, exames, fluxograma e receita para casa. Peso atual: <b>${fmt(S.w)} kg</b>.</p>
+  return `<h2 class="sec">Emergência</h2><p class="lead">Escolha a cor da ficha. Cada tema traz prescrição no PS, exames, fluxograma e receita para casa. Peso atual: <b>${fmt(S.w)} kg</b>.</p>
   <div class="chips">${chips.map(c=>`<button class="chip ${psFilter==c[0]?'on':''}" data-ps="${c[0]}">${c[3]?`<span class="dot ${c[3]}"></span>`:''}${c[1]} ${c[2]}</button>`).join('')}</div>
   ${hi.length?`<h3 class="grp" style="font-size:.95rem;color:var(--ink)">Fichas vermelha, laranja e amarela — sala vermelha, observação e internação</h3>`+groups(hi,'ps',PS_ORDER):''}
   ${lo.length?`<h3 class="grp" style="font-size:.95rem;color:var(--ink);margin-top:30px">Fichas verde e azul — consultório do PS, alta com receita</h3>`+groups(lo,'ps',PS_ORDER):''}`;
@@ -1906,7 +2009,7 @@ V.uti=()=>`<h2 class="sec">UTI</h2><p class="lead">Droga, apresentação, dilui�
 V.ped=()=>`<h2 class="sec">Pediatria</h2><p class="lead">Digite o peso da criança: as doses em destaque são recalculadas com o volume da apresentação e respeitando a dose máxima.</p>
  <div class="panel" style="padding:12px 16px"><span class="inline-in">Peso da criança <input type="number" id="pedW" value="${S.wp}" inputmode="decimal"> kg</span>
  <span class="inline-in">Sem balança? Idade <input type="number" id="pedAge" placeholder="anos" inputmode="decimal"> anos <select id="pedUnit"><option value="a">anos</option><option value="m">meses</option></select><button class="copy" id="pedEst">Estimar</button></span>
- <div id="pedEstOut" style="font-size:.88rem;color:var(--mut)"></div></div>`+groups(PED,'ped');
+ <div id="pedEstOut" style="font-size:.88rem;color:var(--mut)"></div></div>`+groups(PED,'ped',['Fundamentos','Emergências','Sedação e analgesia','Prescrição hospitalar em mL','Respiratório','Febre e infecções','Recém-nascido e lactente','Rotina','Teste-se']);
 V.atb=()=>`<h2 class="sec">Antimicrobianos</h2><p class="lead">O antibiótico certo cobre o germe provável, chega ao foco, na dose certa, pelo menor tempo eficaz. Doses de adulto; ajuste renal pelo ClCr do menu${S.cl!==''?` (<b>${S.cl} mL/min</b>)`:''}.</p>`+groups(ATB,'atb');
 V.fund=()=>`<h2 class="sec">Fundamentos da prescrição</h2><p class="lead">Estrutura, receituário, cálculos, soluções e populações especiais.</p>`+groups(FUND,'fund');
 V.salvos=()=>{
@@ -2015,7 +2118,8 @@ document.addEventListener('input',e=>{
   if(t.id=='medQ'){medQ=t.value;const pos=t.selectionStart;rerender();const n=$('#medQ');n.focus();n.setSelectionRange(pos,pos);return}
   if(t.id=='medCl'){S.cl=t.value;save();syncInputs();$$('.ren').forEach(()=>{});debounceRerender('#medCl');return}
   if(t.id=='pedW'){setW('wp',t.value,'#pedW');return}
-  if(t.id=='inW'||t.id=='inW2'){setW('w',t.value,'#'+t.id);return}
+  if(t.id=='inW2'){setW(mobKey(),t.value,'#inW2');return}
+  if(t.id=='inW'){setW('w',t.value,'#'+t.id);return}
   if(t.id=='inWP'){setW('wp',t.value,'#inWP');return}
   if(t.id=='inCl'){S.cl=t.value;save();debounceRerender('#inCl');return}
   if(t.id=='q')doSearch(t.value);
@@ -2024,7 +2128,8 @@ document.addEventListener('change',e=>{if(e.target.id=='espSel'){calcF.esp=e.tar
 let rrT;
 function debounceRerender(focusSel){clearTimeout(rrT);rrT=setTimeout(()=>{const f=document.activeElement&&document.activeElement.id;rerender();syncInputs();if(focusSel){const n=$(focusSel);if(n&&f&&('#'+f)==focusSel){n.focus();const v=n.value;n.value='';n.value=v}}},350)}
 function setW(k,val,focusSel){const n=parseFloat(String(val).replace(',','.'));if(!(n>0))return;S[k]=Math.round(n*10)/10;save();syncInputs(focusSel);debounceRerender(focusSel)}
-function syncInputs(skip){[['#inW','w'],['#inW2','w'],['#inWP','wp'],['#inCl','cl'],['#pedW','wp'],['#medCl','cl']].forEach(([s,k])=>{const e=$(s);if(e&&s!==skip&&document.activeElement!==e)e.value=S[k]})}
+function mobKey(){const k=(location.hash.slice(1)||'home').split('/')[0];return (k=='ped'||(k=='meus'&&typeof meusMode!='undefined'&&meusMode=='p'))?'wp':'w'}
+function syncInputs(skip){const l=document.querySelector('.mob-w');if(l&&l.firstChild)l.firstChild.textContent=mobKey()=='wp'?'🧸 kg ':'kg ';[['#inW','w'],['#inW2',mobKey()],['#inWP','wp'],['#inCl','cl'],['#pedW','wp'],['#medCl','cl']].forEach(([s,k])=>{const e=$(s);if(e&&s!==skip&&document.activeElement!==e)e.value=S[k]})}
 function applyTheme(){document.documentElement.dataset.theme=S.theme;document.documentElement.style.setProperty('--fs',S.fs+'px')}
 function estPeso(a,u){
   const m=u=='m'?a:a*12, y=m/12;let kg;
@@ -2238,7 +2343,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.id=='rxCrm'){S.crm=t.value;save();rxRefresh()}
  if(t.id=='rxOri'){S.rxOri=t.value;save();rxRefresh()}});
 
-/* ================= PEDIATRIA NO HOSPITAL — novos macetes (anotações de 15/12/2023 + receitas EG) ================= */
+/* ================= PEDIATRIA — prescrição hospitalar em mL ================= */
 const pc=(x,d=1,u='mL')=>c(x,d,u), pcm=(x,mx,d=1,u='mL')=>cm(x,mx,d,u);
 function tuboPed(w){ // estimativa de idade pelo peso (APLS) só para tubo
  const id=w<=4?0:w<=10?(w-4)/6:(w-8)/2; return id}
@@ -2264,7 +2369,7 @@ html:w=>{const age=tuboPed(w);const sem=age<1?(w<3?'3,0':w<5?'3,5':'3,5–4,0'):
  ['Pancurônio 2 mg/mL (puro)','peso × 0,05 mL',pcm(0.05*w,5,2),'0,1 mg/kg'],
  ['Atropina 0,5 mg/mL (pré-IOT &lt; 1 a ou bradicardia)','peso × 0,04 mL (mín. 0,2 mL)',c(Math.min(Math.max(0.04*w,0.2),1),2,'mL'),'0,02 mg/kg (mín. 0,1 mg; máx. 0,5 mg)'],
  ['Adrenalina 1 mg/mL: 1 mL + 9 mL SF (0,1 mg/mL)','peso ÷ 10 mL',pcm(w/10,10,1),'0,01 mg/kg (máx. 1 mg = 10 mL)']]})},
-fix:['⚠️ Midazolam: a anotação "fazer 10% do peso" (0,1 mL/kg) dá 0,1 mg/kg, abaixo dos 0,2–0,3 mg/kg escritos ao lado. A tabela usa 0,2–0,3 mL/kg.','⚠️ Succinilcolina: a regra (peso × 2) ÷ 2 só dá 2 mg/kg se o frasco de 100 mg for reconstituído em 5 mL (20 mg/mL). Se reconstituir em 10 mL (10 mg/mL), a mesma conta dá 1 mg/kg.','Adrenalina em bolus: a anotação limitava a 5 mL (0,5 mg); a dose máxima na PCR é 1 mg (10 mL da diluição).','Choque/hipotensão: deixe volume (20 mL/kg) e DVA prontos antes da indução.']},
+fix:['Midazolam 1 mg/mL: 0,2–0,3 mL/kg (cuidado: "10% do peso" dá só 0,1 mg/kg).','Succinilcolina: a regra "peso em mL" vale para o frasco de 100 mg reconstituído em 5 mL (20 mg/mL) e diluído 1 + 9. Em 10 mL, a mesma conta dá metade da dose.','Instável: preferir cetamina; fentanil em dose menor ou omitir. Atropina antes da laringoscopia em < 1 ano ou se usar succinilcolina em dose repetida.','Choque/hipotensão: deixe volume (20 mL/kg) e DVA prontos antes da indução.']},
 
 {id:'h-seringa',t:'Sedação e drogas vasoativas em seringa de 24 mL (1 mL/h)',g:'No hospital — criança',p:1,
 html:w=>{const rows=[
@@ -2278,7 +2383,7 @@ html:w=>{const rows=[
  return table({h:['Droga','Fórmula (mL da droga)','Para '+fmt(w)+' kg','Dose a 1 mL/h','Ajuste'],r:rows.map(r=>[r[0],r[1],ser24(r[2]),r[3],r[4]])})+
  `<div class="blk b-rx"><h4>📋 Adrenalina sem seringa de 24<button class="copy" data-ct>Copiar</button></h4><pre class="mytxt">ADRENALINA 1 MG/ML - 03 ML + 100 ML SF 0,9% (≈ 29 MCG/ML), EV, EM BIC: CORRER ${c(w,1,'ML/H')} (PESO EM ML/H ≈ 0,5 MCG/KG/MIN). FAIXA 0,1–1 MCG/KG/MIN = ${cr(w*0.2,w*2,1,'ML/H')}</pre></div>
  <div class="blk b-rx"><h4>📋 Sedação contínua (midazolam + fentanil na mesma seringa)<button class="copy" data-ct>Copiar</button></h4><pre class="mytxt">MIDAZOLAM 5 MG/ML ${c(0.2*w*24/5,1,'ML')} + FENTANIL 50 MCG/ML ${c(2*w*24/50,1,'ML')} + SG 5% ATÉ COMPLETAR ${c(Math.ceil((0.2*w*24/5+2*w*24/50)/24)*24,0,'ML')}, EV, EM BIC A ${c(Math.ceil((0.2*w*24/5+2*w*24/50)/24),0,'ML/H')} (0,2 MG/KG/H + 2 MCG/KG/H), TITULAR ACM</pre></div>`},
-fix:['Lógica: a seringa leva a dose de 24 h; completar com SG 5% até 24 mL (ou múltiplo de 24) e correr a 1 mL/h = dose escolhida. 2 mL/h = dobro.','⚠️ Morfina: a anotação dividia por 1.000 (vale para morfina 1 mg/mL). Com a ampola de 10 mg/mL, dividir por 10.000.','Midazolam na crise convulsiva refratária: 0,05–0,4 mg/kg/h, subindo de 0,05–0,1 a cada 15 min.','Propofol em infusão contínua na criança: evitar (síndrome da infusão do propofol); bolus de 1–2 mg/kg na indução é ok.']},
+fix:['Lógica: a seringa leva a dose de 24 h; completar com SG 5% até 24 mL (ou múltiplo de 24) e correr a 1 mL/h = dose escolhida. 2 mL/h = dobro.','Morfina: com a ampola de 10 mg/mL divide por 10.000; com a de 1 mg/mL, por 1.000.','Midazolam na crise convulsiva refratária: 0,05–0,4 mg/kg/h, subindo de 0,05–0,1 a cada 15 min.','Propofol em infusão contínua na criança: evitar (síndrome da infusão do propofol); bolus de 1–2 mg/kg na indução é ok.']},
 
 {id:'h-atbev',t:'Antibióticos EV pelo peso (macetes em mL)',g:'No hospital — criança',p:1,
 html:w=>table({h:['Antibiótico (preparo)','Regra','Para '+fmt(w)+' kg','Dose · intervalo · máx.'],r:[
@@ -2302,7 +2407,7 @@ html:w=>table({h:['Antibiótico (preparo)','Regra','Para '+fmt(w)+' kg','Dose ·
  ['Ciprofloxacino 2 mg/mL (bolsa)','peso × 5 mL, 60 min',pcm(5*w,200,0),'10 mg/kg 12/12h · máx. 400 mg/dose'],
  ['Aciclovir 250 mg + 10 mL (25 mg/mL)','peso × 0,4 mL, rediluir ≤ 7 mg/mL, 1 h',pcm(0.4*w,20),'10 mg/kg 8/8h (encefalite: 10–15 até 12 a, 20 mg/kg &lt; 3 m)'],
  ['Fluconazol 2 mg/mL','D1: peso × 5 mL · depois peso × 2,5–3 mL',pcm(5*w,200,0)+' → '+pcm(3*w,200,0),'D1 10 mg/kg, depois 6 mg/kg 1x/dia · máx. 400 mg']]}),
-fix:['⚠️ Oxacilina: "P/2" só dá 50 mg/kg com o frasco de 500 mg em 5 mL (100 mg/mL). Em 20 mL (25 mg/mL) a dose seria peso × 2 mL.','⚠️ Cefazolina: na planilha de receitas, "5 a 7,5 mL/kg" (e "0,4 a 1,7 mL/kg") de uma solução de 100 mg/mL daria 500–750 mg/kg por dose — erro de digitação. A dose correta é 25–50 mg/kg 8/8h (0,25–0,5 mL/kg).','⚠️ Meropenem 120 mg/kg/dia é dose de meningite; nas demais infecções, 60 mg/kg/dia.','⚠️ Levofloxacino: a anotação "5 mg/kg/dia" está baixa. Criança: 10 mg/kg 12/12h (6 m–5 a) ou 10 mg/kg 1x/dia (≥ 5 a), máx. 750 mg/dia.','Vancomicina: a anotação usa 40 mg/kg/dia (10 mg/kg 6/6h); hoje se usa 60 mg/kg/dia (15 mg/kg 6/6h) e nível sérico.','Ajuste renal na criança: ver Antimicrobianos ▸ ajuste renal e a ficha do serviço.']},
+fix:['Oxacilina: "peso ÷ 2 mL" vale para 500 mg em 5 mL (100 mg/mL); se diluir em 20 mL, são peso × 2 mL.','Levofloxacino: 10 mg/kg 12/12h (6 m–5 a) ou 10 mg/kg 1x/dia (≥ 5 a), máx. 750 mg/dia.','Vancomicina: 60 mg/kg/dia (15 mg/kg 6/6h) com vale antes da 4ª dose (alvo 10–15; 15–20 em infecção grave/SNC).','Ajuste renal na criança: ver Antimicrobianos ▸ ajuste renal e a ficha do serviço.']},
 
 {id:'h-rcp',t:'PCR e glicose: doses em mL',g:'No hospital — criança',p:1,
 html:w=>table({h:['Droga (preparo)','Regra','Para '+fmt(w)+' kg','Dose'],r:[
@@ -2344,7 +2449,7 @@ DOSE 400 MG/KG/DIA × 5 DIAS = ${c(0.4*w,1,'G/DIA')} = ${c(0.4*w*20,0,'ML/DIA')}
  ['Metilprednisolona — pulso','30 mg/kg/dia (máx. 1 g), em SF 1 mL para cada 4 mg (máx. 250 mL), 4 h, PA 30/30 min',c(Math.min(30*w,1000),0,'mg')+' em '+c(Math.min(30*w/4,250),0,'mL')],
  ['Lavagem retal','Solução glicerinada aquecida 10 mL/kg, gota a gota',c(10*w,0,'mL')],
  ['Reposição de resíduo gástrico','Volume ÷ 2 de SF 0,9% + ÷ 2 de SG 5% + KCl 10% 0,8 mL a cada 100 mL, em 2 h','ex.: 180 mL → 90 SF + 90 SG + KCl 1,5 mL']]})},
-fix:['⚠️ Ferro EV: a anotação dizia "ampola de 5 mL com 200 mg". O sacarato férrico (Noripurum EV) tem 100 mg/5 mL (20 mg/mL); 0,15 mL/kg = 3 mg/kg.','Pulsoterapia: a anotação não trazia o teto — máximo 1 g/dia.','Imunoglobulina: se febre, calafrio ou queda da PA, voltar para a velocidade anterior.']},
+fix:['Ferro EV (sacarato férrico): 100 mg/5 mL (20 mg/mL); 0,15 mL/kg = 3 mg/kg.','Pulsoterapia: máximo 1 g/dia, 3 dias.','Imunoglobulina: se febre, calafrio ou queda da PA, voltar para a velocidade anterior.']},
 
 {id:'h-uti-calc',t:'Superfície corporal, oferta hídrica e VIG',g:'No hospital — criança',p:1,
 html:w=>{const sc=(w*4+7)/(w+90);return table({h:['Cálculo','Fórmula','Para '+fmt(w)+' kg'],r:[
@@ -2375,10 +2480,10 @@ html:w=>table({h:['Medicação','Regra','Para '+fmt(w)+' kg','Dose'],r:[
  ['Sulfato de magnésio 10% (mal asmático)','peso ÷ 2 mL em 50 mL SF, 20–30 min',pcm(w/2,20,1),'50 mg/kg (máx. 2 g)'],
  ['Flumazenil 0,1 mg/mL','1 mL a cada 10 kg',pcm(w/10,2,1),'0,01 mg/kg (máx. 0,2 mg/dose)'],
  ['Naloxona 0,4 mg/mL','intoxicação: peso × 0,25 mL',pcm(0.25*w,5,2),'0,1 mg/kg (máx. 2 mg)']]}),
-fix:['⚠️ Cetorolaco: "10% do peso" da diluição 10 mg/mL dá 1 mg/kg; a dose pediátrica é 0,5 mg/kg (5% do peso), máx. 30 mg.','⚠️ Difenidramina: a anotação "P × 0,5 ÷ 50" dá 0,5 mg/kg; a dose usual é 1 mg/kg (peso ÷ 50 mL), máx. 50 mg.','⚠️ Naloxona "0,5 mL para todo mundo": na intoxicação a dose é por peso (0,1 mg/kg); para depressão respiratória por opioide terapêutico, doses menores (0,001–0,005 mg/kg) e repetir.','⚠️ Midazolam na convulsão: "P ÷ 50 mL" da ampola 5 mg/mL dá 0,1 mg/kg; a dose é 0,15–0,3 mg/kg (IM/EV 0,2 mg/kg).','⚠️ Ibuprofeno 100 mg/mL: são 10 mg por gota (não 20). 1 gota/kg = 10 mg/kg.','⚠️ Sódio corrigido na CAD: (glicemia − 100) ÷ 100 × 1,6 → glicemia 400 = 1,6 × 3 = 4,8 (a anotação escreveu 1,6 × 4).','Amoxicilina-clavulanato 400 mg/5 mL: no máximo 10 mL por dose (≈ dose adulta); a partir de 40 kg, comprimido.']}
+fix:['Naloxona: intoxicação 0,1 mg/kg (máx. 2 mg); depressão respiratória por opioide em dose terapêutica: 0,001–0,005 mg/kg e repetir.','Midazolam na convulsão: 0,2 mg/kg IM/EV/nasal = peso × 0,04 mL da 5 mg/mL.','Ibuprofeno 100 mg/mL: 10 mg por gota (1 gota/kg = 10 mg/kg). 50 mg/mL: 5 mg por gota (2 gotas/kg).','Sódio corrigido: Na + 1,6 × (glicemia − 100) ÷ 100.','Amoxicilina-clavulanato 400 mg/5 mL: máx. 10 mL por dose; ≥ 40 kg, comprimido 875 mg.']}
 ];
 
-/* ---------- Antibióticos e corticoide VO (planilha de receitas) ---------- */
+/* ---------- Antibióticos e corticoide VO ---------- */
 MP2.push({id:'h-vo',t:'Antibióticos e corticoide VO pelo peso (receitas em mL)',g:'No hospital — criança',p:1,
 html:w=>table({h:['Medicação','Regra','Para '+fmt(w)+' kg','Dose · máx.'],r:[
  ['Amoxicilina 250 mg/5 mL','peso ÷ 2 mL 12/12h, 7–10 dias',pcm(w/2,20),'50 mg/kg/dia · máx. 500 mg/dose (10 mL)'],
@@ -2393,12 +2498,12 @@ html:w=>table({h:['Medicação','Regra','Para '+fmt(w)+' kg','Dose · máx.'],r:
  ['Cefuroxima 250 mg/5 mL','peso × 0,3 mL 12/12h',pcm(0.3*w,10),'30 mg/kg/dia · máx. 500 mg/dose'],
  ['Prednisolona 3 mg/mL','peso ÷ 3 mL 1x/dia, 3–5 dias',pcm(w/3,13.5),'1 mg/kg · máx. 40 mg (13,5 mL)'],
  ['Prednisolona 11 mg/mL gotas','1,8 gota/kg 1x/dia',pcm(1.8*w,73,0,'gotas'),'1 mg/kg · máx. 40 mg']]}),
-fix:['⚠️ Azitromicina: na planilha está "peso ÷ 4 mL por 5 dias" (10 mg/kg/dia × 5 = dose total dobrada). Use 10 mg/kg/dia por 3 dias, ou 10 mg/kg no 1º dia e 5 mg/kg (peso ÷ 8 mL) do 2º ao 5º.','⚠️ Ondansetrona EV da planilha "0,1 × peso mL" dá 0,2 mg/kg; a dose é 0,15 mg/kg (0,075 × peso mL), máx. 4 mg em < 40 kg.']});
+fix:['Azitromicina: 10 mg/kg/dia por 3 dias, ou 10 mg/kg no D1 e 5 mg/kg (peso ÷ 8 mL) do D2 ao D5. Faringite: 12 mg/kg/dia por 5 dias.','Ondansetrona EV: 0,15 mg/kg (peso × 0,075 mL da 2 mg/mL), máx. 4 mg em < 40 kg.']});
 
-/* ---------- Protocolos que ela mandou: asma PMI, crise convulsiva, CAD ---------- */
+/* ---------- Upgrades: asma grave, crise convulsiva, CAD ---------- */
 (function(){const f=id=>PED.find(t=>t.id==id);
 const a=f('asmaped');
-a.blocks=[['Mal asmático grave — protocolo PMI (prescrição)',w=>{const v100=w*10<=100;return H(`1) MONITORIZAÇÃO + ACESSO VENOSO + GLICEMIA CAPILAR
+a.blocks=[['Crise grave / mal asmático (prescrição)',w=>{const v100=w*10<=100;return H(`1) MONITORIZAÇÃO + ACESSO VENOSO + GLICEMIA CAPILAR
 2) O2 EM MÁSCARA COM RESERVATÓRIO 6 L/MIN OU VENTURI 50% 12 L/MIN
 3) SALBUTAMOL 5 MG/ML - 10 GOTAS + 5 ML SF 0,9%, INALATÓRIO COM O2 6 L/MIN, 20/20 MIN (3 ETAPAS), INTERCALADO COM IPRATRÓPIO, POR ATÉ 3 H
    (OU SPRAY 100 MCG: §puf§ JATOS COM ESPAÇADOR — 1 JATO A CADA 2 KG, 6 A 10)
@@ -2411,8 +2516,8 @@ a.blocks=[['Mal asmático grave — protocolo PMI (prescrição)',w=>{const v100
 8) MANTER SALBUTAMOL 1/1H; CONSIDERAR VNI; REAVALIAR A CADA 30-60 MIN
 9) EXAMES: RX DE TÓRAX, GASOMETRIA, ELETRÓLITOS, HEMOGRAMA, PCR, GLICEMIA`,
 {puf:c(Math.max(6,Math.min(10,Math.round(w/2))),0),atr:c(w<20?20:40,0),hfr:v100?'100 MG':'500 MG',hc:v100?'20':'100',hat:c(Math.min(10*w,500)/(v100?20:100),1),hmg:c(Math.min(10*w,500),0),hmt:c(5*w/(v100?20:100),1),hmm:c(5*w,0),pred:c(Math.min(w,60)/3,1),mg:c(Math.min(w/2,20),1)})}]];
-a.fix=['Protocolo PMI: ataque de hidrocortisona 10 mg/kg (máx. 500 mg), manutenção 5 mg/kg 6/6h nas primeiras 24 h. Frasco de 100 mg em 5 mL = 20 mg/mL (10 × peso ÷ 20); de 500 mg em 5 mL = 100 mg/mL (10 × peso ÷ 100). O site escolhe o frasco de 100 mg até 10 kg.','Acima de ~40 kg, 5 mg/kg 6/6h passa da dose de adulto (100–200 mg 6/6h): use a dose de adulto como teto.','Sem resposta a beta-2 + corticoide + magnésio + VNI: IOT e vaga de UTI. SNG aberta e SVD (diurese 1–2 mL/kg/h) se necessário.'];
-a.src='Protocolo de mal asmático grave — Prontomed Infantil (PMI) 2022.';
+a.fix=['Hidrocortisona: ataque 10 mg/kg, manutenção 5 mg/kg 6/6h nas primeiras 24 h. Frasco de 100 mg em 5 mL = 20 mg/mL (10 × peso ÷ 20); de 500 mg em 5 mL = 100 mg/mL (10 × peso ÷ 100). Até 10 kg o cálculo usa o de 100 mg.','Acima de ~40 kg, 5 mg/kg 6/6h passa da dose de adulto (100–200 mg 6/6h): use a dose de adulto como teto.','Sem resposta a beta-2 + corticoide + magnésio + VNI: IOT e vaga de UTI. SNG aberta e SVD (diurese 1–2 mL/kg/h) se necessário.'];
+a.src='GINA 2024; SBP.';
 
 const cv=f('convped');
 cv.fl=w=>[`<b>0–5 min:</b> via aérea, O₂ 100%, oximetria, monitor, acesso, glicemia capilar. Hipoglicemia: SG 10% 2,5 mL/kg = ${c(2.5*w,0,'mL')}; sem acesso: glucagon 0,03 mg/kg = ${cm(0.03*w,1,2,'mg')} IM/SC (1 mg/mL: ${cm(0.03*w,1,2,'mL')}).`,
@@ -2420,8 +2525,8 @@ cv.fl=w=>[`<b>0–5 min:</b> via aérea, O₂ 100%, oximetria, monitor, acesso, 
  'Persiste após 5 min: repetir o benzodiazepínico 1 vez.',
  `<b>2ª linha (persiste):</b> fenitoína 20 mg/kg = ${cm(20*w,1500,0,'mg')} (50 mg/mL: ${cm(0.4*w,30,1,'mL')}) em SF, ≤ 1 mg/kg/min (máx. 50 mg/min); pode completar +10 mg/kg · em uso crônico de fenitoína: fenobarbital 20 mg/kg = ${c(20*w,0,'mg')} (100 mg/mL: ${c(0.2*w,1,'mL')}) · levetiracetam 40–60 mg/kg = ${cr(40*w,Math.min(60*w,4500),0,'mg')} EV em 10–15 min · ácido valproico 40 mg/kg = ${cm(40*w,3000,0,'mg')} (evitar &lt; 2 anos e hepatopatia).`,
  `<b>Refratário (&gt; 30–60 min) — UTI:</b> midazolam 0,2 mg/kg = ${cm(0.2*w,10,1,'mg')} em bolus, depois 0,1 mg/kg/h = ${c(0.1*w,2,'mg/h')} (titular até 0,4) · ou tiopental 1–3 mg/kg e 3–5 mg/kg/h · ou propofol · IOT e EEG.`];
-cv.fix=['Crise febril simples (6 m–5 a, generalizada, &lt; 15 min, única em 24 h): não precisa de exames, EEG nem imagem; procurar e tratar o foco; observar ~2 h e orientar.','Crise febril complexa (&gt; 15 min, focal ou repetida): internar/observar, investigar. Punção lombar obrigatória se sinais meníngeos; considerar se 6–12 meses com vacinação incompleta ou se já em antibiótico.','Letargia, petéquias, rigidez de nuca, fontanela abaulada: tratar como meningite.','Pós-TCE: TC de crânio. Punção só com o paciente estável e sem sinais de hipertensão intracraniana.','O artigo cita fenitoína 25–30 mg/kg; o habitual é 20 mg/kg, com mais 10 mg/kg se necessário (total 30).'];
-cv.src='Manejo das crises convulsivas na emergência pediátrica (Acta Médica); suas anotações.';
+cv.fix=['Crise febril simples (6 m–5 a, generalizada, &lt; 15 min, única em 24 h): não precisa de exames, EEG nem imagem; procurar e tratar o foco; observar ~2 h e orientar.','Crise febril complexa (&gt; 15 min, focal ou repetida): internar/observar, investigar. Punção lombar obrigatória se sinais meníngeos; considerar se 6–12 meses com vacinação incompleta ou se já em antibiótico.','Letargia, petéquias, rigidez de nuca, fontanela abaulada: tratar como meningite.','Pós-TCE: TC de crânio. Punção só com o paciente estável e sem sinais de hipertensão intracraniana.','Fenitoína: 20 mg/kg; se não cessar, mais 10 mg/kg (total 30).'];
+cv.src='AES 2016; ILAE; SBP.';
 
 const cd=f('cadped');
 cd.tab={h:['Gravidade','pH','Bicarbonato'],r:[['Leve','&lt; 7,3','&lt; 18'],['Moderada','&lt; 7,2','&lt; 10'],['Grave','&lt; 7,1','&lt; 5']]};
@@ -2430,8 +2535,173 @@ cd.blocks=[['Insulina e potássio (prescrição)',w=>H(`INSULINA REGULAR 100 UI/
 ALTERNATIVA (LEVE): INSULINA ULTRARRÁPIDA §uu§ UI (0,15 UI/KG), SC, 2/2H
 POTÁSSIO 40 MEQ/L NO SORO (SE K 3,5-5,5 E DIURESE): KCL 19,1% 8 ML OU KCL 10% 15 ML EM CADA 500 ML
 GASOMETRIA VENOSA, NA, K, CL, MG, P, UREIA E CREATININA 2/2-4/4H; GLICEMIA CAPILAR 1/1H; BALANÇO HÍDRICO`,{r1:c(w,1),r05:c(w/2,1),uu:c(0.15*w,1)})]];
-cd.fix=['Todos internam; o protocolo indica UTI até resolver a acidose. Quadro leve que aceita VO: dispensa soro EV.','Sódio corrigido = Na + 1,6 × (glicemia − 100) ÷ 100.','K &lt; 3,5: repor antes/junto e segurar a insulina; K &gt; 5,5: só após diurese e queda do K. Fósforo &lt; 1: fosfato de potássio EV.','Edema cerebral: cefaleia, rebaixamento, bradicardia, HAS, queda da saturação → tratar já (manitol ou NaCl 3%) e reduzir a velocidade do soro.'];
-cd.src='Guia do episódio de cuidado CAD em crianças (Einstein, 2023) / ISPAD 2022.';
+cd.fix=['Todos internam; moderada/grave, &lt; 5 anos ou alteração neurológica: UTI até resolver a acidose. Quadro leve que aceita VO: dispensa soro EV.','Sódio corrigido = Na + 1,6 × (glicemia − 100) ÷ 100.','K &lt; 3,5: repor antes/junto e segurar a insulina; K &gt; 5,5: só após diurese e queda do K. Fósforo &lt; 1: fosfato de potássio EV.','Edema cerebral: cefaleia, rebaixamento, bradicardia, HAS, queda da saturação → tratar já (manitol ou NaCl 3%) e reduzir a velocidade do soro.'];
+cd.src='ISPAD 2022.';
+})();
+
+/* ---------- Lactente: fórmulas, regurgitação/DRGE, APLV, cólica, constipação ---------- */
+function formVol(w){const dia=Math.min(150*w,1000);return {dia,m8:dia/8,m6:dia/6,g:dia*4.5/30,lat:dia*4.5/30*30/400}}
+function formRx(nome,w){const v=formVol(w);return H(`${nome} - 1 MEDIDA RASA PARA CADA 30 ML DE ÁGUA FERVIDA (MORNA)
+OFERECER §m8§ ML (§k8§ MEDIDAS) DE 3/3H (8X/DIA) OU §m6§ ML (§k6§ MEDIDAS) DE 4/4H (6X/DIA) — META ≈ §dia§ ML/DIA
+PREPARAR NA HORA; DESPREZAR SOBRAS APÓS 1 H
+CONSUMO ≈ §g§ G/DIA = §lat§ LATAS DE 400 G POR MÊS`,{m8:c(Math.max(30,Math.round(v.m8/30)*30),0),k8:c(Math.max(1,Math.round(v.m8/30)),0),m6:c(Math.max(30,Math.round(v.m6/30)*30),0),k6:c(Math.max(1,Math.round(v.m6/30)),0),dia:c(v.dia,0),g:c(v.g,0),lat:c(Math.ceil(v.lat),0)})}
+const LACT=[
+{id:'formulas',t:'Fórmulas infantis: qual usar, preparo e volume',g:'Recém-nascido e lactente',p:1,kw:'fórmula leite artificial nan aptamil enfamil pepti neocate alfamino althera alfaré pregomin nutramigen AR sem lactose soja',
+tab:{h:['Tipo','Quando usar','Exemplos no Brasil'],r:[
+ ['Partida (1) / seguimento (2)','Sem aleitamento ou complemento. 1 até 6 meses, 2 de 6–12 meses','Nan Supreme/Comfor 1 e 2, Aptamil Profutura 1 e 2, Enfamil Premium 1 e 2'],
+ ['Prematuro','RN pré-termo / baixo peso até ~40–52 semanas corrigidas','Pré-Nan, Aptamil Pré, Enfamil Prematuros'],
+ ['Antirregurgitação (AR)','Regurgitação que incomoda com bom ganho de peso, sem suspeita de APLV','Nan AR, Aptamil AR, Enfamil AR'],
+ ['Sem lactose','Raramente: diarreia persistente com intolerância secundária. Não serve para APLV','Nan Sem Lactose, Aptamil Sem Lactose, Enfamil O-Lac'],
+ ['Parcialmente hidrolisada (HA)','Não trata APLV (não usar no diagnóstico nem no tratamento)','Nan HA, Aptamil HA'],
+ ['Soja','APLV mediada por IgE, &gt; 6 meses, sem sintomas gastrointestinais','Aptamil Soja 1/2, Nan Soy'],
+ ['<b>Extensamente hidrolisada (FEH)</b>','<b>1ª escolha na APLV</b> e na prova terapêutica de regurgitação/DRGE com suspeita de APLV','Proteína do soro: Aptamil Pepti, Althéra (com lactose), Alfaré (sem lactose, com TCM), Pregomin Pepti · Caseína: Nutramigen, Pregestimil'],
+ ['<b>Aminoácidos (FAA)</b>','Anafilaxia, falha da FEH após 2–4 sem, enterocolite (FPIES) grave, desnutrição/sangramento importante, esofagite eosinofílica, múltiplas alergias','Neocate LCP, Alfamino, Puramino, AminoMed']]},
+blocks:[['Prescrição de fórmula pelo peso (150 mL/kg/dia, máx. 1 L)',w=>formRx('FÓRMULA INFANTIL [NOME]',w)]],
+fix:['Preparo: quase todas são 1 medida rasa (4,3–4,6 g) para 30 mL de água fervida e amornada — 4 medidas = 120 mL. Não concentrar nem diluir mais.','Volume: 150 mL/kg/dia até 6 meses (100–120 kcal/kg/dia), sem passar de ~1 L/dia; depois dos 6 meses, 500–700 mL/dia + alimentação complementar.','Volume aproximado por mamada: 1º mês 60–90 mL (8x) · 2º mês 90–120 mL (7x) · 3–4 m 120–150 mL (6x) · 4–6 m 150–210 mL (5–6x).','Composto lácteo e leite de vaca integral não são fórmula: não usar &lt; 1 ano. Leite de cabra e bebidas vegetais não tratam APLV.','Prioridade sempre: aleitamento materno exclusivo até 6 meses.']},
+
+{id:'drge',t:'Regurgitação e DRGE do lactente: o que fazer',g:'Recém-nascido e lactente',p:1,kw:'refluxo drge regurgitação vômito lactente omeprazol esomeprazol fórmula AR espessada',
+fl:w=>[{q:'Tem sinal de alarme?',b:[['Sim — investigar (não é refluxo até provar)','Vômito bilioso ou em jato progressivo (2–8 sem: estenose de piloro → USG)','Hematêmese, melena, sangue nas fezes','Perda/parada de ganho de peso, desidratação','Início após 6 meses ou persistência após 12–18 meses','Febre, letargia, fontanela abaulada, convulsão, macro/microcefalia (SNC, ITU, sepse)','Distensão abdominal (obstrução, Hirschsprung)'],['Não','Seguir os passos abaixo']]},
+ '<b>Regurgitador feliz</b> (ganha peso, sem irritabilidade importante): só orientar. Melhora até 12–18 meses. Não precisa de exame nem remédio.',
+ `<b>1. Ajustar a alimentação:</b> evitar superalimentação (fórmula: ~150 mL/kg/dia = ${c(Math.min(150*w,1000),0,'mL/dia')}), mamadas menores e mais frequentes, arrotar no meio e no fim. Dormir sempre de barriga para cima (não elevar cabeceira nem posição prona). Evitar fumaça de cigarro.`,
+ '<b>2. Engrossar:</b> se em fórmula, trocar por fórmula AR (Nan AR, Aptamil AR, Enfamil AR) na mesma diluição (1 medida/30 mL). Não acrescentar cereal à fórmula AR. Em aleitamento materno, não suspender a amamentação.',
+ '<b>3. Prova terapêutica para APLV por 2–4 semanas</b> (refluxo + irritabilidade, eczema, sangue nas fezes, baixo ganho): amamentado → dieta materna sem leite de vaca e derivados; em fórmula → fórmula extensamente hidrolisada (Aptamil Pepti, Althéra, Pregomin Pepti, Nutramigen). Melhorou: manter e tratar como APLV.',
+ `<b>4. Supressão ácida só na DRGE</b> (esofagite, recusa alimentar com baixo ganho, sintomas que persistem após 1–3) por 4–8 semanas: omeprazol 1 mg/kg/dia (0,7–2) = ${cm(w,20,1,'mg')} 1x/dia em jejum (suspensão manipulada 2 mg/mL: ${cm(w/2,10,1,'mL')}) <i>ou</i> esomeprazol sachê ${w<5?'2,5 mg (3–5 kg)':w<7.5?'5 mg (5–7,5 kg)':w<20?'10 mg (7,5–20 kg)':'10–20 mg (≥ 20 kg)'} 1x/dia. Reavaliar em 4–8 semanas; sem resposta, suspender e encaminhar ao gastropediatra.`,
+ '<b>5. Encaminhar</b> (gastroped): falha da prova com IBP, alarme, sintomas respiratórios recorrentes (pneumonia de repetição, apneia).'],
+alta:w=>[`Orientações: mamadas menores e mais frequentes; arrotar; dormir de barriga para cima; não deitar logo após mamar (manter no colo 20–30 min)`,'Retorno se vômito verde, sangue, perda de peso, recusa alimentar ou choro inconsolável'],
+fix:['Não usar de rotina: domperidona, bromoprida, metoclopramida (sem benefício e com efeitos adversos), antiácido, IBP em lactente que só regurgita.','IBP aumenta risco de pneumonia, GECA e candidíase: usar pelo menor tempo.'],src:'NASPGHAN/ESPGHAN 2018.'},
+
+{id:'aplv',t:'APLV: diagnóstico, dieta da mãe e qual fórmula',g:'Recém-nascido e lactente',p:1,kw:'alergia proteína leite de vaca aplv proctocolite fpies enterocolite fórmula extensamente hidrolisada aminoácidos',
+tab:w=>({h:['Forma','Como aparece','O que fazer'],r:[
+ ['Imediata (IgE)','Minutos a 2 h após o leite: urticária, angioedema, vômito, sibilância, anafilaxia',`Anafilaxia: adrenalina IM 0,01 mg/kg = ${cm(0.01*w,0.3,2,'mg')}. Excluir leite. FEH (ou FAA se anafilaxia). IgE específica/prick com alergista`],
+ ['Proctocolite','Lactente bem, ganhando peso, com muco e raias de sangue nas fezes (geralmente amamentado)','Manter amamentação + dieta materna sem leite 2–4 sem. Melhora em 72 h a 2 sem'],
+ ['Enterocolite (FPIES)','Vômitos repetidos 1–4 h após ingerir, palidez, letargia, hipotonia, pode chocar; sem lesões de pele',`SF 0,9% 20 mL/kg = ${c(20*w,0,'mL')} EV + ondansetrona 0,15 mg/kg = ${cm(0.15*w,4,1,'mg')}. Corticoide se grave. Depois FEH (FAA se grave)`],
+ ['Enteropatia / DRGE / cólica','Diarreia crônica, baixo ganho, refluxo e irritabilidade que não melhoram','Prova terapêutica com exclusão por 2–4 sem e reexposição']]}),
+blocks:[['Dieta da mãe (amamentando)',`DIETA ISENTA DE LEITE DE VACA E DERIVADOS (LEITE, QUEIJO, IOGURTE, REQUEIJÃO, MANTEIGA, CREME DE LEITE, DOCE DE LEITE, CHOCOLATE AO LEITE)
+LER RÓTULOS: EVITAR "CASEÍNA, CASEINATO, SORO DE LEITE, WHEY, LACTOALBUMINA, LACTOGLOBULINA, COMPOSTO LÁCTEO"
+LEITE DE CABRA, OVELHA E BÚFALA TAMBÉM CAUSAM REAÇÃO
+CARBONATO DE CÁLCIO 500 MG ------ 1 CP VO 12/12H (1.000 MG/DIA DE CÁLCIO) + VITAMINA D 1.000 UI/DIA
+REAVALIAR EM 2-4 SEMANAS`],
+ ['Fórmula para o bebê (pelo peso)',w=>formRx('FÓRMULA EXTENSAMENTE HIDROLISADA (APTAMIL PEPTI / ALTHÉRA / PREGOMIN PEPTI / NUTRAMIGEN)',w)]],
+fix:['Diagnóstico: excluir por 2–4 semanas → melhorou → reexpor (teste de provocação). Piorou de novo = APLV confirmada. Na forma IgE com reação grave, não reexpor fora do hospital.','Escolha da fórmula: FEH é a 1ª opção em qualquer idade &lt; 2 anos. FAA se anafilaxia, falha da FEH em 2–4 semanas, FPIES grave, desnutrição grave, sangramento importante ou esofagite eosinofílica. Soja só &gt; 6 meses, forma IgE sem sintoma GI.','Não servem: fórmula HA (parcialmente hidrolisada), sem lactose, leite de cabra, bebidas vegetais (arroz, aveia, amêndoa).','Duração: pelo menos 6 meses de dieta ou até 9–12 meses de idade; depois teste de provocação (escada do leite em casa nas formas não IgE leves).','Pelo SUS: FEH, FAA e soja de 0–24 meses com laudo — o bloco acima já calcula latas/mês.','Introdução alimentar aos 6 meses normalmente, sem leite e derivados; sem atraso de outros alergênicos.'],src:'Consenso Brasileiro de Alergia Alimentar (SBP/ASBAI) 2018; ESPGHAN 2023.'},
+
+{id:'colica',t:'Cólica do lactente e choro excessivo',g:'Recém-nascido e lactente',p:1,kw:'cólica choro lactente probiótico reuteri simeticona',
+fl:w=>[{q:'Algum sinal de doença orgânica?',b:[['Sim — investigar a causa','Febre (ITU, sepse, meningite)','Vômitos, baixo ganho de peso, sangue nas fezes (APLV, invaginação)','Choro agudo em crise com palidez e "geleia de morango" (invaginação → USG)','Hérnia endurecida, testículo doloroso, fio de cabelo em dedo/pênis (torniquete)','Choro que começa após 4 meses'],['Não — cólica (&lt; 5 meses, choro de fim de tarde, bebê bem e ganhando peso)','Seguir abaixo']]},
+ '<b>Explicar e acolher:</b> é benigno e passa até 4–5 meses. Pausa para os pais se exaustos (risco de sacudir o bebê).',
+ '<b>Acalmar:</b> colo, contato pele a pele, ninar, ruído branco, banho morno, massagem abdominal, passeio; evitar excesso de estímulo.',
+ '<b>Amamentado:</b> Lactobacillus reuteri DSM 17938 5 gotas VO 1x/dia por 21–28 dias (reduz o choro). Mãe sem leite de vaca por 2 semanas se houver outros sinais de APLV (eczema, refluxo importante, sangue nas fezes).',
+ '<b>Em fórmula:</b> conferir preparo e volume (superalimentação); se outros sinais de APLV, trocar por fórmula extensamente hidrolisada por 2–4 semanas.'],
+fix:['Não usar: simeticona (não é melhor que placebo), antiespasmódico (contraindicado em lactente), chás, fórmula sem lactose ou de soja "para cólica".']},
+
+{id:'constip-lact',t:'Constipação e disquesia no lactente',g:'Recém-nascido e lactente',p:1,kw:'constipação intestino preso lactente peg lactulose disquesia',
+rx:w=>['<b>Disquesia</b> (&lt; 9 meses, faz força e chora 10–20 min e sai fezes moles): normal — não usar laxante nem estímulo retal.','<b>Amamentado</b> sem evacuar vários dias com fezes moles: normal.',
+ `<b>Constipação real</b> (fezes duras, dor): fórmula — conferir diluição; &gt; 6 meses — água, frutas (ameixa, mamão, pera), fibras.`,
+ `Lactulose 667 mg/mL: 1–2 mL/kg/dia = ${cr(w,Math.min(2*w,30),0,'mL/dia')} em 1–2 tomadas (opção &lt; 6 meses).`,
+ `PEG 4000 (&gt; 6 meses): manutenção 0,4–0,8 g/kg/dia = ${cr(0.4*w,Math.min(0.8*w,17),1,'g/dia')} · desimpactação 1–1,5 g/kg/dia = ${cr(w,Math.min(1.5*w,100),0,'g/dia')} por 3–6 dias.`,
+ `Fecaloma/dor intensa: supositório de glicerina infantil ou enema glicerinado 10 mL/kg = ${c(10*w,0,'mL')} aquecido.`],
+al:['Atraso na eliminação de mecônio (&gt; 48 h), distensão, vômitos ou baixo ganho: pensar em Hirschsprung, hipotireoidismo, fibrose cística.']}
+];
+{const i=PED.findIndex(t=>t.id=='lact');PED.splice(i,1,...LACT)}
+{const rn=PED.find(t=>t.id=='rn');rn.rx=w=>['<b>Normal:</b> perda de até 10% do peso, recuperado em 10–14 dias; regurgitação; acne neonatal; milium; eritema tóxico; soluço; espirros; crise genital (pseudomenstruação).',
+ '<b>Sinais de alarme:</b> febre ≥ 37,8 °C ou hipotermia, icterícia nas primeiras 24 h ou abaixo do umbigo, vômito bilioso, gemência, apneia, recusa alimentar, letargia, cianose, perda &gt; 10% do peso.',
+ `<b>Febre em &lt; 28 dias:</b> internar, hemograma, PCR, hemocultura, urina com urocultura, LCR. Ampicilina 50 mg/kg = ${c(50*w,0,'mg')} EV 8/8h (≤ 7 dias) ou 6/6h (&gt; 7 dias) + gentamicina 4 mg/kg = ${c(4*w,1,'mg')} 24/24h (ou cefotaxima 50 mg/kg 8/8h se suspeita de meningite) + aciclovir 20 mg/kg = ${c(20*w,0,'mg')} 8/8h se vesículas, convulsão, LCR alterado ou mãe com herpes.`,
+ '<b>Icterícia:</b> &lt; 24 h de vida = patológica → bilirrubina total e frações, tipagem da mãe e do RN, Coombs, Hb/reticulócitos. Após 24 h: dosar BT se icterícia até o abdome ou fator de risco e plotar no nomograma da AAP 2022 (idade em horas × IG) para decidir fototerapia. Direta &gt; 1 mg/dL ou acolia/colúria = colestase → investigar atresia de vias biliares já.',
+ '<b>Hipoglicemia</b> (HGT &lt; 45 sintomático ou &lt; 25 nas 1ªs 4 h): G10% 2 mL/kg EV em bolus e depois VIG 4–6 mg/kg/min (ver Prescrição hospitalar em mL).',
+ '<b>Coto umbilical:</b> álcool 70% até cair (7–15 dias). Hiperemia periumbilical que avança = onfalite → internar, oxacilina + gentamicina.',
+ '<b>Monilíase oral:</b> nistatina 100.000 UI/mL 1 mL em cada lado da boca 6/6h por 7–14 dias (tratar mamilos da mãe).',
+ '<b>Regurgitação, cólica, intestino:</b> ver os temas abaixo.']}
+
+/* ---------- Pediatria: temas completados (problema → conduta) ---------- */
+(function(){const f=id=>PED.find(t=>t.id==id);let t;
+t=f('bronq');
+t.rx=w=>['<b>Diagnóstico clínico:</b> &lt; 2 anos, 1º episódio de sibilância/crepitações após 2–3 dias de coriza. Sem exames de rotina (RX só se dúvida ou gravidade).',
+ `<b>Lavagem nasal</b> com SF 0,9% 1–2 mL em cada narina + aspiração antes das mamadas e quando obstruir.`,
+ `<b>O₂</b> se SatO₂ &lt; 90–92% (cateter 0,5–2 L/min). Desconforto moderado/grave ou falha do O₂: <b>CNAF 2 L/kg/min</b> = ${cm(2*w,40,0,'L/min')}, FiO₂ para Sat 92–97%.`,
+ `<b>Hidratação:</b> se aceita &lt; 50% da dieta, SNG com leite/fórmula fracionada; se não tolera, EV isotônico (SF 0,9% ou RL + glicose 5%) a 70–80% da manutenção.`,
+ '<b>Internado:</b> salina hipertônica 3% 4 mL NBZ 8/8h pode reduzir o tempo de internação (preparo: 4 mL de NaCl 20% + 26 mL de AD → 2,7%; ou pronta).',
+ '<b>Não usar de rotina:</b> salbutamol, adrenalina, corticoide, antibiótico, fisioterapia respiratória, antitussígeno.',
+ 'Piora com cansaço, apneia, gemência, hipercapnia: UTI (CPAP/VNI, IOT).'];
+t.alta=w=>['Soro fisiológico 0,9% ---- 1 frasco: aplicar 1–2 mL em cada narina antes das mamadas e quando estiver obstruído, e aspirar','Dipirona gotas 500 mg/mL: '+Math.max(1,Math.round(w/2))+' gotas VO até 6/6h se febre ≥ 37,8 °C','Oferecer mamadas menores e mais frequentes; cabeceira 30° acordado','Retornar se: cansaço, costelas afundando, gemido, pausas na respiração, lábios roxos, mamar menos da metade, febre &gt; 3 dias. Duração esperada: 2–3 semanas de tosse'];
+t.al=['Internar: SatO₂ &lt; 90–92%, desconforto moderado/grave, apneia, aceita &lt; 50% da dieta ou desidratado, &lt; 3 meses (ou &lt; 6 com fator de risco), prematuro &lt; 35 sem, cardiopatia, pneumopatia crônica, imunodeficiência, família sem condição de retorno.'];
+t.fix=['Prevenção: nirsevimabe dose única antes da sazonalidade (programas públicos) ou palivizumabe 15 mg/kg IM mensal nos grupos de risco.'];
+
+t=f('crupe');
+t.rx=w=>['<b>Leve</b> (tosse ladrante, sem estridor em repouso): dexametasona dose única e alta.',
+ `Dexametasona 0,15–0,6 mg/kg = ${cr(0.15*w,Math.min(0.6*w,16),1,'mg')} VO ou IM, dose única (4 mg/mL: ${cr(0.15*w/4,Math.min(0.6*w,16)/4,2,'mL')}). VO tem o mesmo efeito: usar a solução injetável pela boca se não tiver elixir.`,
+ `<b>Moderado/grave</b> (estridor em repouso, tiragem): dexametasona 0,6 mg/kg = ${cm(0.6*w,16,1,'mg')} + adrenalina NBZ 0,5 mL/kg da 1 mg/mL pura = ${cm(0.5*w,5,1,'mL')} (máx. 5 mL) com O₂ 6–8 L/min; pode repetir a cada 15–20 min. Observar 2–4 h após a última adrenalina (efeito rebote).`,
+ 'O₂ se SatO₂ &lt; 92%. Manter a criança no colo, sem procedimentos que a agitem.',
+ 'Insuficiência respiratória: IOT com tubo 0,5–1 número menor que o previsto, pelo profissional mais experiente.'],
+t.alta=w=>[`Dexametasona já feita (dose única). Se a solução foi IM/VO aqui, não precisa repetir em casa`,'Ambiente calmo, hidratação; febre: dipirona/paracetamol','Retornar se: barulho ao respirar parado, costelas afundando, lábios roxos, salivação/dificuldade de engolir, sonolência'];
+t.al=['Toxemia + febre alta + salivação/disfagia: epiglotite ou traqueíte bacteriana — não examinar a garganta, chamar via aérea difícil.','Início súbito sem pródromo: corpo estranho.'];
+
+t=f('anafped');
+t.rx=w=>[`<b>Adrenalina IM</b> na face anterolateral da coxa: 0,01 mg/kg da 1 mg/mL = ${cm(0.01*w,w>=40?0.5:0.3,2,'mL')} (máx. 0,3 mL pré-púbere / 0,5 mL adolescente). Repetir a cada 5–15 min se não melhorar.`,
+ 'Deitar com pernas elevadas (sentado se dispneia; decúbito lateral se vomitando). O₂ 10 L/min em máscara.',
+ `Hipotensão/má perfusão: SF 0,9% 20 mL/kg = ${c(20*w,0,'mL')} rápido, repetir.`,
+ `Broncoespasmo persistente: salbutamol NBZ (2,5 mg &lt; 20 kg; 5 mg ≥ 20 kg) ou spray.`,
+ `Refratária a 2–3 doses IM: adrenalina contínua 0,1–1 mcg/kg/min (1 mg + 100 mL SF = 10 mcg/mL → 0,1 mcg/kg/min = ${c(0.1*w*60/10,1,'mL/h')}).`,
+ `Adjuvantes (não substituem adrenalina): difenidramina 1 mg/kg = ${cm(w,50,0,'mg')} EV/IM; metilprednisolona 1–2 mg/kg = ${cm(1.5*w,60,0,'mg')} EV.`,
+ 'Observar 6–12 h (24 h se reação grave, asma ou necessidade de 2+ doses).'];
+t.alta=w=>[`Prednisolona 3 mg/mL: ${fmt(Math.min(w,40)/3,1)} mL VO 1x/dia por 3 dias`,`Desloratadina 0,5 mg/mL: ${w<10?'2':w<20?'2,5':w<40?'5':'10'} mL VO 1x/dia por 5 dias`,`Adrenalina autoinjetável ${w<25?'0,15':'0,3'} mg: aplicar na coxa e procurar o PS se nova reação (orientar demonstração)`,'Evitar o desencadeante; encaminhar ao alergista; plano de ação escrito'];
+
+t=f('sepseped');
+t.rx=w=>['<b>Reconhecer:</b> infecção + taquicardia/taquipneia, alteração da perfusão (TEC &gt; 2 s, pulsos finos, pele moteada), alteração da consciência, hipotensão (tardia).',
+ 'O₂, monitor, 2 acessos ou intraósseo em 5 min; glicemia, lactato, hemograma, culturas.',
+ `<b>Antibiótico em até 1 h:</b> ceftriaxona 100 mg/kg = ${cm(100*w,4000,0,'mg')} EV (1 g/10 mL: ${cm(w,40,1,'mL')}) + vancomicina 15 mg/kg = ${cm(15*w,1000,0,'mg')} se choque, pele/cateter ou MRSA. &lt; 1 mês: ampicilina 50 mg/kg + gentamicina 4 mg/kg (ou cefotaxima). Abdome: + metronidazol.`,
+ `<b>Bolus</b> de cristaloide balanceado 10–20 mL/kg = ${cr(10*w,20*w,0,'mL')} em 5–20 min, reavaliando após cada um, até 40–60 mL/kg. Parar se estertores, hepatomegalia ou piora respiratória.`,
+ `<b>Vasoativo</b> após 40–60 mL/kg (ou antes se sobrecarga), pode ser periférico: adrenalina 0,05–0,3 mcg/kg/min (choque frio) ou noradrenalina 0,05–0,3 mcg/kg/min (choque quente). Seringa 24 mL: ver Sedação e analgesia ▸ seringa de 24 mL.`,
+ `Refratário a catecolamina: hidrocortisona 2 mg/kg = ${cm(2*w,100,0,'mg')} EV e depois 50 mg/m²/dia.`,
+ 'Corrigir hipoglicemia (SG 10% 2 mL/kg) e hipocalcemia (gluconato de cálcio 10% 0,5 mL/kg).',
+ '<b>Metas:</b> TEC ≤ 2 s, pulsos normais, PA para a idade, diurese &gt; 1 mL/kg/h, lactato em queda, consciência normal.'];
+
+t=f('pals');
+t.fix=['Na criança, bradicardia costuma ser hipóxia: ventilar primeiro.','Causas reversíveis (5H/5T): hipóxia, hipovolemia, H⁺ (acidose), hipo/hipercalemia, hipotermia · tensão no tórax, tamponamento, tóxicos, trombose pulmonar e coronária.','Doses em mL e diluições: Emergências ▸ PCR e glicose: doses em mL.'];
+
+t=f('pacped');
+t.rx=w=>[`<b>Ambulatorial</b> (sem sinais de gravidade): amoxicilina 50 mg/kg/dia (até 90 se resistência/creche) — 250 mg/5 mL: ${cm(w/2,20,1,'mL')} VO 12/12h (= 50 mg/kg/dia) por 5–7 dias.`,
+ `Alergia não grave à penicilina: cefuroxima 15 mg/kg = ${cm(15*w,500,0,'mg')} 12/12h. Atípica (&gt; 5 anos, tosse arrastada, sem toxemia): azitromicina 10 mg/kg = ${cm(10*w,500,0,'mg')} no D1 e 5 mg/kg D2–D5.`,
+ 'Reavaliar em 48–72 h: sem melhora → RX, hemograma, pensar em derrame/complicação ou trocar para amoxicilina-clavulanato.',
+ `<b>Internada:</b> ampicilina 50 mg/kg = ${cm(50*w,2000,0,'mg')} EV 6/6h ou penicilina cristalina 50.000 UI/kg = ${cm(50000*w,4000000,0,'UI')} 6/6h.`,
+ `<b>Grave / complicada / &lt; 2 meses:</b> ceftriaxona 50 mg/kg = ${cm(50*w,2000,0,'mg')} 12/12h; empiema, pneumatocele ou suspeita de S. aureus: + oxacilina 50 mg/kg = ${cm(50*w,2000,0,'mg')} 6/6h (MRSA: vancomicina/clindamicina).`,
+ 'Derrame pleural significativo: USG e drenagem/cirurgia pediátrica.'];
+t.al=['Internar: &lt; 2 meses, SatO₂ &lt; 92%, tiragem subcostal importante, gemência, apneia, recusa alimentar/vômitos, toxemia, derrame, falha do tratamento oral em 48–72 h, condição social.'];
+t.alta=w=>[`Amoxicilina 250 mg/5 mL ---- ${Math.ceil(w/2*2*7/150)} frasco(s): dar ${fmt(Math.min(w/2,20),1)} mL VO de 12/12h por 7 dias`,`Dipirona gotas 500 mg/mL: ${Math.max(1,Math.round(w/2))} gotas VO até 6/6h se febre ou dor`,'Retornar em 48–72 h para reavaliação, ou antes se cansaço, febre persistente, piora ou não aceitar líquidos'];
+
+t=f('oma');
+t.rx=w=>[`<b>Dor/febre (todos):</b> ibuprofeno 10 mg/kg = ${cm(10*w,400,0,'mg')} 8/8h ou dipirona 15 mg/kg.`,
+ `<b>OMA — antibiótico se:</b> &lt; 6 meses; 6–24 meses bilateral ou com otorreia/grave; &gt; 2 anos grave (febre ≥ 39 °C, dor intensa, &gt; 48 h). Leve &gt; 2 anos: observar 48–72 h com analgesia.`,
+ `Amoxicilina 80–90 mg/kg/dia (400 mg/5 mL: ${cm(w/2,12.5,1,'mL')} 12/12h) por 10 dias (&lt; 2 anos) ou 5–7 dias (≥ 2 anos).`,
+ `Amoxicilina-clavulanato (600 mg/5 mL ES: ${cm(w/2.7,7.5,1,'mL')} 12/12h) se: amoxicilina nos últimos 30 dias, conjuntivite purulenta associada, OMA recorrente ou falha em 48–72 h.`,
+ `Alergia não grave: cefuroxima 15 mg/kg 12/12h · vômitos/não aceita VO: ceftriaxona 50 mg/kg IM 1x/dia por 1–3 dias = ${cm(50*w,1000,0,'mg')}.`,
+ `<b>Faringite estreptocócica</b> (&gt; 3 anos, febre, exsudato, adenomegalia dolorosa, sem tosse/coriza): amoxicilina 50 mg/kg/dia = ${cm(50*w,1000,0,'mg')} 1x/dia (ou ÷ 12/12h) por 10 dias, ou penicilina benzatina ${w<27?'600.000':'1.200.000'} UI IM dose única. Alergia: azitromicina 12 mg/kg/dia 5 dias.`,
+ `<b>Sinusite bacteriana</b> (&gt; 10 dias sem melhora, piora após melhora, ou febre ≥ 39 °C + secreção purulenta 3 dias): amoxicilina 90 mg/kg/dia 10 dias (clavulanato se &lt; 2 anos, creche ou ATB recente). Lavagem nasal com SF.`];
+t.al=['Mastoidite (dor/edema atrás da orelha, pavilhão deslocado): internar, ceftriaxona EV e TC. Abscesso periamigdaliano/retrofaríngeo: ORL.'];
+
+t=f('ganem');
+t.rx=w=>[`<b>Profilaxia:</b> ferro elementar 1 mg/kg/dia dos 6 aos 24 meses (a termo) = ${c(w,1,'mg/dia')}; prematuro/baixo peso: 2 mg/kg/dia desde 30 dias de vida.`,
+ `<b>Tratamento da anemia ferropriva:</b> ferro elementar 3–5 mg/kg/dia = ${cr(3*w,Math.min(5*w,120),0,'mg/dia')} em 1–2 tomadas.`,
+ `Sulfato ferroso gotas (25 mg de Fe/mL, ≈ 1,25 mg/gota): ${cr(3*w/1.25,Math.min(5*w,120)/1.25,0,'gotas/dia')} · ferro quelato glicinato 50 mg/mL (≈ 2,5 mg/gota): ${cr(3*w/2.5,Math.min(5*w,120)/2.5,0,'gotas/dia')}.`,
+ 'Tomar 30 min antes das refeições, com suco cítrico; longe de leite, chá e café. Fezes escuras são esperadas.',
+ 'Controle: Hb em 4 semanas (deve subir ≥ 1 g/dL); manter por mais 3 meses após normalizar (repor estoque).',
+ 'Sem resposta: conferir adesão e dose; investigar perda (sangue oculto, parasitas), doença celíaca, talassemia (eletroforese).',
+ '<b>Vitamina D:</b> 400 UI/dia até 1 ano (600 UI no 2º ano); prematuro 400–800 UI.',
+ 'Ferro EV (sacarato férrico) só se intolerância ou má absorção: ver Prescrição hospitalar em mL.'];
+
+t=f('menped');
+t.rx=w=>[`<b>ATB empírico</b> (após hemocultura; LCR se estável, sem atrasar o ATB): &gt; 1 mês: ceftriaxona 100 mg/kg/dia = ${cm(50*w,2000,0,'mg')} EV 12/12h (máx. 4 g/dia) + vancomicina 15 mg/kg 6/6h se suspeita de pneumococo resistente/gravidade. &lt; 1 mês: ampicilina + cefotaxima (ou gentamicina) ± aciclovir.`,
+ `<b>Dexametasona</b> 0,15 mg/kg = ${cm(0.15*w,10,1,'mg')} EV 6/6h por 2–4 dias, antes ou junto com a 1ª dose do ATB (&gt; 6 semanas; benefício no Hib/pneumococo).`,
+ 'TC antes da punção só se: déficit focal, papiledema, Glasgow &lt; 13, convulsão recente, imunossupressão.',
+ 'Hidratação em manutenção normal (não restringir de rotina); tratar convulsão; cabeceira 30°; isolamento respiratório por 24 h de ATB.',
+ 'Duração: meningococo 7 dias; Hib 7–10; pneumococo 10–14; sem agente 10.',
+ `<b>Quimioprofilaxia dos contactantes íntimos</b> (meningococo, Hib): rifampicina 10 mg/kg 12/12h por 2 dias (&lt; 1 mês 5 mg/kg; máx. 600 mg) · alternativa: ceftriaxona IM dose única 125 mg (&lt; 15 anos) / 250 mg · adulto: ciprofloxacino 500 mg dose única. Notificar.`];
+
+t=f('itu');
+t.rx=w=>['Coleta por sondagem ou punção suprapúbica (&lt; 2 anos sem controle); jato médio nos maiores. Saco coletor só serve para excluir.',
+ `<b>VO</b> (bom estado, aceita VO, &gt; 2–3 meses): cefuroxima 15 mg/kg = ${cm(15*w,500,0,'mg')} 12/12h <b>ou</b> amoxicilina-clavulanato 40–50 mg/kg/dia (400 mg/5 mL: ${cm(w/3,10,1,'mL')} 12/12h) <b>ou</b> cefalexina 50 mg/kg/dia (250 mg/5 mL: ${cm(w/4,10,1,'mL')} 6/6h). Ajustar pela urocultura.`,
+ `<b>EV</b> (&lt; 2–3 meses, toxemia, vômitos, desidratação, uropatia): ceftriaxona 50–75 mg/kg/dia = ${cm(75*w,2000,0,'mg')} 1x/dia; &lt; 1 mês: ampicilina + gentamicina. Passar a VO após 48–72 h afebril.`,
+ 'Duração: febril (pielonefrite) 7–10 dias; cistite em maiores 3–5 dias.',
+ 'USG de rins e vias urinárias após o 1º episódio febril em &lt; 2 anos, ou se recorrente/atípica. Profilaxia antibiótica não é rotina.',
+ 'Reavaliar em 48 h: persistência da febre → nova cultura, USG (abscesso, obstrução).'];
+t.alta=w=>[`Cefuroxima 250 mg/5 mL: ${fmt(Math.min(0.3*w,10),1)} mL VO 12/12h por 10 dias (ou conforme antibiograma)`,'Dipirona/paracetamol se febre','Retornar em 48 h para checar febre e urocultura; antes se vômitos, prostração ou não urinar'];
 })();
 
 /* ================= MEUS TEXTOS (thayhanna + thayllahanna) ================= */
@@ -3233,7 +3503,7 @@ ESCOPOLAMINA (evitar em < 6 anos)
 • Buscopan composto gotas — 5 a 7 gotas (1 a 3 anos) / 7 a 12 gotas (3 a 6 anos) / 13 a 20 gotas (7 a 11 anos), 6/6h
 
 DIMENIDRINATO (1,25 mg/kg/dose 6/6h)
-Dramin B6 50 mg/mL injetável — §dra§ IM puro (seu macete peso x 0,02 = 1 mg/kg)
+Dramin B6 50 mg/mL injetável — §dra§ IM puro (peso × 0,02 mL = 1 mg/kg)
 Dramin B6 DL 30 mg/10mL injetável — §drd§ (peso x 0,4) EV diluído em SF0,9% 50 mL em 30 min`,{ome:cr(0.7*w,Math.min(w,20),1,'mg'),ond:cr(0.1*w/2,Math.min(0.15*w,8)/2,2,'mL'),ibu:k(Math.min(Math.round(w),40),0,'gotas'),dra:km(1.25*w/50,1,2,'mL'),drd:k(0.4*w,1,'mL')})]]},
 
 {id:'h-doses',t:'Doses no hospital (seus macetes em mL)',g:'No hospital — criança',p:1,
@@ -3244,19 +3514,19 @@ html:w=>table({h:['Medicação','Macete','Para '+fmt(w)+' kg','Dose'],r:[
  ['Hidrocortisona 100 mg + 2 mL AD','peso × 0,1 mL + 20 mL AD EV lento',km(0.1*w,4,2,'mL'),'5 mg/kg 6/6h (máx. 200 mg)'],
  ['Hidrocortisona 500 mg + 5 mL AD','peso × 0,05 mL + 20 mL AD EV lento',km(0.05*w,2,2,'mL'),'5 mg/kg'],
  ['Metilprednisolona 125 mg + 2 mL (62,5 mg/mL) EV asma','peso × 0,02 mL em 20–50 mL SF, 30 min',km(0.02*w,60/62.5,2,'mL'),'1,25 mg/kg (máx. 60 mg)'],
- ['Metilprednisolona 125 ou 500 mg (62,5 mg/mL) IM 12/12h','⚠️ para 1 mg/kg: peso × 0,016 mL',km(w/62.5,60/62.5,2,'mL'),'1 mg/kg (máx. 60 mg) — seu macete peso × 0,01 dá 0,6 mg/kg'],
+ ['Metilprednisolona 125 ou 500 mg (62,5 mg/mL) IM 12/12h','peso × 0,016 mL',km(w/62.5,60/62.5,2,'mL'),'1 mg/kg (máx. 60 mg)'],
  ['Prometazina 25 mg/mL IM (> 2 anos)','peso × 0,02 mL',km(0.02*w,1,2,'mL'),'0,5 mg/kg'],
  ['Adrenalina 1 mg/mL IM (anafilaxia)','peso ÷ 100 mL (máx. 0,3)',km(w/100,0.3,2,'mL'),'0,01 mg/kg'],
  ['Adrenalina NBZ (laringite)','0,5 mL/kg puro (máx. 3 mL)',km(0.5*w,3,1,'mL'),''],
  ['Sulfato de magnésio 10%','peso × 0,5 mL em 60 mL SF, 30 min',km(0.5*w,20,1,'mL'),'50 mg/kg (máx. 2 g)'],
  ['Atrovent 0,25 mg/mL NBZ','< 20 kg 20 gotas · ≥ 20 kg 40 gotas',k(w<20?20:40,0,'gotas'),''],
  ['Diazepam 10 mg/2 mL EV','peso × 0,06 mL sem diluir',km(0.06*w,2,2,'mL'),'0,3 mg/kg (máx. 10 mg)'],
- ['Midazolam 5 mg/mL IM','⚠️ usual: peso × 0,04 mL',km(0.04*w,2,2,'mL'),'0,2 mg/kg (máx. 10 mg) — seu macete peso × 0,1 dá 0,5 mg/kg'],
+ ['Midazolam 5 mg/mL IM','peso × 0,04 mL',km(0.04*w,2,2,'mL'),'0,2 mg/kg (máx. 10 mg)'],
  ['Fenitoína 50 mg/mL — ataque','peso × 0,4 mL + 100 mL SF, 20–30 min',km(0.4*w,30,1,'mL'),'20 mg/kg (máx. 1.500 mg)'],
  ['Fenitoína — 1 amp + 245 mL SF (1 mg/mL)','peso × 20 mL',k(20*w,0,'mL'),'20 mg/kg'],
  ['Fenitoína — 2 mL + 8 mL SF (10 mg/mL)','peso × 2 mL',k(2*w,1,'mL'),'20 mg/kg'],
  ['Fenitoína — manutenção','5 mg/kg/dia 12/12h (12 h após ataque)',k(2.5*w,0,'mg por dose'),'1 mg/kg/min'],
- ['Fenobarbital 100 mg/mL — ataque','⚠️ peso × 0,2 mL da AMPOLA PURA, depois diluir em SG 5%',k(0.2*w,1,'mL'),'20 mg/kg'],
+ ['Fenobarbital 100 mg/mL — ataque','peso × 0,2 mL da ampola pura, depois diluir em SF/SG 5% e correr em 20 min',k(0.2*w,1,'mL'),'20 mg/kg'],
  ['Glicose (hipoglicemia)','2 mL/kg de SG 10% (1 parte G50% + 4 AD)',k(2*w,0,'mL')+` = ${k(0.4*w,1,'mL')} G50% + ${k(1.6*w,1,'mL')} AD`,'0,2 g/kg'],
  ['Ondansetrona 2 mg/mL EV','0,15 mg/kg (≤ 3 anos 0,1)',cr(0.05*w,Math.min(0.075*w,4),2,'mL'),'máx. 8 mg'],
  ['Naloxona 0,4 mg/mL','0,1 mg/kg (máx. 2 mg)',km(0.25*w,5,2,'mL'),'repetir a cada 2–3 min'],
@@ -3265,7 +3535,7 @@ html:w=>table({h:['Medicação','Macete','Para '+fmt(w)+' kg','Dose'],r:[
  ['Carvão ativado','1 g/kg (máx. 50 g) a 10% em água/suco',km(w,50,0,'g'),'até 1 h da ingestão'],
  ['Concentrado de hemácias','10–15 mL/kg em 1–2 h (máx. 4 h)',cr(10*w,15*w,0,'mL'),''],
  ['Plaquetas','1 U/7–10 kg (< 15 kg: 5–10 mL/kg)',w<15?cr(5*w,10*w,0,'mL'):cr(Math.ceil(w/10),Math.ceil(w/7),0,'U'),'em 30 min']]}),
-fix:['⚠️ = pontos em que o macete do bloco de notas não bate com a dose escrita ao lado. Mantive a dose padrão e deixei o seu macete anotado para você conferir.','Sem ⚠️ = conferi e o macete bate com a dose.']},
+fix:['Volumes calculados pelo peso da criança e limitados à dose máxima (marcados "máx." quando o teto é atingido).','Diluir EV em AD ou SF conforme a droga; IM sempre puro e no vasto lateral da coxa em &lt; 2 anos.']},
 {id:'h-hv',t:'Hidratação venosa (seu método)',g:'No hospital — criança',p:1,
 html:w=>{const vol=w<=10?100*w:w<=20?1000+50*(w-10):1500+20*(w-20);const pc=vol/100;
  const na=3*pc/1.7,kk=2*pc/1.3,ca=pc/0.5,mg=0.5*pc/0.8;const et=vol<=500?1:vol<=1000?2:vol<=1500?3:4;const hrs=24/et;
@@ -3314,15 +3584,17 @@ function meusBody(tp){
  if(tp.fix)h+=`<div class="blk b-fx"><h4>📌 Observação</h4><ul>${tp.fix.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
  return h;
 }
-MP.push(...MP2);const MEUS=MA.concat(MP);
+{const i=MP.findIndex(t=>t.id=='h-doses');const HD=MP.splice(i,1)[0];HD.t='Doses de urgência em mL (IM/EV)';HD.g='Prescrição hospitalar em mL';PED.push(HD)}
+MP2.forEach(t=>{t.g={'h-iot':'Sedação e analgesia','h-seringa':'Sedação e analgesia','h-rcp':'Emergências','h-neo':'Recém-nascido e lactente'}[t.id]||'Prescrição hospitalar em mL';PED.push(t)});
+const MEUS=MA.concat(MP);
 V.meus=(id)=>{if(id){const t0=MEUS.find(x=>x.id==id);if(t0)meusMode=t0.p?'p':'a'}const it=MEUS.filter(t=>meusMode=='a'?t.a:t.p);
- return `<h2 class="sec">Meus textos</h2><p class="lead">Seus blocos de notas (thayhanna e thayllahanna) organizados, com botão de copiar. Na criança, os espaços em branco já vêm preenchidos pelo peso.</p>
+ return `<h2 class="sec">Meus textos</h2><p class="lead">Seus textos do dia a dia (anamnese, evolução, condutas e receitas), com botão de copiar. Na criança, os espaços já vêm preenchidos pelo peso.</p>
  <div class="chips"><button class="chip ${meusMode=='a'?'on':''}" data-meus="a">Adulto · ${MA.length}</button><button class="chip ${meusMode=='p'?'on':''}" data-meus="p">Criança · ${MP.length}</button>${meusMode=='p'?`<span class="inline-in" style="margin-left:8px">Peso da criança <input type="number" id="pedW" value="${S.wp}" inputmode="decimal"> kg</span>`:''}</div>`+groups(it,'meus')};
 document.addEventListener('click',e=>{const t=e.target;
  if(t.dataset.meus){meusMode=t.dataset.meus;rerender();return}
  if(t.matches('[data-ct]')){const p=t.closest('.blk').querySelector('pre');const txt=p.textContent;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copiado'),()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copiado')}catch(x){}ta.remove()})}});
 
-/* ================= MODELOS DO HOSPITAL (formato em mL: "1 amp + X mL AD") ================= */
+/* ================= PRESCRIÇÕES PRONTAS (formato em mL: "1 amp + X mL AD") ================= */
 // H: escapa e troca §chave§ por valor calculado (destaque)
 function H(s,v={}){return esc(s).replace(/§(\w+)§/g,(m,k)=>v[k]!==undefined?v[k]:m)}
 const hw=()=>S.w;
@@ -3353,7 +3625,7 @@ NALOXONA 0,4 MG/ML - 01 AMP, EV OU IM, SE DEPRESSÃO RESPIRATÓRIA POR OPIOIDE`]
 ['Anti-inflamatórios',`TENOXICAM 20 MG - 01 FR + 10 ML AD, EV, AGORA
 CETOPROFENO 100 MG - 01 FR + 100 ML SF 0,9%, EV, 40 GTS/MIN (LENTO), AGORA
 DICLOFENACO SÓDICO 25 MG/ML - 01 AMP (3 ML = 75 MG), IM, AGORA`]],
-fix:['Tramadol: no Dirceu/HUT só tem ampola de 50 mg/mL (2 mL = 100 mg).','Evitar AINE de horário em doença renal e úlcera.']},
+fix:['Tramadol 50 mg/mL: 2 mL = 100 mg; correr em ≥ 30 min reduz náusea.','Evitar AINE de horário em doença renal e úlcera.']},
 
 {id:'antiem',t:'Antieméticos, protetor gástrico e corticoide',g:'Medicação rápida no PS (adulto)',kw:'bromoprida ondansetrona plasil omeprazol dexametasona hidrocortisona',blocks:[
 ['Antieméticos',`BROMOPRIDA 5 MG/ML (AMP 2 ML) - 01 AMP + 18 ML AD, EV, AGORA
@@ -3371,14 +3643,14 @@ HIDROCORTISONA 100 MG - 01 FR + 10 ML AD, EV, AGORA
 HIDROCORTISONA 500 MG - 01 FR + 10 ML AD, EV, AGORA
 PROMETAZINA 50 MG/2 ML - 01 AMP, IM, AGORA
 DEXCLORFENIRAMINA 2 MG - 01 CP, VO, AGORA`]],
-fix:['Ondansetrona no Brasil é 2 mg/mL (amp 2 mL = 4 mg ou 4 mL = 8 mg). A lista do Dirceu escreve "4 mg/mL".','Omeprazol EV só para HDA ou paciente em VM (regra do guia do hospital).','Procinético (bromoprida/metoclopramida): nunca em neoplasia de TGI; perguntar sobre extrapiramidal prévio.']},
+fix:['Ondansetrona é 2 mg/mL (amp 2 mL = 4 mg; 4 mL = 8 mg). Cuidado com QT longo.','Omeprazol EV só para HDA ou paciente em VM; nos demais, VO.','Procinético (bromoprida/metoclopramida): nunca em neoplasia de TGI; perguntar sobre extrapiramidal prévio.']},
 
 {id:'resp',t:'Nebulização e crise de asma/DPOC',g:'Medicação rápida no PS (adulto)',kw:'nebulização berotec atrovent aerolin kit asma',blocks:[
 ['Kit asma (3 sessões)',`NBZ: SF 0,9% 5 ML + FENOTEROL (BEROTEC) 10 GOTAS + IPRATRÓPIO (ATROVENT) 40 GOTAS, VIA INALATÓRIA, 20/20 MIN (3 SESSÕES)
 HIDROCORTISONA 100 MG - 01 FR + 10 ML AD, EV, AGORA
 SULFATO DE MAGNÉSIO 50% - 04 ML (2 G) + 100 ML SF 0,9%, EV, EM 20-30 MIN (CRISE GRAVE)
 SALBUTAMOL SPRAY 100 MCG - 4 A 8 JATOS COM ESPAÇADOR, 20/20 MIN (ALTERNATIVA À NBZ)`]],
-fix:['Ipratrópio no adulto: 20–40 gotas por NBZ (0,25 mg/mL; 40 gotas = 0,5 mg). Os modelos antigos traziam 10 gotas, abaixo da dose usual.','Fenoterol 5 mg/mL: 10–20 gotas por NBZ no adulto.']},
+fix:['Ipratrópio no adulto: 40 gotas por NBZ (0,25 mg/mL; 40 gotas = 0,5 mg).','Fenoterol 5 mg/mL: 10–20 gotas por NBZ no adulto.']},
 
 {id:'cardio',t:'Anti-hipertensivos, antiarrítmicos e cardiologia',g:'Medicação rápida no PS (adulto)',kw:'hidralazina clonidina metoprolol furosemida amiodarona adenosina atropina cedilanide',blocks:[
 ['Pressão e congestão',`HIDRALAZINA 20 MG/ML - 01 ML + 09 ML AD (2 MG/ML) - FAZER 2,5 ML (5 MG), EV, AGORA
@@ -3394,7 +3666,7 @@ AMIODARONA 150 MG/3 ML - 06 AMP (18 ML) + 232 ML SG 5% (3,6 MG/ML), EV, EM BIC 1
 DESLANOSÍDEO 0,4 MG/2 ML - 01 ML + 08 ML AD, EV LENTO (1/2 AMP SE DRC)
 ATROPINA 0,5 MG/ML - 02 AMP (1 MG), EV EM BOLUS, 3/3-5/5 MIN (MÁX 3 MG)
 ATROPINA 0,25 MG/ML - 04 AMP (1 MG), EV EM BOLUS, 3/3-5/5 MIN (MÁX 3 MG)`]],
-fix:['Clonidina: o modelo antigo dizia "PAS ≥ 160 ou PAS ≥ 110"; o segundo é PAD ≥ 110.','Guia do hospital: não prescrever anti-hipertensivo "se PA > X"; tratar dor/ansiedade e ajustar a medicação de horário.','Atropina 8 ampolas 15/15 min é para intoxicação por organofosforado, não para bradicardia.']},
+fix:['PA alta sem lesão de órgão-alvo: tratar dor, ansiedade e retenção urinária primeiro e ajustar a medicação de horário; evitar "anti-hipertensivo se PA > X".','Atropina 8 ampolas 15/15 min é para intoxicação por organofosforado, não para bradicardia.']},
 
 {id:'neuro-psi',t:'Convulsão, agitação e antídotos',g:'Medicação rápida no PS (adulto)',kw:'diazepam fenitoína fenobarbital haloperidol clorpromazina flumazenil',blocks:[
 ['Anticonvulsivantes',`DIAZEPAM 5 MG/ML (AMP 2 ML) - 01 AMP, EV LENTO, AGORA (PODE REPETIR EM 5 MIN, ATÉ 3X)
@@ -3428,7 +3700,7 @@ LEVOFLOXACINO 500 MG/100 ML - 01 BOLSA, EV, EM 1 H, 24/24H
 GENTAMICINA 80 MG/2 ML - 03 AMP + 100 ML SF 0,9%, EV, 24/24H
 AMPICILINA + SULBACTAM 3 G - 01 FR + 100 ML SF 0,9%, EV, 6/6H
 PENICILINA G BENZATINA 1.200.000 UI - IM, REGIÃO GLÚTEA`]],
-fix:['Guia do hospital: 1º dia dose cheia; corrigir pela função renal após 24 h. Sempre escrever o dia do ATB (D3/7).','Ceftriaxona dilui em AD; a maioria dos outros em 100 mL SF 0,9%.','Vancomicina: concentração final ≤ 5 mg/mL — 1 g em 250 mL (o guia escreve "4–6 mg/dL", mas é mg/mL).']},
+fix:['1º dia dose cheia; corrigir pela função renal após 24 h. Sempre escrever o dia do ATB (D3/7).','Ceftriaxona dilui em AD; a maioria dos outros em 100 mL SF 0,9%.','Vancomicina: concentração final ≤ 5 mg/mL (1 g em 250 mL), correr em ≥ 1 h (síndrome do homem vermelho).']},
 
 {id:'bic',t:'Drogas em BIC usadas no PS',g:'Medicação rápida no PS (adulto)',kw:'noradrenalina dopamina dobutamina sedação midazolam fentanil heparina insulina',blocks:[
 ['Vasoativas',`NORADRENALINA 4 MG/4 ML - 04 AMP + 234 ML SG 5% (64 MCG/ML), EV, EM BIC, ACM (0,1 MCG/KG/MIN = §nora§ ML/H)
@@ -3441,7 +3713,7 @@ MIDAZOLAM 5 MG/ML - 30 ML (150 MG) + 120 ML SG 5% (1 MG/ML), EV, EM BIC, ACM`],
 ['Heparina plena e insulina',`HEPARINA 25.000 UI/5 ML - 01 AMP + 100 ML SG 5% (≈ 240 UI/ML) - FAZER §hbol§ ML EV (BOLUS 80 UI/KG)
 HEPARINA 25.000 UI/5 ML - 01 AMP + 245 ML SG 5% (100 UI/ML), EV, EM BIC §hman§ ML/H (18 UI/KG/H), AJUSTAR PELO TTPA
 INSULINA REGULAR 100 UI - 01 ML + 99 ML SF 0,9% (1 UI/ML), EV, EM BIC (0,1 UI/KG/H = §ins§ ML/H), HGT 1/1H`]].map(b=>[b[0],w=>H(b[1],{nora:c(0.1*w*60/64,1),dopa:c(5*w*60/1000,1),dobu:c(5*w*60/1000,1),hbol:c(80*w/240,1),hman:c(18*w/100,1),ins:c(0.1*w,1)})]),
-fix:['As concentrações da UTI (HGV) estão na UTI ▸ Drogas vasoativas, com conversor dose ↔ mL/h.']},
+fix:['Titulação e conversor dose ↔ mL/h: UTI ▸ Drogas vasoativas.']},
 
 {id:'diversos',t:'Glicemia, hidratação, hemoderivados e cuidados',g:'Medicação rápida no PS (adulto)',kw:'insulina glicose 50 soro hidratação hemácias plasma dieta oxigênio',blocks:[
 ['Hidratação',`SF 0,9% 500 ML, EV, CORRER ABERTO
@@ -3477,10 +3749,10 @@ DIETA ORAL LAXATIVA
 DIETA ORAL SEM IRRITANTES GÁSTRICOS
 DIETA ORAL LÍQUIDA / LÍQUIDA-PASTOSA / PASTOSA, CONFORME ACEITAÇÃO
 DIETA ENTERAL 1,5 KCAL/ML 200 ML, VIA SNE, 3/3H (PAUSA 22H-6H) + ÁGUA FILTRADA 100 ML 3/3H`]],
-fix:['A escala de insulina do guia (fator 1:40) é a mesma do modelo de internação abaixo.','Guia do hospital: evitar "O2 X L/min se Sat < Y"; titular e prescrever fisioterapia para desmame.']},
+fix:['Escala de insulina com fator de correção 1:40 (1 UI baixa ~40 mg/dL).','Oxigênio: titular para SatO₂ 92–96% (88–92% no DPOC) e prescrever fisioterapia para desmame.']},
 
 /* ---------- Prescrição de internação ---------- */
-{id:'regras',t:'Regras do guia de prescrição (Dirceu/HUT)',g:'Prescrição de internação',kw:'ordem prescrição guia jejum hidratação profilaxia',
+{id:'regras',t:'Como montar a prescrição de internação',g:'Prescrição de internação',kw:'ordem prescrição guia jejum hidratação profilaxia',
 rx:w=>['<b>Ordem:</b> dieta → hidratação → antibióticos → uso contínuo → profilaxias (úlcera e TEV) → sintomáticos → cuidados.',
 '<b>Jejum:</b> rebaixamento, HDA, vômitos refratários por neoplasia de TGI, nora &gt; 0,5 mcg/kg/min, exame contrastado.',
 '<b>Hidratação:</b> só se desidratado. IC descompensada ou IRA oligúrica hipervolêmica: restrição hídrica 800 mL/dia.',
@@ -3489,12 +3761,12 @@ rx:w=>['<b>Ordem:</b> dieta → hidratação → antibióticos → uso contínuo
 '<b>Profilaxia de úlcera</b> só se coagulopatia, VM, TCE, úlcera/HDA no último ano, grande queimado ou corticoide em dose alta: omeprazol 40 mg VO 1x/dia (EV só na VM).',
 `<b>TEV:</b> HNF 5.000 UI SC ${hnfPeso(w)} (para ${fmt(w)} kg; &lt; 70 kg 12/12h, &gt; 70 kg 8/8h). Enoxaparina reservada para anticoagulação plena. Nunca se sangramento ativo.`,
 'Remédio que o hospital não tem mas o paciente trouxe: prescrever e escrever "(com o paciente)".'],
-fix:['O guia diz que "acamado não deve receber" tromboprofilaxia: entenda como acamado crônico, de base. Quem perdeu a mobilidade na internação tem indicação.']},
+fix:['Risco de TEV pelo escore de Padua (≥ 4 = profilaxia). Acamado crônico, sem mudança na internação, costuma não se beneficiar; quem perdeu a mobilidade agudamente, sim.']},
 
 {id:'jejum',t:'Hidratação do paciente em jejum (aporte de glicose)',g:'Prescrição de internação',kw:'jejum glicose 50 soro de manutenção',
 blocks:[['Soro do jejum',w=>{const g=2*w, amp=g/5, por=amp/4, a=Math.round(por);return H(`# APORTE: 2 G/KG/DIA DE GLICOSE = §g§ G/DIA = §amp§ AMP DE G50% (5 G/10 ML)
 SF 0,9% §sf§ ML + GLICOSE 50% §a§ AMP, EV, 6/6H`,{g:c(g,0),amp:c(amp,0),a:c(a,0),sf:c(500-a*10,0)})}]],
-fix:['Regra do guia: 2 g/kg/dia em 4 etapas de 500 mL (ex.: 80 kg → SF 420 mL + 8 amp G50% 6/6h). No exemplo de HDA do próprio guia (60 kg) foram 4 amp por etapa: ajuste ao caso e à glicemia.','Restrição hídrica (IC, IRA hipervolêmica): não usar esse soro.']},
+fix:['Regra: 2 g/kg/dia de glicose em 4 etapas de 500 mL (80 kg → SF 420 mL + 8 amp G50% 6/6h). Diabético ou hiperglicêmico: começar com metade (1 g/kg/dia) e ajustar pelo HGT.','Restrição hídrica (IC, IRA hipervolêmica): não usar esse soro.']},
 
 {id:'ex-hda',t:'Exemplo: HDA provavelmente ulcerosa',g:'Prescrição de internação',kw:'hemorragia digestiva alta omeprazol',
 blocks:[['Prescrição',w=>H(`1) JEJUM
@@ -3536,7 +3808,7 @@ blocks:[['Prescrição',w=>H(`1) DIETA ENTERAL 1,5 KCAL/ML 200 ML, VIA SNE, 3/3H
 7) DIPIRONA 500 MG/ML - 01 AMP + 08 ML AD, EV, 6/6H, SE DOR OU FEBRE
 8) BROMOPRIDA 5 MG/ML - 01 AMP + 18 ML AD, EV, 8/8H, SE NÁUSEAS OU VÔMITOS
 9) FISIOTERAPIA MOTORA`)]],
-fix:['Meta calórica 25–30 kcal/kg/dia. Preferir água livre pela sonda à hidratação EV (hipernatremia).','O exemplo do guia usava Tazocin 12/12h por TFG 28 — confira o ajuste em Antimicrobianos ▸ ajuste renal.']},
+fix:['Meta calórica 25–30 kcal/kg/dia. Preferir água livre pela sonda à hidratação EV (hipernatremia).','Pip-tazo com ClCr 20–40: 2,25–4,5 g 8/8h; < 20: 2,25 g 8/8h (ver Antimicrobianos ▸ ajuste renal).']},
 
 {id:'ex-ic',t:'Exemplo: IC descompensada em edema agudo',g:'Prescrição de internação',kw:'insuficiência cardíaca furosemida restrição hídrica',
 blocks:[['Prescrição',w=>H(`1) DIETA ORAL HIPOSSÓDICA
@@ -3565,7 +3837,7 @@ blocks:[['Prescrição',w=>H(`1) DIETA ORAL (TIPO DE DIETA)
 9) GLICOSE 50% - 03 AMP SE GLICEMIA < 70 MG/DL (CONSCIENTE: VO; REPETIR HGT EM 15 MIN)
 10) GLICEMIA CAPILAR 6/6H (ANTES DAS REFEIÇÕES E ÀS 22H)
 11) SSVV + CCGG`)]],
-fix:['Corticoide e omeprazol não são de rotina na pneumonia (guia do hospital).','Suspeita de aspiração: trocar azitromicina por clindamicina 600 mg + 100 mL SF EV 6/6h ou usar amoxicilina-clavulanato.']},
+fix:['Corticoide só na PAC grave com choque/alto requerimento de O₂ (hidrocortisona 200 mg/dia) ou se asma/DPOC. Omeprazol não é rotina.','Suspeita de aspiração: trocar azitromicina por clindamicina 600 mg + 100 mL SF EV 6/6h ou usar amoxicilina-clavulanato.']},
 
 {id:'m-itu',t:'ITU / pielonefrite',g:'Modelos prontos de internação',kw:'pielonefrite itu ceftriaxona',
 blocks:[['Prescrição',w=>H(`1) DIETA ORAL (TIPO DE DIETA)
@@ -3589,7 +3861,7 @@ blocks:[['Prescrição',w=>H(`1) DIETA ORAL (TIPO DE DIETA)
 6) BROMOPRIDA 5 MG/ML (AMP 2 ML) - 01 AMP + 18 ML AD, EV, ATÉ 8/8H, SE VÔMITOS
 7) ELEVAR O MEMBRO; DEMARCAR A BORDA DA LESÃO
 8) SSVV + CCGG`)]],
-fix:['O modelo antigo juntava ceftriaxona + oxacilina: as duas cobrem estrepto e S. aureus sensível, então uma basta. Ceftriaxona só se pé diabético/necessidade de gram-negativo.']},
+fix:['Um antibiótico basta (oxacilina ou cefalotina/cefazolina cobrem estrepto e S. aureus sensível). Abscesso: drenar. Pé diabético ou necrose: ampliar para gram-negativo/anaeróbio.']},
 
 {id:'m-ave',t:'AVC (internação pelo PS)',g:'Modelos prontos de internação',kw:'avc isquêmico ave',
 blocks:[['Prescrição',w=>H(`1) DIETA ORAL LÍQUIDA-PASTOSA HIPOSSÓDICA, CONFORME ACEITAÇÃO (APÓS TESTE DE DEGLUTIÇÃO; SE FALHAR: ZERO/SNE)
@@ -3602,14 +3874,14 @@ blocks:[['Prescrição',w=>H(`1) DIETA ORAL LÍQUIDA-PASTOSA HIPOSSÓDICA, CONFO
 8) INSULINA REGULAR CONFORME GLICEMIA (ALVO 140-180)
 9) GLICOSE 50% - 03 AMP SE GLICEMIA < 70 MG/DL
 10) CABECEIRA 30º, SSVV + CCGG, AVALIAÇÃO NEUROLÓGICA 4/4H`)]],
-fix:['O modelo antigo trazia fenitoína 100 mg 8/8h para todo AVC: não há indicação de profilaxia de crise; usar só se o paciente convulsionou.','Não reduzir PA se < 220 × 120 (sem trombólise).']},
+fix:['Anticonvulsivante só se houve crise — não há profilaxia de rotina no AVC.','Não reduzir PA se < 220 × 120 (sem trombólise).']},
 
 {id:'m-iot',t:'IOT em sequência rápida (doses pelo peso)',g:'Modelos prontos de internação',kw:'intubação iot sequência rápida succinilcolina cetamina',
 blocks:[['Prescrição',w=>iotAdulto(w)]],
-fix:['O modelo do Dirceu tinha doses fixas (≈ 70–80 kg): aqui o volume sai pelo peso do menu.','Escolha um hipnótico (cetamina OU propofol) e um bloqueador (succinilcolina OU rocurônio).','Succinilcolina: contraindicada em hipercalemia, grande queimado/esmagamento > 48 h, doença neuromuscular.']},
+fix:['Volumes calculados pelo peso do menu.','Escolha um hipnótico (cetamina OU propofol) e um bloqueador (succinilcolina OU rocurônio).','Succinilcolina: contraindicada em hipercalemia, grande queimado/esmagamento > 48 h, doença neuromuscular.']},
 
-/* ---------- Obstetrícia (MDER) ---------- */
-{id:'go',t:'Prescrições da maternidade (MDER)',g:'Obstetrícia',kw:'sulfato de magnésio zuspan hidralazina nifedipina azt misoprostol penicilina cristalina',
+/* ---------- Obstetrícia ---------- */
+{id:'go',t:'Obstetrícia: pré-eclâmpsia, AZT, corticoide e GBS',g:'Obstetrícia',kw:'sulfato de magnésio zuspan hidralazina nifedipina azt misoprostol penicilina cristalina',
 blocks:[
 ['Pré-eclâmpsia / hipertensão',`SULFATO DE MAGNÉSIO 50% - 08 ML (4 G) + 100 ML SF 0,9%, EV, EM 15-20 MIN (ATAQUE — ZUSPAN)
 SULFATO DE MAGNÉSIO 50% - 01 AMP (10 ML = 5 G) + 490 ML SF 0,9% (10 MG/ML), EV, 33 GTS/MIN (1 G/H — MANUTENÇÃO 24H)
@@ -3639,7 +3911,7 @@ INSULINA REGULAR, SC, CONFORME GLICEMIA: ATÉ 150: 0 | 151-200: 2 UI | 201-250: 
 GLICOSE 50% - 04 AMP, EV, SE GLICEMIA < 70 MG/DL; MEDIR 20 MIN APÓS
 GLICEMIA CAPILAR ANTES E 2H APÓS CAFÉ, ALMOÇO E JANTAR E ÀS 3H
 SSVV + CCGG | SONDA VESICAL DE DEMORA E ANOTAR DIURESE`]],
-fix:['MgSO4: na tabela da MDER o ataque estava como "1 ampola/100 mL" — uma ampola de 10 mL a 50% tem 5 g; o Zuspan clássico usa 4 g (8 mL). Confirme o protocolo local.','AZT: o modelo da MDER (12 mL e 6 mL) corresponde a uma gestante de 60 kg; aqui sai pelo peso do menu.','Utrogestan é 200 mg (a tabela dizia "mcg"). Loratadina é 10 mg 1x/dia (a tabela dizia 12/12h). Tramadol é 50 mg/mL.','Sinais de intoxicação por Mg: reflexo patelar abolido, FR < 12, diurese < 25 mL/h → suspender e fazer gluconato de cálcio.']},
+fix:['MgSO4 50%: ampola de 10 mL = 5 g. Zuspan: ataque 4 g (8 mL) + manutenção 1 g/h por 24 h após o parto/última crise. Pritchard: 4 g EV + 10 g IM.','AZT pelo peso do menu (2 mg/kg na 1ª hora, depois 1 mg/kg/h até clampear o cordão).','Sinais de intoxicação por Mg: reflexo patelar abolido, FR < 12, diurese < 25 mL/h → suspender e fazer gluconato de cálcio.']},
 
 /* ---------- Receitas de alta ---------- */
 {id:'rec-alta',t:'Receitas de alta prontas (adulto)',g:'Receitas de alta',kw:'receita uso oral alta diarreia sinusite celulite amigdalite',
@@ -3693,10 +3965,10 @@ ORIENTO: BEBER BASTANTE ÁGUA, LAVAR AS MÃOS, RETORNAR SE FALTA DE AR`],
    TOMAR 1 COMPRIMIDO, VO, APÓS O ALMOÇO
 6) SINVASTATINA 40 MG ------------------------ USO CONTÍNUO
    TOMAR 1 COMPRIMIDO, VO, À NOITE`]],
-fix:['Prednisona com amoxicilina/azitromicina na receita respiratória do Dirceu foi retirada: corticoide não é rotina em sinusite ou PAC; use só se asma/DPOC.','Fexofenadina (Allegra) é 1x/dia (180 mg) — a lista antiga dizia 8/8h.','Nimesulida foi trocada por dipirona (hepatotoxicidade; não tem vantagem).']}
+fix:['Corticoide não é rotina em sinusite ou PAC; só se asma/DPOC.','Fexofenadina 180 mg 1x/dia (ou 60 mg 12/12h).','Evitar nimesulida (hepatotoxicidade); preferir dipirona/paracetamol.']}
 ];
 
-V.hosp=()=>`<h2 class="sec">Modelos do hospital</h2><p class="lead">Prescrições no formato do serviço ("1 amp + X mL AD"), revisadas. O que depende do peso usa <b>${fmt(S.w)} kg</b> (peso adulto no menu). Onde o modelo original tinha erro ou estava desatualizado, há um 📌 explicando o que mudou.</p>`+groups(HOSP,'hosp');
+V.hosp=()=>`<h2 class="sec">Prescrições prontas</h2><p class="lead">No formato de plantão ("1 amp + X mL AD"), prontas para copiar. O que depende do peso já sai calculado para <b>${fmt(S.w)} kg</b>.</p>`+groups(HOSP,'hosp');
 
 /* ================= ECG NA PRÁTICA ================= */
 const ECG=[
@@ -3760,17 +4032,18 @@ tab:w=>({h:['Ritmo','No ECG','Risco'],r:[['BAV 1º grau','PR &gt; 200 ms, toda P
 rx:w=>['<b>Instável</b> (hipotensão, rebaixamento, dor, congestão):',`Atropina 1 mg EV a cada 3–5 min (máx 3 mg) — pouco efeito em Mobitz II/BAVT com QRS largo`,`Se não responder: marcapasso transcutâneo <i>ou</i> dopamina 5–20 mcg/kg/min <i>ou</i> adrenalina 2–10 mcg/min`,'Chamar cardiologia para marcapasso transvenoso.'],
 fix:['Bradicardia com hipercalemia, intoxicação por betabloqueador/bloqueador de canal de cálcio/digital: tratar a causa (cálcio, glucagon, insulina em dose alta, antídoto).','Dopamina e adrenalina: veja preparo e mL/h em UTI ▸ Drogas vasoativas.']},
 
-{id:'eletrolitos',t:'ECG em hipercalemia, TEP, pericardite e outras',g:'Situações especiais',kw:'hipercalemia hipocalemia tep pericardite brugada wpw digital',
-tab:w=>({h:['Situação','Achados'],r:[
-['Hipercalemia','T apiculada e estreita → PR longo e P achatada → QRS largo → padrão sinusoidal. Gluconato de cálcio 10% 10–30 mL se houver alteração no ECG'],
-['Hipocalemia','Infra de ST, T achatada, onda U proeminente, QT(U) longo'],
-['Hipercalcemia / hipocalcemia','QT curto / QT longo (pelo ST)'],
-['TEP','Taquicardia sinusal (mais comum), BRD novo, S1Q3T3, T invertida V1–V4, desvio do eixo à direita'],
-['Pericardite','Supra difuso e côncavo, infra de PR, supra de PR em aVR, sem espelho (exceto aVR/V1)'],
-['Brugada tipo 1','Supra em "barbatana" ≥ 2 mm em V1–V2 seguido de T negativa; síncope ou TV = encaminhar'],
-['WPW','PR curto + onda delta + QRS alargado'],
-['Efeito digital','Infra de ST "em colher" (não é intoxicação por si só)'],
-['Hipotermia','Onda J de Osborn, bradicardia']]})}
+{id:'eletrolitos',t:'ECG em hipercalemia, TEP, pericardite e outras',g:'Situações especiais',kw:'hipercalemia hipocalemia tep pericardite brugada wpw digital hipotermia',
+tab:w=>({h:['Situação','No ECG','O que fazer'],r:[
+['Hipercalemia','T apiculada → PR longo, P some → QRS largo → onda sinusoidal',`Gluconato de cálcio 10% 30 mL EV em 5–10 min (repetir se ECG não melhorar) + insulina regular 10 UI + G50% 100 mL EV + salbutamol NBZ 10–20 mg; bicarbonato se acidose; furosemida/resina; diálise se refratária`],
+['Hipocalemia','Infra de ST, T achatada, onda U, QT(U) longo',`KCl 19,1% 10 mL (25 mEq) em 250–500 mL SF em 2–3 h (periférico ≤ 10 mEq/h); repor magnésio junto`],
+['Hipercalcemia','QT curto',`SF 0,9% 200–300 mL/h (diurese 100–150 mL/h) + zoledronato 4 mg EV em 15 min; calcitonina 4 UI/kg se grave`],
+['Hipocalcemia','QT longo (pelo segmento ST)',`Gluconato de cálcio 10% 10–20 mL EV em 10 min, depois infusão; corrigir magnésio`],
+['TEP','Taquicardia sinusal, BRD novo, S1Q3T3, T invertida V1–V4, desvio à direita',`Wells/PERC → D-dímero ou angio-TC. Anticoagular (enoxaparina ${c(w,0,'mg')} SC 12/12h). Instável: alteplase 100 mg em 2 h`],
+['Pericardite','Supra difuso côncavo, infra de PR, supra de PR em aVR, sem espelho',`Ibuprofeno 600 mg 8/8h (ou AAS 750–1.000 mg 8/8h) por 1–2 semanas + colchicina 0,5 mg 12/12h (1x/dia se &lt; 70 kg) por 3 meses; ECO para derrame`],
+['Brugada tipo 1','Supra "em barbatana" ≥ 2 mm em V1–V2 + T negativa',`Tratar febre agressivamente; evitar bloqueadores de sódio; síncope/TV → internar e cardiologia (CDI)`],
+['WPW','PR curto + onda delta + QRS alargado',`TRAV ortodrômica: adenosina. FA pré-excitada: CVE ou procainamida/amiodarona — nunca adenosina, BCC, betabloqueador ou digital. Encaminhar para ablação`],
+['Intoxicação digitálica','Infra "em colher" + arritmias (TA com bloqueio, bidirecional, BAV)',`Suspender digoxina, corrigir K e Mg; arritmia grave/K &gt; 5 → anticorpo antidigoxina; bradicardia: atropina`],
+['Hipotermia','Onda J de Osborn, bradicardia, QT longo',`Reaquecer (ativo externo; interno se &lt; 30 °C); manusear com cuidado (FV); na PCR, até 3 choques e adiar drogas até &gt; 30 °C`]]})}
 ];
 V.ecg=()=>`<h2 class="sec">ECG na prática</h2><p class="lead">Conferir o exame, ler em ordem, reconhecer o que muda conduta e saber o que fazer na hora. Doses para <b>${fmt(S.w)} kg</b>.</p>`+groups(ECG,'ecg');
 document.addEventListener('input',e=>{if(!['qtm','qtf'].includes(e.target.id))return;const qt=+$('#qtm').value,fc=+$('#qtf').value,r=$('#qtr');if(!(qt>0&&fc>0)){r.innerHTML='';return}

@@ -10,18 +10,18 @@ const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.tex
 // ===== Módulos =====
 const MODS=[
  {k:'home',n:'Início',ic:'⌂'},
- {k:'sala',n:'Sala vermelha',ic:'🚨',d:'Doses de emergência já calculadas pelo peso, adulto e criança.',h:'Plantão'},
- {k:'meus',n:'Meus textos',ic:'📋',d:'Seus blocos de notas (adulto e criança) com copiar e doses preenchidas pelo peso.'},
- {k:'hosp',n:'Modelos do hospital',ic:'🏥',d:'Prescrições no formato do serviço (amp + mL AD), modelos de internação, maternidade e receitas.'},
- {k:'ps',n:'Pronto-socorro',ic:'⚡',d:'Por cor de ficha: prescrição no PS, exames, fluxograma e receita de alta.'},
- {k:'enf',h:'Módulos',n:'Enfermaria',ic:'🛏',d:'Prescrição de internação completa e receita de alta.'},
- {k:'uti',n:'UTI',ic:'❤',d:'Diluição, dose e vazão em mL/h pelo peso.'},
- {k:'ped',n:'Pediatria',ic:'🧸',d:'Doses pelo peso da criança, com volume e dose máxima.'},
- {k:'atb',n:'Antimicrobianos',ic:'🦠',d:'Espectro, empírico por síndrome, multirresistentes e ajuste renal.'},
- {k:'calc',h:'Ferramentas',n:'Calculadoras',ic:'∑',d:'Escores e fórmulas com busca e filtro por cenário.'},
- {k:'ecg',n:'ECG na prática',ic:'〰',d:'Conferir o exame, ler em 7 passos, supra e equivalentes, arritmias com conduta.'},
+ {k:'sala',n:'Sala vermelha',ic:'🚨',d:'Doses de emergência já calculadas pelo peso, adulto e criança, com diluição.',h:'Plantão'},
+ {k:'ps',n:'Emergência',ic:'⚡',d:'Por cor de ficha: conduta, prescrição, exames, fluxograma e receita de alta.'},
+ {k:'hosp',n:'Prescrições prontas',ic:'🏥',d:'Formato "1 amp + X mL AD": medicação rápida, internação, obstetrícia e receitas.'},
+ {k:'meus',n:'Meus textos',ic:'📋',d:'Anamnese, evolução, condutas e receitas para copiar (adulto e criança).'},
+ {k:'enf',n:'Enfermaria',ic:'🛏',d:'Evoluções, intercorrências e prescrição de internação com diluições.',h:'Internação'},
+ {k:'uti',n:'UTI',ic:'❤',d:'Drogas vasoativas e sedação em mL/h, ventilação, choque e checklist diário.'},
+ {k:'ped',n:'Pediatria',ic:'🧸',d:'Doses pelo peso em mg e mL: emergência, sedação, antibióticos, lactente e fórmulas.',h:'Pediatria'},
+ {k:'atb',n:'Antimicrobianos',ic:'🦠',d:'Espectro, empírico por síndrome, multirresistentes e ajuste renal.',h:'Consulta rápida'},
  {k:'med',n:'Medicamentos',ic:'💊',d:'A–Z: dose EV com preparo, receita VO e ajuste pela TFG.'},
- {k:'receita',n:'Montar receita',ic:'📝',d:'Junte itens de vários temas numa receita para copiar ou imprimir.'},
+ {k:'ecg',n:'ECG na prática',ic:'〰',d:'Conferir o exame, ler em 7 passos, supra e equivalentes, arritmias com conduta.'},
+ {k:'calc',n:'Calculadoras',ic:'∑',d:'Escores e fórmulas com busca e filtro por cenário.'},
+ {k:'receita',n:'Montar receita',ic:'📝',d:'Junte itens de vários temas numa receita para copiar ou imprimir.',h:'Ferramentas'},
  {k:'fund',n:'Fundamentos',ic:'📐',d:'Estrutura da prescrição, receituário, soluções, gotejamento e conversões.'},
  {k:'salvos',n:'Salvos',ic:'★',d:'Os temas que você marcou com estrela.'}
 ];
@@ -33,6 +33,7 @@ function buildNav(){
   const cur=(location.hash.slice(1)||'home').split('/')[0];
   $('#nav').innerHTML=MODS.map((m,i)=>(m.h?`<div class="nav-h">${m.h}</div>`:'')+`<a href="#${m.k}" class="${cur==m.k?'on':''}"><span class="ic">${m.ic}</span>${m.n}</a>`).join('');
   if(typeof updRxBadge=='function')updRxBadge();
+  if(typeof syncInputs=='function')syncInputs();
 }
 
 // ===== Render de tema =====
@@ -83,8 +84,8 @@ function groups(items,mod,order){
 const V={};
 V.home=()=>`
  <div class="hero"><span class="tag">Offline · conteúdo revisado dez/2026</span><h1>Prescrição de Bolso</h1>
- <p>Pronto-socorro, enfermaria, UTI, pediatria e antimicrobianos. O que prescrever, dose, via, diluição, exames e receita de alta, com as doses recalculadas pelo peso informado no menu.</p></div>
- <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">🚨</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><div class="grid">${MODS.slice(2).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
+ <p>Emergência, enfermaria, UTI e pediatria. O que prescrever, dose, via, diluição, exames e receita de alta, com as doses recalculadas pelo peso informado no menu.</p></div>
+ <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">🚨</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><h3 class="grp">Acesso rápido</h3><div class="chips">${[['#ps/sri','🫁 IOT adulto'],['#ped/h-iot','🧸 IOT criança'],['#ps/pcr','💔 PCR'],['#uti/vaso','💉 Vasoativas'],['#uti/sedo','😴 Sedação UTI'],['#ps/sepse','🦠 Sepse'],['#ps/anafilaxia','⚠️ Anafilaxia'],['#ps/ese','⚡ Convulsão'],['#ps/intox','☠️ Intoxicação'],['#ps/taqui','〰 Taquiarritmia'],['#ped/h-seringa','🧸 Seringa 24 mL'],['#meus/h-hv','🧸 Hidratação venosa'],['#ped/formulas','🍼 Fórmulas infantis'],['#hosp/m-iot','📋 IOT pronta']].map(x=>`<a class="chip" href="${x[0]}">${x[1]}</a>`).join('')}</div><div class="grid">${MODS.slice(2).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
  <h3 class="grp">Cor da ficha (Manchester)</h3>
  <div class="chips">${Object.entries(FICHA).map(([k,v])=>`<a class="chip" href="#ps" onclick="psFilter='${k}'"><span class="dot ${v[1]}"></span>${v[0]} · ${PS.filter(t=>t.f.includes(k)).length}</a>`).join('')}</div>
  <div class="note"><b>Uso responsável.</b> Material de apoio para médicos. Não substitui julgamento clínico, protocolo institucional nem bula. Doses de adulto com função renal e hepática normais, salvo indicação. Conferir alergias, gestação, interações, apresentação disponível no hospital e ajuste renal antes de prescrever.</div>
@@ -104,7 +105,7 @@ V.ps=()=>{
   const chips=[['todas','Todas',PS.length,'']].concat(Object.entries(FICHA).map(([k,v])=>[k,'Ficha '+v[0].toLowerCase(),PS.filter(t=>t.f.includes(k)).length,v[1]]));
   const hi=items.filter(t=>t.f.some(f=>['v','l','a'].includes(f)));
   const lo=items.filter(t=>!t.f.some(f=>['v','l','a'].includes(f)));
-  return `<h2 class="sec">Pronto-socorro</h2><p class="lead">Escolha a cor da ficha. Cada tema traz prescrição no PS, exames, fluxograma e receita para casa. Peso atual: <b>${fmt(S.w)} kg</b>.</p>
+  return `<h2 class="sec">Emergência</h2><p class="lead">Escolha a cor da ficha. Cada tema traz prescrição no PS, exames, fluxograma e receita para casa. Peso atual: <b>${fmt(S.w)} kg</b>.</p>
   <div class="chips">${chips.map(c=>`<button class="chip ${psFilter==c[0]?'on':''}" data-ps="${c[0]}">${c[3]?`<span class="dot ${c[3]}"></span>`:''}${c[1]} ${c[2]}</button>`).join('')}</div>
   ${hi.length?`<h3 class="grp" style="font-size:.95rem;color:var(--ink)">Fichas vermelha, laranja e amarela — sala vermelha, observação e internação</h3>`+groups(hi,'ps',PS_ORDER):''}
   ${lo.length?`<h3 class="grp" style="font-size:.95rem;color:var(--ink);margin-top:30px">Fichas verde e azul — consultório do PS, alta com receita</h3>`+groups(lo,'ps',PS_ORDER):''}`;
@@ -114,7 +115,7 @@ V.uti=()=>`<h2 class="sec">UTI</h2><p class="lead">Droga, apresentação, dilui�
 V.ped=()=>`<h2 class="sec">Pediatria</h2><p class="lead">Digite o peso da criança: as doses em destaque são recalculadas com o volume da apresentação e respeitando a dose máxima.</p>
  <div class="panel" style="padding:12px 16px"><span class="inline-in">Peso da criança <input type="number" id="pedW" value="${S.wp}" inputmode="decimal"> kg</span>
  <span class="inline-in">Sem balança? Idade <input type="number" id="pedAge" placeholder="anos" inputmode="decimal"> anos <select id="pedUnit"><option value="a">anos</option><option value="m">meses</option></select><button class="copy" id="pedEst">Estimar</button></span>
- <div id="pedEstOut" style="font-size:.88rem;color:var(--mut)"></div></div>`+groups(PED,'ped');
+ <div id="pedEstOut" style="font-size:.88rem;color:var(--mut)"></div></div>`+groups(PED,'ped',['Fundamentos','Emergências','Sedação e analgesia','Prescrição hospitalar em mL','Respiratório','Febre e infecções','Recém-nascido e lactente','Rotina','Teste-se']);
 V.atb=()=>`<h2 class="sec">Antimicrobianos</h2><p class="lead">O antibiótico certo cobre o germe provável, chega ao foco, na dose certa, pelo menor tempo eficaz. Doses de adulto; ajuste renal pelo ClCr do menu${S.cl!==''?` (<b>${S.cl} mL/min</b>)`:''}.</p>`+groups(ATB,'atb');
 V.fund=()=>`<h2 class="sec">Fundamentos da prescrição</h2><p class="lead">Estrutura, receituário, cálculos, soluções e populações especiais.</p>`+groups(FUND,'fund');
 V.salvos=()=>{
@@ -223,7 +224,8 @@ document.addEventListener('input',e=>{
   if(t.id=='medQ'){medQ=t.value;const pos=t.selectionStart;rerender();const n=$('#medQ');n.focus();n.setSelectionRange(pos,pos);return}
   if(t.id=='medCl'){S.cl=t.value;save();syncInputs();$$('.ren').forEach(()=>{});debounceRerender('#medCl');return}
   if(t.id=='pedW'){setW('wp',t.value,'#pedW');return}
-  if(t.id=='inW'||t.id=='inW2'){setW('w',t.value,'#'+t.id);return}
+  if(t.id=='inW2'){setW(mobKey(),t.value,'#inW2');return}
+  if(t.id=='inW'){setW('w',t.value,'#'+t.id);return}
   if(t.id=='inWP'){setW('wp',t.value,'#inWP');return}
   if(t.id=='inCl'){S.cl=t.value;save();debounceRerender('#inCl');return}
   if(t.id=='q')doSearch(t.value);
@@ -232,7 +234,8 @@ document.addEventListener('change',e=>{if(e.target.id=='espSel'){calcF.esp=e.tar
 let rrT;
 function debounceRerender(focusSel){clearTimeout(rrT);rrT=setTimeout(()=>{const f=document.activeElement&&document.activeElement.id;rerender();syncInputs();if(focusSel){const n=$(focusSel);if(n&&f&&('#'+f)==focusSel){n.focus();const v=n.value;n.value='';n.value=v}}},350)}
 function setW(k,val,focusSel){const n=parseFloat(String(val).replace(',','.'));if(!(n>0))return;S[k]=Math.round(n*10)/10;save();syncInputs(focusSel);debounceRerender(focusSel)}
-function syncInputs(skip){[['#inW','w'],['#inW2','w'],['#inWP','wp'],['#inCl','cl'],['#pedW','wp'],['#medCl','cl']].forEach(([s,k])=>{const e=$(s);if(e&&s!==skip&&document.activeElement!==e)e.value=S[k]})}
+function mobKey(){const k=(location.hash.slice(1)||'home').split('/')[0];return (k=='ped'||(k=='meus'&&typeof meusMode!='undefined'&&meusMode=='p'))?'wp':'w'}
+function syncInputs(skip){const l=document.querySelector('.mob-w');if(l&&l.firstChild)l.firstChild.textContent=mobKey()=='wp'?'🧸 kg ':'kg ';[['#inW','w'],['#inW2',mobKey()],['#inWP','wp'],['#inCl','cl'],['#pedW','wp'],['#medCl','cl']].forEach(([s,k])=>{const e=$(s);if(e&&s!==skip&&document.activeElement!==e)e.value=S[k]})}
 function applyTheme(){document.documentElement.dataset.theme=S.theme;document.documentElement.style.setProperty('--fs',S.fs+'px')}
 function estPeso(a,u){
   const m=u=='m'?a:a*12, y=m/12;let kg;

@@ -1,4 +1,4 @@
-/* ================= MODELOS DO HOSPITAL (formato em mL: "1 amp + X mL AD") ================= */
+/* ================= PRESCRIÇÕES PRONTAS (formato em mL: "1 amp + X mL AD") ================= */
 // H: escapa e troca §chave§ por valor calculado (destaque)
 function H(s,v={}){return esc(s).replace(/§(\w+)§/g,(m,k)=>v[k]!==undefined?v[k]:m)}
 const hw=()=>S.w;
@@ -29,7 +29,7 @@ NALOXONA 0,4 MG/ML - 01 AMP, EV OU IM, SE DEPRESSÃO RESPIRATÓRIA POR OPIOIDE`]
 ['Anti-inflamatórios',`TENOXICAM 20 MG - 01 FR + 10 ML AD, EV, AGORA
 CETOPROFENO 100 MG - 01 FR + 100 ML SF 0,9%, EV, 40 GTS/MIN (LENTO), AGORA
 DICLOFENACO SÓDICO 25 MG/ML - 01 AMP (3 ML = 75 MG), IM, AGORA`]],
-fix:['Tramadol: no Dirceu/HUT só tem ampola de 50 mg/mL (2 mL = 100 mg).','Evitar AINE de horário em doença renal e úlcera.']},
+fix:['Tramadol 50 mg/mL: 2 mL = 100 mg; correr em ≥ 30 min reduz náusea.','Evitar AINE de horário em doença renal e úlcera.']},
 
 {id:'antiem',t:'Antieméticos, protetor gástrico e corticoide',g:'Medicação rápida no PS (adulto)',kw:'bromoprida ondansetrona plasil omeprazol dexametasona hidrocortisona',blocks:[
 ['Antieméticos',`BROMOPRIDA 5 MG/ML (AMP 2 ML) - 01 AMP + 18 ML AD, EV, AGORA
@@ -47,14 +47,14 @@ HIDROCORTISONA 100 MG - 01 FR + 10 ML AD, EV, AGORA
 HIDROCORTISONA 500 MG - 01 FR + 10 ML AD, EV, AGORA
 PROMETAZINA 50 MG/2 ML - 01 AMP, IM, AGORA
 DEXCLORFENIRAMINA 2 MG - 01 CP, VO, AGORA`]],
-fix:['Ondansetrona no Brasil é 2 mg/mL (amp 2 mL = 4 mg ou 4 mL = 8 mg). A lista do Dirceu escreve "4 mg/mL".','Omeprazol EV só para HDA ou paciente em VM (regra do guia do hospital).','Procinético (bromoprida/metoclopramida): nunca em neoplasia de TGI; perguntar sobre extrapiramidal prévio.']},
+fix:['Ondansetrona é 2 mg/mL (amp 2 mL = 4 mg; 4 mL = 8 mg). Cuidado com QT longo.','Omeprazol EV só para HDA ou paciente em VM; nos demais, VO.','Procinético (bromoprida/metoclopramida): nunca em neoplasia de TGI; perguntar sobre extrapiramidal prévio.']},
 
 {id:'resp',t:'Nebulização e crise de asma/DPOC',g:'Medicação rápida no PS (adulto)',kw:'nebulização berotec atrovent aerolin kit asma',blocks:[
 ['Kit asma (3 sessões)',`NBZ: SF 0,9% 5 ML + FENOTEROL (BEROTEC) 10 GOTAS + IPRATRÓPIO (ATROVENT) 40 GOTAS, VIA INALATÓRIA, 20/20 MIN (3 SESSÕES)
 HIDROCORTISONA 100 MG - 01 FR + 10 ML AD, EV, AGORA
 SULFATO DE MAGNÉSIO 50% - 04 ML (2 G) + 100 ML SF 0,9%, EV, EM 20-30 MIN (CRISE GRAVE)
 SALBUTAMOL SPRAY 100 MCG - 4 A 8 JATOS COM ESPAÇADOR, 20/20 MIN (ALTERNATIVA À NBZ)`]],
-fix:['Ipratrópio no adulto: 20–40 gotas por NBZ (0,25 mg/mL; 40 gotas = 0,5 mg). Os modelos antigos traziam 10 gotas, abaixo da dose usual.','Fenoterol 5 mg/mL: 10–20 gotas por NBZ no adulto.']},
+fix:['Ipratrópio no adulto: 40 gotas por NBZ (0,25 mg/mL; 40 gotas = 0,5 mg).','Fenoterol 5 mg/mL: 10–20 gotas por NBZ no adulto.']},
 
 {id:'cardio',t:'Anti-hipertensivos, antiarrítmicos e cardiologia',g:'Medicação rápida no PS (adulto)',kw:'hidralazina clonidina metoprolol furosemida amiodarona adenosina atropina cedilanide',blocks:[
 ['Pressão e congestão',`HIDRALAZINA 20 MG/ML - 01 ML + 09 ML AD (2 MG/ML) - FAZER 2,5 ML (5 MG), EV, AGORA
@@ -70,7 +70,7 @@ AMIODARONA 150 MG/3 ML - 06 AMP (18 ML) + 232 ML SG 5% (3,6 MG/ML), EV, EM BIC 1
 DESLANOSÍDEO 0,4 MG/2 ML - 01 ML + 08 ML AD, EV LENTO (1/2 AMP SE DRC)
 ATROPINA 0,5 MG/ML - 02 AMP (1 MG), EV EM BOLUS, 3/3-5/5 MIN (MÁX 3 MG)
 ATROPINA 0,25 MG/ML - 04 AMP (1 MG), EV EM BOLUS, 3/3-5/5 MIN (MÁX 3 MG)`]],
-fix:['Clonidina: o modelo antigo dizia "PAS ≥ 160 ou PAS ≥ 110"; o segundo é PAD ≥ 110.','Guia do hospital: não prescrever anti-hipertensivo "se PA > X"; tratar dor/ansiedade e ajustar a medicação de horário.','Atropina 8 ampolas 15/15 min é para intoxicação por organofosforado, não para bradicardia.']},
+fix:['PA alta sem lesão de órgão-alvo: tratar dor, ansiedade e retenção urinária primeiro e ajustar a medicação de horário; evitar "anti-hipertensivo se PA > X".','Atropina 8 ampolas 15/15 min é para intoxicação por organofosforado, não para bradicardia.']},
 
 {id:'neuro-psi',t:'Convulsão, agitação e antídotos',g:'Medicação rápida no PS (adulto)',kw:'diazepam fenitoína fenobarbital haloperidol clorpromazina flumazenil',blocks:[
 ['Anticonvulsivantes',`DIAZEPAM 5 MG/ML (AMP 2 ML) - 01 AMP, EV LENTO, AGORA (PODE REPETIR EM 5 MIN, ATÉ 3X)
@@ -104,7 +104,7 @@ LEVOFLOXACINO 500 MG/100 ML - 01 BOLSA, EV, EM 1 H, 24/24H
 GENTAMICINA 80 MG/2 ML - 03 AMP + 100 ML SF 0,9%, EV, 24/24H
 AMPICILINA + SULBACTAM 3 G - 01 FR + 100 ML SF 0,9%, EV, 6/6H
 PENICILINA G BENZATINA 1.200.000 UI - IM, REGIÃO GLÚTEA`]],
-fix:['Guia do hospital: 1º dia dose cheia; corrigir pela função renal após 24 h. Sempre escrever o dia do ATB (D3/7).','Ceftriaxona dilui em AD; a maioria dos outros em 100 mL SF 0,9%.','Vancomicina: concentração final ≤ 5 mg/mL — 1 g em 250 mL (o guia escreve "4–6 mg/dL", mas é mg/mL).']},
+fix:['1º dia dose cheia; corrigir pela função renal após 24 h. Sempre escrever o dia do ATB (D3/7).','Ceftriaxona dilui em AD; a maioria dos outros em 100 mL SF 0,9%.','Vancomicina: concentração final ≤ 5 mg/mL (1 g em 250 mL), correr em ≥ 1 h (síndrome do homem vermelho).']},
 
 {id:'bic',t:'Drogas em BIC usadas no PS',g:'Medicação rápida no PS (adulto)',kw:'noradrenalina dopamina dobutamina sedação midazolam fentanil heparina insulina',blocks:[
 ['Vasoativas',`NORADRENALINA 4 MG/4 ML - 04 AMP + 234 ML SG 5% (64 MCG/ML), EV, EM BIC, ACM (0,1 MCG/KG/MIN = §nora§ ML/H)
@@ -117,7 +117,7 @@ MIDAZOLAM 5 MG/ML - 30 ML (150 MG) + 120 ML SG 5% (1 MG/ML), EV, EM BIC, ACM`],
 ['Heparina plena e insulina',`HEPARINA 25.000 UI/5 ML - 01 AMP + 100 ML SG 5% (≈ 240 UI/ML) - FAZER §hbol§ ML EV (BOLUS 80 UI/KG)
 HEPARINA 25.000 UI/5 ML - 01 AMP + 245 ML SG 5% (100 UI/ML), EV, EM BIC §hman§ ML/H (18 UI/KG/H), AJUSTAR PELO TTPA
 INSULINA REGULAR 100 UI - 01 ML + 99 ML SF 0,9% (1 UI/ML), EV, EM BIC (0,1 UI/KG/H = §ins§ ML/H), HGT 1/1H`]].map(b=>[b[0],w=>H(b[1],{nora:c(0.1*w*60/64,1),dopa:c(5*w*60/1000,1),dobu:c(5*w*60/1000,1),hbol:c(80*w/240,1),hman:c(18*w/100,1),ins:c(0.1*w,1)})]),
-fix:['As concentrações da UTI (HGV) estão na UTI ▸ Drogas vasoativas, com conversor dose ↔ mL/h.']},
+fix:['Titulação e conversor dose ↔ mL/h: UTI ▸ Drogas vasoativas.']},
 
 {id:'diversos',t:'Glicemia, hidratação, hemoderivados e cuidados',g:'Medicação rápida no PS (adulto)',kw:'insulina glicose 50 soro hidratação hemácias plasma dieta oxigênio',blocks:[
 ['Hidratação',`SF 0,9% 500 ML, EV, CORRER ABERTO
@@ -153,10 +153,10 @@ DIETA ORAL LAXATIVA
 DIETA ORAL SEM IRRITANTES GÁSTRICOS
 DIETA ORAL LÍQUIDA / LÍQUIDA-PASTOSA / PASTOSA, CONFORME ACEITAÇÃO
 DIETA ENTERAL 1,5 KCAL/ML 200 ML, VIA SNE, 3/3H (PAUSA 22H-6H) + ÁGUA FILTRADA 100 ML 3/3H`]],
-fix:['A escala de insulina do guia (fator 1:40) é a mesma do modelo de internação abaixo.','Guia do hospital: evitar "O2 X L/min se Sat < Y"; titular e prescrever fisioterapia para desmame.']},
+fix:['Escala de insulina com fator de correção 1:40 (1 UI baixa ~40 mg/dL).','Oxigênio: titular para SatO₂ 92–96% (88–92% no DPOC) e prescrever fisioterapia para desmame.']},
 
 /* ---------- Prescrição de internação ---------- */
-{id:'regras',t:'Regras do guia de prescrição (Dirceu/HUT)',g:'Prescrição de internação',kw:'ordem prescrição guia jejum hidratação profilaxia',
+{id:'regras',t:'Como montar a prescrição de internação',g:'Prescrição de internação',kw:'ordem prescrição guia jejum hidratação profilaxia',
 rx:w=>['<b>Ordem:</b> dieta → hidratação → antibióticos → uso contínuo → profilaxias (úlcera e TEV) → sintomáticos → cuidados.',
 '<b>Jejum:</b> rebaixamento, HDA, vômitos refratários por neoplasia de TGI, nora &gt; 0,5 mcg/kg/min, exame contrastado.',
 '<b>Hidratação:</b> só se desidratado. IC descompensada ou IRA oligúrica hipervolêmica: restrição hídrica 800 mL/dia.',
@@ -165,12 +165,12 @@ rx:w=>['<b>Ordem:</b> dieta → hidratação → antibióticos → uso contínuo
 '<b>Profilaxia de úlcera</b> só se coagulopatia, VM, TCE, úlcera/HDA no último ano, grande queimado ou corticoide em dose alta: omeprazol 40 mg VO 1x/dia (EV só na VM).',
 `<b>TEV:</b> HNF 5.000 UI SC ${hnfPeso(w)} (para ${fmt(w)} kg; &lt; 70 kg 12/12h, &gt; 70 kg 8/8h). Enoxaparina reservada para anticoagulação plena. Nunca se sangramento ativo.`,
 'Remédio que o hospital não tem mas o paciente trouxe: prescrever e escrever "(com o paciente)".'],
-fix:['O guia diz que "acamado não deve receber" tromboprofilaxia: entenda como acamado crônico, de base. Quem perdeu a mobilidade na internação tem indicação.']},
+fix:['Risco de TEV pelo escore de Padua (≥ 4 = profilaxia). Acamado crônico, sem mudança na internação, costuma não se beneficiar; quem perdeu a mobilidade agudamente, sim.']},
 
 {id:'jejum',t:'Hidratação do paciente em jejum (aporte de glicose)',g:'Prescrição de internação',kw:'jejum glicose 50 soro de manutenção',
 blocks:[['Soro do jejum',w=>{const g=2*w, amp=g/5, por=amp/4, a=Math.round(por);return H(`# APORTE: 2 G/KG/DIA DE GLICOSE = §g§ G/DIA = §amp§ AMP DE G50% (5 G/10 ML)
 SF 0,9% §sf§ ML + GLICOSE 50% §a§ AMP, EV, 6/6H`,{g:c(g,0),amp:c(amp,0),a:c(a,0),sf:c(500-a*10,0)})}]],
-fix:['Regra do guia: 2 g/kg/dia em 4 etapas de 500 mL (ex.: 80 kg → SF 420 mL + 8 amp G50% 6/6h). No exemplo de HDA do próprio guia (60 kg) foram 4 amp por etapa: ajuste ao caso e à glicemia.','Restrição hídrica (IC, IRA hipervolêmica): não usar esse soro.']},
+fix:['Regra: 2 g/kg/dia de glicose em 4 etapas de 500 mL (80 kg → SF 420 mL + 8 amp G50% 6/6h). Diabético ou hiperglicêmico: começar com metade (1 g/kg/dia) e ajustar pelo HGT.','Restrição hídrica (IC, IRA hipervolêmica): não usar esse soro.']},
 
 {id:'ex-hda',t:'Exemplo: HDA provavelmente ulcerosa',g:'Prescrição de internação',kw:'hemorragia digestiva alta omeprazol',
 blocks:[['Prescrição',w=>H(`1) JEJUM
@@ -212,7 +212,7 @@ blocks:[['Prescrição',w=>H(`1) DIETA ENTERAL 1,5 KCAL/ML 200 ML, VIA SNE, 3/3H
 7) DIPIRONA 500 MG/ML - 01 AMP + 08 ML AD, EV, 6/6H, SE DOR OU FEBRE
 8) BROMOPRIDA 5 MG/ML - 01 AMP + 18 ML AD, EV, 8/8H, SE NÁUSEAS OU VÔMITOS
 9) FISIOTERAPIA MOTORA`)]],
-fix:['Meta calórica 25–30 kcal/kg/dia. Preferir água livre pela sonda à hidratação EV (hipernatremia).','O exemplo do guia usava Tazocin 12/12h por TFG 28 — confira o ajuste em Antimicrobianos ▸ ajuste renal.']},
+fix:['Meta calórica 25–30 kcal/kg/dia. Preferir água livre pela sonda à hidratação EV (hipernatremia).','Pip-tazo com ClCr 20–40: 2,25–4,5 g 8/8h; < 20: 2,25 g 8/8h (ver Antimicrobianos ▸ ajuste renal).']},
 
 {id:'ex-ic',t:'Exemplo: IC descompensada em edema agudo',g:'Prescrição de internação',kw:'insuficiência cardíaca furosemida restrição hídrica',
 blocks:[['Prescrição',w=>H(`1) DIETA ORAL HIPOSSÓDICA
@@ -241,7 +241,7 @@ blocks:[['Prescrição',w=>H(`1) DIETA ORAL (TIPO DE DIETA)
 9) GLICOSE 50% - 03 AMP SE GLICEMIA < 70 MG/DL (CONSCIENTE: VO; REPETIR HGT EM 15 MIN)
 10) GLICEMIA CAPILAR 6/6H (ANTES DAS REFEIÇÕES E ÀS 22H)
 11) SSVV + CCGG`)]],
-fix:['Corticoide e omeprazol não são de rotina na pneumonia (guia do hospital).','Suspeita de aspiração: trocar azitromicina por clindamicina 600 mg + 100 mL SF EV 6/6h ou usar amoxicilina-clavulanato.']},
+fix:['Corticoide só na PAC grave com choque/alto requerimento de O₂ (hidrocortisona 200 mg/dia) ou se asma/DPOC. Omeprazol não é rotina.','Suspeita de aspiração: trocar azitromicina por clindamicina 600 mg + 100 mL SF EV 6/6h ou usar amoxicilina-clavulanato.']},
 
 {id:'m-itu',t:'ITU / pielonefrite',g:'Modelos prontos de internação',kw:'pielonefrite itu ceftriaxona',
 blocks:[['Prescrição',w=>H(`1) DIETA ORAL (TIPO DE DIETA)
@@ -265,7 +265,7 @@ blocks:[['Prescrição',w=>H(`1) DIETA ORAL (TIPO DE DIETA)
 6) BROMOPRIDA 5 MG/ML (AMP 2 ML) - 01 AMP + 18 ML AD, EV, ATÉ 8/8H, SE VÔMITOS
 7) ELEVAR O MEMBRO; DEMARCAR A BORDA DA LESÃO
 8) SSVV + CCGG`)]],
-fix:['O modelo antigo juntava ceftriaxona + oxacilina: as duas cobrem estrepto e S. aureus sensível, então uma basta. Ceftriaxona só se pé diabético/necessidade de gram-negativo.']},
+fix:['Um antibiótico basta (oxacilina ou cefalotina/cefazolina cobrem estrepto e S. aureus sensível). Abscesso: drenar. Pé diabético ou necrose: ampliar para gram-negativo/anaeróbio.']},
 
 {id:'m-ave',t:'AVC (internação pelo PS)',g:'Modelos prontos de internação',kw:'avc isquêmico ave',
 blocks:[['Prescrição',w=>H(`1) DIETA ORAL LÍQUIDA-PASTOSA HIPOSSÓDICA, CONFORME ACEITAÇÃO (APÓS TESTE DE DEGLUTIÇÃO; SE FALHAR: ZERO/SNE)
@@ -278,14 +278,14 @@ blocks:[['Prescrição',w=>H(`1) DIETA ORAL LÍQUIDA-PASTOSA HIPOSSÓDICA, CONFO
 8) INSULINA REGULAR CONFORME GLICEMIA (ALVO 140-180)
 9) GLICOSE 50% - 03 AMP SE GLICEMIA < 70 MG/DL
 10) CABECEIRA 30º, SSVV + CCGG, AVALIAÇÃO NEUROLÓGICA 4/4H`)]],
-fix:['O modelo antigo trazia fenitoína 100 mg 8/8h para todo AVC: não há indicação de profilaxia de crise; usar só se o paciente convulsionou.','Não reduzir PA se < 220 × 120 (sem trombólise).']},
+fix:['Anticonvulsivante só se houve crise — não há profilaxia de rotina no AVC.','Não reduzir PA se < 220 × 120 (sem trombólise).']},
 
 {id:'m-iot',t:'IOT em sequência rápida (doses pelo peso)',g:'Modelos prontos de internação',kw:'intubação iot sequência rápida succinilcolina cetamina',
 blocks:[['Prescrição',w=>iotAdulto(w)]],
-fix:['O modelo do Dirceu tinha doses fixas (≈ 70–80 kg): aqui o volume sai pelo peso do menu.','Escolha um hipnótico (cetamina OU propofol) e um bloqueador (succinilcolina OU rocurônio).','Succinilcolina: contraindicada em hipercalemia, grande queimado/esmagamento > 48 h, doença neuromuscular.']},
+fix:['Volumes calculados pelo peso do menu.','Escolha um hipnótico (cetamina OU propofol) e um bloqueador (succinilcolina OU rocurônio).','Succinilcolina: contraindicada em hipercalemia, grande queimado/esmagamento > 48 h, doença neuromuscular.']},
 
-/* ---------- Obstetrícia (MDER) ---------- */
-{id:'go',t:'Prescrições da maternidade (MDER)',g:'Obstetrícia',kw:'sulfato de magnésio zuspan hidralazina nifedipina azt misoprostol penicilina cristalina',
+/* ---------- Obstetrícia ---------- */
+{id:'go',t:'Obstetrícia: pré-eclâmpsia, AZT, corticoide e GBS',g:'Obstetrícia',kw:'sulfato de magnésio zuspan hidralazina nifedipina azt misoprostol penicilina cristalina',
 blocks:[
 ['Pré-eclâmpsia / hipertensão',`SULFATO DE MAGNÉSIO 50% - 08 ML (4 G) + 100 ML SF 0,9%, EV, EM 15-20 MIN (ATAQUE — ZUSPAN)
 SULFATO DE MAGNÉSIO 50% - 01 AMP (10 ML = 5 G) + 490 ML SF 0,9% (10 MG/ML), EV, 33 GTS/MIN (1 G/H — MANUTENÇÃO 24H)
@@ -315,7 +315,7 @@ INSULINA REGULAR, SC, CONFORME GLICEMIA: ATÉ 150: 0 | 151-200: 2 UI | 201-250: 
 GLICOSE 50% - 04 AMP, EV, SE GLICEMIA < 70 MG/DL; MEDIR 20 MIN APÓS
 GLICEMIA CAPILAR ANTES E 2H APÓS CAFÉ, ALMOÇO E JANTAR E ÀS 3H
 SSVV + CCGG | SONDA VESICAL DE DEMORA E ANOTAR DIURESE`]],
-fix:['MgSO4: na tabela da MDER o ataque estava como "1 ampola/100 mL" — uma ampola de 10 mL a 50% tem 5 g; o Zuspan clássico usa 4 g (8 mL). Confirme o protocolo local.','AZT: o modelo da MDER (12 mL e 6 mL) corresponde a uma gestante de 60 kg; aqui sai pelo peso do menu.','Utrogestan é 200 mg (a tabela dizia "mcg"). Loratadina é 10 mg 1x/dia (a tabela dizia 12/12h). Tramadol é 50 mg/mL.','Sinais de intoxicação por Mg: reflexo patelar abolido, FR < 12, diurese < 25 mL/h → suspender e fazer gluconato de cálcio.']},
+fix:['MgSO4 50%: ampola de 10 mL = 5 g. Zuspan: ataque 4 g (8 mL) + manutenção 1 g/h por 24 h após o parto/última crise. Pritchard: 4 g EV + 10 g IM.','AZT pelo peso do menu (2 mg/kg na 1ª hora, depois 1 mg/kg/h até clampear o cordão).','Sinais de intoxicação por Mg: reflexo patelar abolido, FR < 12, diurese < 25 mL/h → suspender e fazer gluconato de cálcio.']},
 
 /* ---------- Receitas de alta ---------- */
 {id:'rec-alta',t:'Receitas de alta prontas (adulto)',g:'Receitas de alta',kw:'receita uso oral alta diarreia sinusite celulite amigdalite',
@@ -369,7 +369,7 @@ ORIENTO: BEBER BASTANTE ÁGUA, LAVAR AS MÃOS, RETORNAR SE FALTA DE AR`],
    TOMAR 1 COMPRIMIDO, VO, APÓS O ALMOÇO
 6) SINVASTATINA 40 MG ------------------------ USO CONTÍNUO
    TOMAR 1 COMPRIMIDO, VO, À NOITE`]],
-fix:['Prednisona com amoxicilina/azitromicina na receita respiratória do Dirceu foi retirada: corticoide não é rotina em sinusite ou PAC; use só se asma/DPOC.','Fexofenadina (Allegra) é 1x/dia (180 mg) — a lista antiga dizia 8/8h.','Nimesulida foi trocada por dipirona (hepatotoxicidade; não tem vantagem).']}
+fix:['Corticoide não é rotina em sinusite ou PAC; só se asma/DPOC.','Fexofenadina 180 mg 1x/dia (ou 60 mg 12/12h).','Evitar nimesulida (hepatotoxicidade); preferir dipirona/paracetamol.']}
 ];
 
-V.hosp=()=>`<h2 class="sec">Modelos do hospital</h2><p class="lead">Prescrições no formato do serviço ("1 amp + X mL AD"), revisadas. O que depende do peso usa <b>${fmt(S.w)} kg</b> (peso adulto no menu). Onde o modelo original tinha erro ou estava desatualizado, há um 📌 explicando o que mudou.</p>`+groups(HOSP,'hosp');
+V.hosp=()=>`<h2 class="sec">Prescrições prontas</h2><p class="lead">No formato de plantão ("1 amp + X mL AD"), prontas para copiar. O que depende do peso já sai calculado para <b>${fmt(S.w)} kg</b>.</p>`+groups(HOSP,'hosp');
