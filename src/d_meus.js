@@ -878,7 +878,7 @@ function meusBody(tp){
  if(tp.fix)h+=`<div class="blk b-fx"><h4>📌 Observação</h4><ul>${tp.fix.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
  return h;
 }
-const MEUS=MA.concat(MP);
+MP.push(...MP2);const MEUS=MA.concat(MP);
 V.meus=(id)=>{if(id){const t0=MEUS.find(x=>x.id==id);if(t0)meusMode=t0.p?'p':'a'}const it=MEUS.filter(t=>meusMode=='a'?t.a:t.p);
  return `<h2 class="sec">Meus textos</h2><p class="lead">Seus blocos de notas (thayhanna e thayllahanna) organizados, com botão de copiar. Na criança, os espaços em branco já vêm preenchidos pelo peso.</p>
  <div class="chips"><button class="chip ${meusMode=='a'?'on':''}" data-meus="a">Adulto · ${MA.length}</button><button class="chip ${meusMode=='p'?'on':''}" data-meus="p">Criança · ${MP.length}</button>${meusMode=='p'?`<span class="inline-in" style="margin-left:8px">Peso da criança <input type="number" id="pedW" value="${S.wp}" inputmode="decimal"> kg</span>`:''}</div>`+groups(it,'meus')};

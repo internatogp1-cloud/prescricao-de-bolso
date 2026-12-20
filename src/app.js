@@ -12,18 +12,20 @@ const MODS=[
  {k:'home',n:'Início',ic:'⌂'},
  {k:'sala',n:'Sala vermelha',ic:'🚨',d:'Doses de emergência já calculadas pelo peso, adulto e criança.',h:'Plantão'},
  {k:'meus',n:'Meus textos',ic:'📋',d:'Seus blocos de notas (adulto e criança) com copiar e doses preenchidas pelo peso.'},
+ {k:'hosp',n:'Modelos do hospital',ic:'🏥',d:'Prescrições no formato do serviço (amp + mL AD), modelos de internação, maternidade e receitas.'},
  {k:'ps',n:'Pronto-socorro',ic:'⚡',d:'Por cor de ficha: prescrição no PS, exames, fluxograma e receita de alta.'},
  {k:'enf',h:'Módulos',n:'Enfermaria',ic:'🛏',d:'Prescrição de internação completa e receita de alta.'},
  {k:'uti',n:'UTI',ic:'❤',d:'Diluição, dose e vazão em mL/h pelo peso.'},
  {k:'ped',n:'Pediatria',ic:'🧸',d:'Doses pelo peso da criança, com volume e dose máxima.'},
  {k:'atb',n:'Antimicrobianos',ic:'🦠',d:'Espectro, empírico por síndrome, multirresistentes e ajuste renal.'},
  {k:'calc',h:'Ferramentas',n:'Calculadoras',ic:'∑',d:'Escores e fórmulas com busca e filtro por cenário.'},
+ {k:'ecg',n:'ECG na prática',ic:'〰',d:'Conferir o exame, ler em 7 passos, supra e equivalentes, arritmias com conduta.'},
  {k:'med',n:'Medicamentos',ic:'💊',d:'A–Z: dose EV com preparo, receita VO e ajuste pela TFG.'},
  {k:'receita',n:'Montar receita',ic:'📝',d:'Junte itens de vários temas numa receita para copiar ou imprimir.'},
  {k:'fund',n:'Fundamentos',ic:'📐',d:'Estrutura da prescrição, receituário, soluções, gotejamento e conversões.'},
  {k:'salvos',n:'Salvos',ic:'★',d:'Os temas que você marcou com estrela.'}
 ];
-const TOPICMODS={meus:()=>MEUS,ps:()=>PS,enf:()=>ENF,uti:()=>UTI,ped:()=>PED,atb:()=>ATB,fund:()=>FUND};
+const TOPICMODS={meus:()=>MEUS,hosp:()=>HOSP,ecg:()=>ECG,ps:()=>PS,enf:()=>ENF,uti:()=>UTI,ped:()=>PED,atb:()=>ATB,fund:()=>FUND};
 const FICHA={v:['Vermelha','d-v'],l:['Laranja','d-l'],a:['Amarela','d-a'],vd:['Verde','d-vd'],az:['Azul','d-az']};
 let psFilter='todas';
 

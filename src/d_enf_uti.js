@@ -26,12 +26,12 @@ function rate(d,dose,w){const [,, conc,u]=d;let perH;
  if(u.includes('/kg/min'))perH=dose*w*60;else if(u.includes('/kg/h'))perH=dose*w;else if(u.endsWith('/min'))perH=dose*60;else perH=dose;
  return perH/conc}
 function vasoTable(arr,w){
- return `<div class="tw"><table><tr><th>Droga</th><th>Diluição</th><th>Conc.</th><th>Dose inicial</th><th>mL/h</th><th>Faixa (mL/h)</th></tr>${arr.map(d=>`<tr><td><b>${d[0]}</b></td><td>${d[1]}</td><td>${fmt(d[2],3)} ${d[6]}/mL</td><td>${fmt(d[5],3)} ${d[3]}</td><td>${c(rate(d,d[5],w),1)}</td><td>${fmt(rate(d,d[4][0],w),1)}–${fmt(rate(d,d[4][1],w),1)} <small>(${fmt(d[4][0],3)}–${fmt(d[4][1],3)} ${d[3]})</small></td></tr>`).join('')}</table></div>`;
+ return `<div class="tw"><table><tr><th>Droga</th><th>Diluição</th><th>Conc.</th><th>Dose inicial</th><th>mL/h</th><th>Faixa (mL/h)</th></tr>${arr.map(d=>`<tr><td><b>${d[0]}</b></td><td>${d[1]}${d[7]?`<br><small style="color:var(--mut)">${d[7]}</small>`:''}</td><td>${fmt(d[2],3)} ${d[6]}/mL</td><td>${fmt(d[5],3)} ${d[3]}</td><td>${c(rate(d,d[5],w),1)}</td><td>${fmt(rate(d,d[4][0],w),1)}–${fmt(rate(d,d[4][1],w),1)} <small>(${fmt(d[4][0],3)}–${fmt(d[4][1],3)} ${d[3]})</small></td></tr>`).join('')}</table></div>`;
 }
 function convWidget(arr,id){
  return `<div class="panel" style="margin-top:10px"><b>Conversor dose ↔ mL/h</b><div class="fields"><div class="fld"><label>Droga</label><select id="${id}d">${arr.map((d,i)=>`<option value="${i}">${d[0]} (${fmt(d[2],3)} ${d[6]}/mL)</option>`).join('')}</select></div><div class="fld"><label>Dose (unidade da droga)</label><input id="${id}x" type="number" step="any"></div><div class="fld"><label>ou vazão (mL/h)</label><input id="${id}m" type="number" step="any"></div></div><div class="result" id="${id}r">Digite a dose ou a vazão.</div></div>`;
 }
-document.addEventListener('input',e=>{const t=e.target;const m=t.id&&t.id.match(/^(cv[12])([dxm])$/);if(!m)return;const p=m[1],arr=p=='cv1'?VASO:SEDO;const d=arr[+$('#'+p+'d').value];const w=S.w;
+document.addEventListener('input',e=>{const t=e.target;const m=t.id&&t.id.match(/^(cv[12])([dxm])$/);if(!m)return;const p=m[1],arr=p=='cv1'?curVaso():curSedo();const d=arr[+$('#'+p+'d').value];const w=S.w;
  const one=rate(d,1,w);
  if(m[2]=='x'||m[2]=='d'){const x=+$('#'+p+'x').value;if(x>0){$('#'+p+'m').value='';$('#'+p+'r').innerHTML=`${fmt(x,3)} ${d[3]} = <span class="big">${fmt(x*one,1)} mL/h</span> para ${fmt(w)} kg`;return}}
  const ml=+$('#'+p+'m').value;if(ml>0){$('#'+p+'x').value='';$('#'+p+'r').innerHTML=`${fmt(ml,1)} mL/h = <span class="big">${fmt(ml/one,3)} ${d[3]}</span> para ${fmt(w)} kg`}});
@@ -41,10 +41,10 @@ const UTI=[
 rx:w=>['<b>F</b>eeding: nutrição enteral precoce (24–48 h) se estável','<b>A</b>nalgesia primeiro (escala BPS/CPOT)','<b>S</b>edação leve (RASS 0 a −2), despertar diário','<b>T</b>romboprofilaxia','<b>H</b>ead: cabeceira 30–45°','<b>U</b>lcer: profilaxia de úlcera de estresse só se indicação','<b>G</b>licemia 140–180','<b>S</b>pontaneous breathing trial: teste de respiração espontânea diário','<b>B</b>owel: evacuação','<b>I</b>ndwelling catheters: retirar o que não for necessário','<b>D</b>e-escalonamento de antibiótico (D?, culturas)']},
 {id:'dil',t:'Diluições de urgência: como preparar (adulto)',g:'Sedação, analgesia e drogas vasoativas',kw:'diluição diluir preparar ampola bolus',html:w=>dilTable('a'),fix:['Nas doses da Sala vermelha e dos temas, o 💉 mostra o preparo e quantos mL aspirar para o peso.']},
 {id:'vaso',t:'Drogas vasoativas: diluições e vazões',g:'Sedação, analgesia e drogas vasoativas',kw:'noradrenalina dobutamina vasopressina',
-html:w=>vasoTable(VASO,w)+convWidget(VASO,'cv1'),
+html:w=>stdChips()+vasoTable(curVaso(),w)+convWidget(curVaso(),'cv1'),
 fix:['Noradrenalina: algumas apresentações vêm rotuladas em hemitartarato (8 mg/4 mL ≈ 4 mg de base). Confira o rótulo.','Vasopressina: dose fixa (não por kg), 0,03 UI/min.','Nitroprussiato > 2 mcg/kg/min por > 24 h: risco de cianeto.']},
 {id:'sedo',t:'Sedoanalgesia contínua: diluições e vazões',g:'Sedação, analgesia e drogas vasoativas',kw:'fentanil midazolam propofol dexmedetomidina',
-html:w=>vasoTable(SEDO,w)+convWidget(SEDO,'cv2'),
+html:w=>stdChips()+vasoTable(curSedo(),w)+convWidget(curSedo(),'cv2'),
 fix:['Analgesia primeiro (fentanil), depois sedação leve (propofol/dexmedetomidina preferíveis ao midazolam).','Propofol > 4 mg/kg/h por > 48 h: síndrome da infusão do propofol; dosar triglicerídeos.']},
 {id:'abcdef',t:'Sedação leve, delirium e mobilização (ABCDEF)',g:'Sedação, analgesia e drogas vasoativas',
 rx:w=>['A: avaliar e tratar dor (BPS/CPOT)','B: despertar + respiração espontânea diários','C: escolha de sedativo (evitar benzodiazepínico)','D: delirium (CAM-ICU)','E: mobilização precoce','F: família presente']},
