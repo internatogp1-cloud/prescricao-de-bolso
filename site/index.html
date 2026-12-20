@@ -3225,7 +3225,7 @@ t.rx=w=>['Coleta por sondagem ou punção suprapúbica (&lt; 2 anos sem controle
 t.alta=w=>[`Cefuroxima 250 mg/5 mL: ${fmt(Math.min(0.3*w,10),1)} mL VO 12/12h por 10 dias (ou conforme antibiograma)`,'Dipirona/paracetamol se febre','Retornar em 48 h para checar febre e urocultura; antes se vômitos, prostração ou não urinar'];
 })();
 
-/* ================= MEUS TEXTOS (thayhanna + thayllahanna) ================= */
+/* ================= MEUS TEXTOS ================= */
 let meusMode='a';
 // T: escapa o texto e troca §chave§ pelo valor calculado
 function T(s,v={}){return esc(s).replace(/§(\w+)§/g,(m,k)=>v[k]!==undefined?v[k]:m)}
@@ -5231,7 +5231,7 @@ V.meus=(id)=>{if(id){const t0=MEUS.find(x=>x.id==id);if(t0)meusMode=t0.p?'p':'a'
  +`<input id="mFil" class="mfil" placeholder="🔎 Filtrar textos (ex.: otite, atestado, dor)" autocomplete="off">`+(fav.length?`<h3 class="grp">⭐ Favoritos</h3>`+fav.map(t=>topicHTML(t,'meus')).join(''):'')+groups(meusSorted(rest),'meus')};
 V.receita=()=>{setTimeout(()=>{location.hash='#home'},0);return ''};
 
-const APPVER="29";
+const APPVER="30";
 applyTheme();syncInputs();route();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>

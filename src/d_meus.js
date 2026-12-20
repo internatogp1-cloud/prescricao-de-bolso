@@ -1,4 +1,4 @@
-/* ================= MEUS TEXTOS (thayhanna + thayllahanna) ================= */
+/* ================= MEUS TEXTOS ================= */
 let meusMode='a';
 // T: escapa o texto e troca §chave§ pelo valor calculado
 function T(s,v={}){return esc(s).replace(/§(\w+)§/g,(m,k)=>v[k]!==undefined?v[k]:m)}
