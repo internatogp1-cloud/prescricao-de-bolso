@@ -14,6 +14,7 @@ const MODS=[
  {k:'ps',n:'Emergência',ic:'⚡',d:'Por cor de ficha: conduta, prescrição, exames, fluxograma e receita de alta.'},
  {k:'hosp',n:'Prescrições prontas',ic:'🏥',d:'Formato "1 amp + X mL AD": medicação rápida, internação, obstetrícia e receitas.'},
  {k:'meus',n:'Meus textos',ic:'📋',d:'Anamnese, evolução, condutas e receitas para copiar (adulto e criança).'},
+ {k:'aih',n:'Procedimentos + CID',ic:'🧾',d:'Código do procedimento e CID compatíveis para a AIH, com busca e copiar.'},
  {k:'enf',n:'Enfermaria',ic:'🛏',d:'Evoluções, intercorrências e prescrição de internação com diluições.',h:'Internação'},
  {k:'uti',n:'UTI',ic:'❤',d:'Drogas vasoativas e sedação em mL/h, ventilação, choque e checklist diário.'},
  {k:'ped',n:'Pediatria',ic:'🧸',d:'Doses pelo peso em mg e mL: emergência, sedação, antibióticos, lactente e fórmulas.',h:'Pediatria'},
@@ -85,7 +86,7 @@ const V={};
 V.home=()=>`
  <div class="hero"><span class="tag">Offline · conteúdo revisado dez/2026</span><h1>Prescrição de Bolso</h1>
  <p>Emergência, enfermaria, UTI e pediatria. O que prescrever, dose, via, diluição, exames e receita de alta, com as doses recalculadas pelo peso informado no menu.</p></div>
- <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">🚨</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><h3 class="grp">Acesso rápido</h3><div class="chips">${[['#ps/sri','🫁 IOT adulto'],['#ped/h-iot','🧸 IOT criança'],['#ps/pcr','💔 PCR'],['#uti/vaso','💉 Vasoativas'],['#uti/sedo','😴 Sedação UTI'],['#ps/sepse','🦠 Sepse'],['#ps/anafilaxia','⚠️ Anafilaxia'],['#ps/ese','⚡ Convulsão'],['#ps/intox','☠️ Intoxicação'],['#ps/taqui','〰 Taquiarritmia'],['#ped/h-seringa','🧸 Seringa 24 mL'],['#meus/h-hv','🧸 Hidratação venosa'],['#ped/formulas','🍼 Fórmulas infantis'],['#hosp/m-iot','📋 IOT pronta']].map(x=>`<a class="chip" href="${x[0]}">${x[1]}</a>`).join('')}</div><div class="grid">${MODS.slice(2).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
+ <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">🚨</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><h3 class="grp">Acesso rápido</h3><div class="chips">${[['#ps/sri','🫁 IOT adulto'],['#ped/h-iot','🧸 IOT criança'],['#ps/pcr','💔 PCR'],['#uti/vaso','💉 Vasoativas'],['#uti/sedo','😴 Sedação UTI'],['#ps/sepse','🦠 Sepse'],['#ps/anafilaxia','⚠️ Anafilaxia'],['#ps/ese','⚡ Convulsão'],['#ps/intox','☠️ Intoxicação'],['#ps/taqui','〰 Taquiarritmia'],['#ped/h-seringa','🧸 Seringa 24 mL'],['#meus/h-hv','🧸 Hidratação venosa'],['#ped/formulas','🍼 Fórmulas infantis'],['#hosp/m-iot','📋 IOT pronta'],['#aih','🧾 Procedimento + CID']].map(x=>`<a class="chip" href="${x[0]}">${x[1]}</a>`).join('')}</div><div class="grid">${MODS.slice(2).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
  <h3 class="grp">Cor da ficha (Manchester)</h3>
  <div class="chips">${Object.entries(FICHA).map(([k,v])=>`<a class="chip" href="#ps" onclick="psFilter='${k}'"><span class="dot ${v[1]}"></span>${v[0]} · ${PS.filter(t=>t.f.includes(k)).length}</a>`).join('')}</div>
  <div class="note"><b>Uso responsável.</b> Material de apoio para médicos. Não substitui julgamento clínico, protocolo institucional nem bula. Doses de adulto com função renal e hepática normais, salvo indicação. Conferir alergias, gestação, interações, apresentação disponível no hospital e ajuste renal antes de prescrever.</div>
@@ -98,6 +99,7 @@ function countOf(k){
   if(k=='receita')return (S.rx||[]).length+' itens';
   if(k=='sala')return 'adulto e criança';
   if(k=='meus')return MEUS.length+' blocos';
+  if(k=='aih')return AIH.length+' procedimentos';
   return '';
 }
 V.ps=()=>{
