@@ -65,7 +65,7 @@ html:w=>{const age=(typeof tuboPed=='function')?tuboPed(w):0;
  ['Lidocaína 2% (20 mg/mL)','1 mg/kg','pura',pcm(w/20,5,2)],
  ['Atropina 0,25 mg/mL','0,02 mg/kg (mín. 0,1; máx. 0,5 mg)','pura',c(Math.min(Math.max(0.02*w,0.1),0.5)/0.25,1,'mL')],
  ['Bicarbonato 8,4% (1 mEq/mL)','1 mEq/kg','1 mL + 1 mL AD (4,2%)',pcm(2*w,100,0)],
- ['Gluconato de cálcio 10%','100 mg/kg (máx. 2 g)','1 mL + 1 mL AD, lento',pcm(2*w,40,0)+' da diluição'],
+ ['Gluconato de cálcio 10%','60–100 mg/kg (máx. 2 g)','1 mL + 1 mL AD, lento',cr(Math.min(1.2*w,40),Math.min(2*w,40),1,'mL')+' da diluição'],
  [w<5?'Glicose 10%':'Glicose 25%',w<5?'0,2 g/kg':'0,5 g/kg',w<5?'G50% 1 + 4 AD':'G50% 1 + 1 AD',w<5?pc(2*w,0):pcm(2*w,50,0)],
  ['Sulfato de magnésio 50%','25–50 mg/kg (máx. 2 g) — torsades/asma','diluir em SF, 10–20 min',cr(0.05*w,Math.min(0.1*w,4),1,'mL')],
  ['Midazolam 5 mg/mL','0,1–0,2 mg/kg','1 mL + 4 mL AD (1 mg/mL)',cr(0.1*w,Math.min(0.2*w,10),1,'mL')],

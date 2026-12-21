@@ -300,9 +300,9 @@ const mlh=(dose,w,conc)=>dose*w*60/conc;
 /* ================= DILUIÇÕES DE URGÊNCIA =================
  cada modo: [como preparar, concentração final, unidade]  */
 const DIL={
- cetamina:{n:'Cetamina',ap:'50 mg/mL (frasco 10 mL)',a:['2 mL + 8 mL de SF = 10 mL',10,'mg'],p:['1 mL + 9 mL de SF = 10 mL',5,'mg'],im:['sem diluir',50,'mg']},
+ cetamina:{n:'Cetamina',ap:'50 mg/mL (frasco 10 mL)',a:['2 mL + 8 mL de SF = 10 mL',10,'mg'],p:['1 mL + 4 mL de SF = 5 mL',10,'mg'],im:['sem diluir',50,'mg']},
  midazolam:{n:'Midazolam',ap:'5 mg/mL (ampola 3 mL = 15 mg; 10 mL = 50 mg)',a:['1 ampola de 15 mg (3 mL) + 12 mL de SF = 15 mL',1,'mg'],p:['1 ampola de 15 mg (3 mL) + 12 mL de SF = 15 mL',1,'mg'],im:['sem diluir (IM ou intranasal)',5,'mg']},
- fentanil:{n:'Fentanil',ap:'50 mcg/mL (ampola 2 mL ou 10 mL)',a:['sem diluir',50,'mcg'],p:['1 mL + 9 mL de SF = 10 mL',5,'mcg'],im:['sem diluir (intranasal)',50,'mcg']},
+ fentanil:{n:'Fentanil',ap:'50 mcg/mL (ampola 2 mL ou 10 mL)',a:['sem diluir',50,'mcg'],p:['1 mL + 4 mL de SF = 5 mL',10,'mcg'],im:['sem diluir (intranasal)',50,'mcg']},
  morfina:{n:'Morfina',ap:'10 mg/mL (ampola 1 mL)',a:['1 mL + 9 mL de SF = 10 mL',1,'mg'],p:['1 mL + 9 mL de SF = 10 mL',1,'mg']},
  propofol:{n:'Propofol 1%',ap:'10 mg/mL',a:['sem diluir',10,'mg'],p:['sem diluir',10,'mg']},
  etomidato:{n:'Etomidato',ap:'2 mg/mL (ampola 10 mL = 20 mg)',a:['sem diluir',2,'mg'],p:['sem diluir',2,'mg']},
@@ -830,7 +830,7 @@ rx:w=>[
  `Adrenalina 1 mg/mL IM na face anterolateral da coxa: 0,5 mg no adulto; repetir a cada 5–15 min se necessário.${pp('adrenalina',0.5,'im')}`,
  `Decúbito com pernas elevadas (sentado se dispneia); O₂ alto fluxo.`,
  `Cristaloide 1–2 L rápido (20 mL/kg = ${c(20*w,0,'mL')}) se hipotensão.`,
- `Refratária a 2 doses IM: adrenalina EV contínua 0,05–0,1 mcg/kg/min (4 mg em 250 mL = 16 mcg/mL → 0,05 mcg/kg/min = ${c(mlh(0.05,w,16),1,'mL/h')}).`,
+ `Refratária a 2 doses IM: adrenalina EV contínua 0,05–0,1 mcg/kg/min (6 mg + 94 mL de SF = 60 mcg/mL → 0,05–0,1 mcg/kg/min = ${cr(mlh(0.05,w,60),mlh(0.1,w,60),1,'mL/h')}, igual à UTI).`,
  `Broncoespasmo associado: salbutamol inalatório.`,
  `Usuário de betabloqueador refratário: glucagon 1–5 mg EV em 5 min, depois 5–15 mcg/min.`,
  `Adjuvantes (não substituem adrenalina): anti-histamínico H1 (difenidramina/dexclorfeniramina) e corticoide.`,
@@ -2722,10 +2722,10 @@ function salaAdulto(w){
   `Sugamadex imediato 16 mg/kg: ${c(16*w,0,'mg')}`+pp('sugamadex',16*w),
   `Tubo 7,0–7,5 (mulher) / 7,5–8,0 (homem) · fixar ~21/23 cm`]),
  sCard('Sedação pós-IOT (bomba)','sc-p',[
-  `Fentanil: 50 mL (2.500 mcg) + 200 mL de SF = 10 mcg/mL · 1–2 mcg/kg/h: ${cr(w/10,2*w/10,1,'mL/h')}`,
+  `Fentanil: 50 mL (2.500 mcg) + 50 mL de SF = 25 mcg/mL · 1–2 mcg/kg/h: ${cr(w/25,2*w/25,1,'mL/h')}`,
   `Propofol 1% puro · 1–3 mg/kg/h: ${cr(w/10,3*w/10,1,'mL/h')}`,
-  `Midazolam: 30 mL (150 mg) + 120 mL de SF = 1 mg/mL · 0,05–0,1 mg/kg/h: ${cr(0.05*w,0.1*w,1,'mL/h')}`,
-  `Cetamina: 10 mL (500 mg) + 240 mL de SF = 2 mg/mL · 0,3–1 mg/kg/h: ${cr(0.3*w/2,w/2,1,'mL/h')}`,
+  `Midazolam: 50 mL (250 mg) + 50 mL de SF = 2,5 mg/mL · 0,05–0,1 mg/kg/h: ${cr(0.05*w/2.5,0.1*w/2.5,1,'mL/h')}`,
+  `Cetamina: 10 mL (500 mg) + 90 mL de SF = 5 mg/mL · 0,3–1 mg/kg/h: ${cr(0.3*w/5,w/5,1,'mL/h')}`,
   `VC 6–8 mL/kg do peso PREDITO (calculadora "Peso predito")`]),
  sCard('PCR','sc-v',[
   `Adrenalina 1 mg a cada 3–5 min`+pp('adrenalina',1),
@@ -2737,7 +2737,7 @@ function salaAdulto(w){
   `Sulfato de magnésio 2 g (torsades)`+pp('magnesio',2000)]),
  sCard('Drogas vasoativas (bomba)','sc-l',[
   `Noradrenalina: 16 mg (base) + SG 5% até 250 mL = 64 mcg/mL · 0,1 mcg/kg/min: ${ml(0.1,64)} (0,3: ${ml(0.3,64)})`,
-  `Adrenalina: 4 ampolas + 246 mL de SG 5% = 16 mcg/mL · 0,05 mcg/kg/min: ${ml(0.05,16)}`,
+  `Adrenalina: 6 ampolas (6 mL) + 94 mL de SF = 60 mcg/mL · 0,05 mcg/kg/min: ${ml(0.05,60)}`,
   `Vasopressina: 1 ampola (20 UI) + 100 mL de SF = 0,2 UI/mL · 0,03 UI/min: ${c(9,0,'mL/h')}`,
   `Dobutamina: 1 ampola (250 mg/20 mL) + 230 mL de SG 5% = 1 mg/mL · 5 mcg/kg/min: ${ml(5,1000)}`,
   `Nitroglicerina: 50 mg + 240 mL de SG 5% = 200 mcg/mL · 10 mcg/min: ${c(3,0,'mL/h')}`,
@@ -2746,7 +2746,7 @@ function salaAdulto(w){
  sCard('Anafilaxia','sc-v',[
   `Adrenalina 0,5 mg IM na coxa, repetir em 5–15 min`+pp('adrenalina',0.5,'im'),
   `Cristaloide 20 mL/kg: ${c(20*w,0,'mL')}`,
-  `Adrenalina contínua 16 mcg/mL · 0,05–0,1 mcg/kg/min: ${cr(mlh(0.05,w,16),mlh(0.1,w,16),1,'mL/h')}`,
+  `Adrenalina contínua (6 mg + 94 mL de SF = 60 mcg/mL) · 0,05–0,1 mcg/kg/min: ${cr(mlh(0.05,w,60),mlh(0.1,w,60),1,'mL/h')}`,
   `Betabloqueado: glucagon 1–5 mg EV`]),
  sCard('Convulsão / estado de mal','sc-l',[
   `Midazolam 10 mg IM (≥ 40 kg)`+pp('midazolam',10,'im'),
@@ -2956,7 +2956,7 @@ html:w=>table({h:['Droga (preparo)','Regra','Para '+fmt(w)+' kg','Dose'],r:[
  ['Adrenalina 1 mg/mL: 1 mL + 9 mL SF (0,1 mg/mL)','peso ÷ 10 mL, 3/3–5/5 min',pcm(w/10,10),'0,01 mg/kg (máx. 1 mg)'],
  ['Amiodarona 50 mg/mL (FV/TV sem pulso)','peso × 0,1 mL, bolus (repetir até 2x)',pcm(0.1*w,6),'5 mg/kg (máx. 300 mg)'],
  ['Lidocaína 2% (20 mg/mL)','peso × 0,05 mL',pcm(0.05*w,5,2),'1 mg/kg'],
- ['Gluconato de cálcio 10%','peso × 0,6 mL, lento',pcm(0.6*w,20),'60 mg/kg (máx. 2 g) — hipocalcemia, hipercalemia'],
+ ['Gluconato de cálcio 10%','peso × 0,6 mL, lento',pcm(0.6*w,20),'60 mg/kg (até 100 mg/kg; máx. 2 g) — hipocalcemia, hipercalemia'],
  ['Bicarbonato 8,4%: 10 mL + 10 mL SF (0,5 mEq/mL)','peso × 2 mL, lento',pcm(2*w,100,0),'1 mEq/kg (&lt; 3 meses: usar 4,2%)'],
  ['Glicose 10% (G50% 1 + 4 AD)','peso × 5 mL',pcm(5*w,250,0),'0,5 g/kg'],
  ['Push de glicose RN: G50% 2 mL + 8 mL AD (G10%)','peso × 2 mL',pc(2*w,1),'0,2 g/kg'],
@@ -3169,7 +3169,7 @@ t.fix=['Prevenção: nirsevimabe dose única antes da sazonalidade (programas p�
 t=f('crupe');
 t.rx=w=>['<b>Leve</b> (tosse ladrante, sem estridor em repouso): dexametasona dose única e alta.',
  `Dexametasona 0,15–0,6 mg/kg = ${cr(0.15*w,Math.min(0.6*w,16),1,'mg')} VO ou IM, dose única (4 mg/mL: ${cr(0.15*w/4,Math.min(0.6*w,16)/4,2,'mL')}). VO tem o mesmo efeito: usar a solução injetável pela boca se não tiver elixir.`,
- `<b>Moderado/grave</b> (estridor em repouso, tiragem): dexametasona 0,6 mg/kg = ${cm(0.6*w,16,1,'mg')} + adrenalina NBZ 0,5 mL/kg da 1 mg/mL pura = ${cm(0.5*w,5,1,'mL')} (máx. 5 mL) com O₂ 6–8 L/min; pode repetir a cada 15–20 min. Observar 2–4 h após a última adrenalina (efeito rebote).`,
+ `<b>Moderado/grave</b> (estridor em repouso, tiragem): dexametasona 0,6 mg/kg = ${cm(0.6*w,16,1,'mg')} + adrenalina NBZ 0,5 mL/kg da 1 mg/mL pura = ${cm(0.5*w,5,1,'mL')} (máx. 5 mL; no protocolo do hospital, máx. 3 mL) com O₂ 6–8 L/min; pode repetir a cada 15–20 min. Observar 2–4 h após a última adrenalina (efeito rebote).`,
  'O₂ se SatO₂ &lt; 92%. Manter a criança no colo, sem procedimentos que a agitem.',
  'Insuficiência respiratória: IOT com tubo 0,5–1 número menor que o previsto, pelo profissional mais experiente.'],
 t.alta=w=>[`Dexametasona já feita (dose única). Se a solução foi IM/VO aqui, não precisa repetir em casa`,'Ambiente calmo, hidratação; febre: dipirona/paracetamol','Retornar se: barulho ao respirar parado, costelas afundando, lábios roxos, salivação/dificuldade de engolir, sonolência'];
@@ -4782,7 +4782,7 @@ html:w=>{const age=(typeof tuboPed=='function')?tuboPed(w):0;
  ['Lidocaína 2% (20 mg/mL)','1 mg/kg','pura',pcm(w/20,5,2)],
  ['Atropina 0,25 mg/mL','0,02 mg/kg (mín. 0,1; máx. 0,5 mg)','pura',c(Math.min(Math.max(0.02*w,0.1),0.5)/0.25,1,'mL')],
  ['Bicarbonato 8,4% (1 mEq/mL)','1 mEq/kg','1 mL + 1 mL AD (4,2%)',pcm(2*w,100,0)],
- ['Gluconato de cálcio 10%','100 mg/kg (máx. 2 g)','1 mL + 1 mL AD, lento',pcm(2*w,40,0)+' da diluição'],
+ ['Gluconato de cálcio 10%','60–100 mg/kg (máx. 2 g)','1 mL + 1 mL AD, lento',cr(Math.min(1.2*w,40),Math.min(2*w,40),1,'mL')+' da diluição'],
  [w<5?'Glicose 10%':'Glicose 25%',w<5?'0,2 g/kg':'0,5 g/kg',w<5?'G50% 1 + 4 AD':'G50% 1 + 1 AD',w<5?pc(2*w,0):pcm(2*w,50,0)],
  ['Sulfato de magnésio 50%','25–50 mg/kg (máx. 2 g) — torsades/asma','diluir em SF, 10–20 min',cr(0.05*w,Math.min(0.1*w,4),1,'mL')],
  ['Midazolam 5 mg/mL','0,1–0,2 mg/kg','1 mL + 4 mL AD (1 mg/mL)',cr(0.1*w,Math.min(0.2*w,10),1,'mL')],
@@ -5696,7 +5696,69 @@ window.addEventListener('hashchange',bnavSync);bnavSync();
 document.addEventListener('click',e=>{if(!e.target.closest('[data-bsearch]'))return;window.scrollTo({top:0,behavior:'smooth'});const q=document.getElementById('q');if(q){q.focus();q.select()}});
 buildNav();
 
-const APPVER="37";
+/* ================= Conferência de doses, sumário nos temas, o que mudou, lembrete de backup ================= */
+ICP.conferir='M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11';
+ICP.versoes='M12 8v4l3 3M3.05 11a9 9 0 1 1 .5 4M3 4v5h5';
+MODS.splice(MODS.findIndex(m=>m.k=='notas'),0,{k:'conferir',n:'Conferência de doses',ic:svi('conferir'),d:'Lista dos temas com doses críticas para você conferir com o protocolo do seu serviço.'});
+MODS.splice(MODS.findIndex(m=>m.k=='dados')+1,0,{k:'versoes',n:'O que mudou no site',ic:svi('versoes'),d:'Histórico das atualizações.'});
+S.chk=S.chk||{};
+
+/* ---------- 1. Conferência de doses críticas ---------- */
+const CHK=[
+['Adulto — emergência',[['sala','Sala vermelha (IOT, PCR, vasoativas, antídotos)'],['ps:sri','Sequência rápida de intubação'],['ps:pcr','PCR'],['ps:anafilaxia','Anafilaxia'],['ps:ese','Crise convulsiva / estado de mal'],['ps:hiperK','Hipercalemia'],['ps:cad','Cetoacidose diabética'],['ps:sepse','Sepse e choque séptico'],['ps:taqui','Taquiarritmias'],['ps:brady','Bradicardia'],['ps:sca','Síndrome coronariana aguda (trombólise)'],['ps:avci','AVC isquêmico (trombólise)'],['ps:tep','TEP e TVP'],['ps:intox','Intoxicações e antídotos'],['ps:proc-local','Anestesia local: dose máxima']]],
+['Adulto — UTI e prescrições prontas',[['uti:vaso','Drogas vasoativas'],['uti:sedo','Sedoanalgesia contínua'],['uti:dil','Diluições de urgência'],['uti:drogas-uti','Doses de bolus na UTI'],['uti:insEV','Insulina EV contínua'],['uti:antic','Anticoagulação plena e reversão'],['uti:tepalto','TEP de alto risco'],['hosp:m-iot','IOT pronta (hospital)'],['hosp:bic','Bombas de infusão (hospital)']]],
+['Pediatria',[['ped:h-doses','Doses de urgência em mL'],['ped:h-iot','IOT na criança'],['ped:h-rcp','PCR e glicose'],['ped:parada','Ficha de parada'],['ped:dilped','Diluições de urgência'],['ped:h-seringa','Seringa de 24 mL'],['ped:sedproc','Sedação para procedimento'],['ped:convped','Crise convulsiva'],['ped:anafped','Anafilaxia'],['ped:sepseped','Sepse'],['ped:cadped','Cetoacidose (36 h)'],['ped:liq','Líquidos e manutenção'],['meus:h-hv','Hidratação venosa (seu texto)'],['ped:asmaped','Crise de asma'],['ped:crupe','Crupe'],['ped:h-atbev','Antibióticos EV pelo peso'],['ped:h-neo','Gentamicina no RN'],['med','Medicamentos A–Z: blocos "🧸 Criança"']]]];
+function chkHref(k){return k.includes(':')?'#'+k.replace(':','/'):'#'+k}
+V.conferir=()=>{const all=CHK.flatMap(g=>g[1]);const done=all.filter(x=>S.chk[x[0]]).length;const pct=Math.round(done*100/all.length);
+ return `<h2 class="sec">Conferência de doses</h2><p class="lead">Os temas com doses que, se erradas, causam dano. Abra cada um, confira com o protocolo do seu serviço e a bula, e marque como conferido. Achou algo diferente? Use <b>⚑ Anotar erro</b> no rodapé do tema e me mande a lista em <a href="#notas">Erros anotados</a>.</p>
+ <div class="panel" style="padding:12px 16px"><b>${done} de ${all.length} conferidos</b><div style="height:10px;background:var(--line);border-radius:99px;margin-top:8px;overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--pri);border-radius:99px"></div></div>
+ <small>Os temas são conferidos com o peso que está no topo (🧍 ${fmt(S.w)} kg · 🧸 ${fmt(S.wp)} kg). Vale olhar com um peso de criança pequena também (ex.: 3 kg e 10 kg).</small></div>`+
+ CHK.map(g=>`<h3 class="grp">${g[0]}</h3>`+g[1].map(([k,t])=>`<label class="item" style="display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 14px;margin:6px 0;box-shadow:var(--sh)"><input type="checkbox" data-chk="${k}" ${S.chk[k]?'checked':''} style="width:20px;height:20px"><span style="flex:1"><a href="${chkHref(k)}">${t}</a>${S.chk[k]?`<br><small style="color:var(--mut)">conferido em ${S.chk[k]}</small>`:''}</span></label>`).join('')).join('')+
+ `<div class="mtools" style="margin-top:12px"><button class="copy" data-chkreset>Desmarcar tudo</button></div>`};
+document.addEventListener('change',e=>{const t=e.target;if(!t.matches('[data-chk]'))return;const k=t.dataset.chk;if(t.checked)S.chk[k]=new Date().toLocaleDateString('pt-BR');else delete S.chk[k];save();rerender()});
+document.addEventListener('click',e=>{if(e.target.matches('[data-chkreset]')&&confirm('Desmarcar todos os temas conferidos?')){S.chk={};save();rerender()}});
+
+/* ---------- 2. Sumário dentro do tema ---------- */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.tidx{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:10px 0 4px;position:sticky;top:0}
+.tidx button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:.78rem;cursor:pointer;min-height:32px}
+.tidx button:hover{background:var(--pri-soft)}
+.bkrem{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--acc-soft);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:.9rem}
+.newv{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--pri-soft);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:.9rem}
+.vlog h3{margin:18px 0 6px}.vlog ul{margin:0;padding-left:20px}.vlog li{margin:3px 0}
+</style>`);
+function tidxBuild(d){const tb=d.querySelector('.tb');if(!tb||tb.querySelector('.tidx'))return;
+ const bl=[...tb.querySelectorAll(':scope > .blk, :scope > details.cemb')].filter(b=>b.querySelector('h4,summary'));if(bl.length<4)return;
+ const lab=b=>{const h=(b.querySelector(':scope > h4')||b.querySelector(':scope > summary'));if(!h)return '';const c=h.cloneNode(true);c.querySelectorAll('button,.edtag').forEach(x=>x.remove());return c.textContent.replace(/[▾]/g,'').replace('Calcular aqui: ','').trim()};
+ const items=bl.map((b,i)=>{b.dataset.ti=i;let t=lab(b);if(t.length>28)t=t.slice(0,26)+'…';return t?`<button data-tgo="${i}">${esc(t)}</button>`:''}).join('');
+ tb.insertAdjacentHTML('afterbegin',`<div class="tidx">${items}</div>`)}
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.topic')&&d.open)setTimeout(()=>tidxBuild(d),30)},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tgo]');if(!b)return;const tb=b.closest('.tb');const el=tb&&tb.querySelector(`[data-ti="${b.dataset.tgo}"]`);if(!el)return;
+ if(el.tagName=='DETAILS')el.open=true;const y=el.getBoundingClientRect().top+scrollY-(matchMedia('(max-width:900px)').matches?130:90);scrollTo({top:y,behavior:'smooth'})});
+
+/* ---------- 3. O que mudou no site ---------- */
+const VLOG=[
+['dez/2026 · versão atual',['Conferência de doses: lista dos temas críticos para conferir e marcar','Sumário clicável no topo dos temas longos','Esta página e o lembrete de backup','Doses repetidas revisadas entre as abas: sedação contínua e adrenalina contínua da Sala vermelha iguais às da UTI; diluições de cetamina e fentanil na pediatria iguais às do hospital (1 + 4); gluconato de cálcio na criança 60–100 mg/kg em todas as tabelas; adrenalina NBZ no crupe com o máximo do protocolo do hospital']],
+['dez/2026 · versão 37',['Ícones de traço, barra fixa embaixo no celular, cor da ficha na borda dos temas','Acesso rápido editável e menu lateral retrátil no computador']],
+['dez/2026 · versões 32–36',['Visual verde-água e modo escuro novo','Backup dos meus dados','Gestação e amamentação nos 184 remédios; dose de criança em 65','Gotejamento, documentos e termos, calculadora dentro do tema']],
+['dez/2026 · versões 26–31',['Meus textos: editar, criar, campos para preencher, ♀/♂, checagem de TFG, favoritos, organização por sistema e filtro','Cronômetro de PCR, conversor de infusão, anotar erro, recentes, busca inteligente','Gestante com queixa clínica, procedimentos, ortopedia; revisão dos remédios e calculadoras','Novo endereço: meuplantaozinho.github.io']]];
+V.versoes=()=>{S.seenVer=APPVER;save();return `<h2 class="sec">O que mudou no site</h2><p class="lead">Versão atual: <b>${APPVER}</b>.</p><div class="panel vlog">${VLOG.map(v=>`<h3>${v[0]}</h3><ul>${v[1].map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div>`};
+
+/* ---------- 4. Lembrete de backup e aviso de novidade ---------- */
+function bkHash(){const o={f:S.favs,mt:S.mt,mc:S.mc,n:S.notes,q:S.quick,m:S.medico,c:S.crm,k:S.chk};const s=JSON.stringify(o);let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)}
+function bkHasData(){return (S.favs||[]).length+Object.keys(S.mt||{}).length+(S.mc||[]).length+(S.notes||[]).length+(Array.isArray(S.quick)?1:0)+Object.keys(S.chk||{}).length>0}
+document.addEventListener('click',e=>{if(e.target.closest('[data-bkcopy],[data-bkfile]')){S.bkHash=bkHash();S.bkSnooze=0;save()}
+ if(e.target.closest('[data-bklater]')){S.bkSnooze=Date.now()+3*864e5;save();rerender()}
+ if(e.target.closest('[data-newok]')){S.seenVer=APPVER;save();rerender()}},true);
+const _VhomeF=V.home;
+V.home=(...a)=>{let h=_VhomeF(...a);let top='';
+ if(bkHasData()&&S.bkHash!==bkHash()&&!(S.bkSnooze>Date.now()))top+=`<div class="bkrem">💾 <span style="flex:1">Suas mudanças ainda não têm backup.</span><a class="chip on" href="#dados">Fazer backup</a><button class="chip" data-bklater>Depois</button></div>`;
+ if(S.seenVer&&S.seenVer!==APPVER)top+=`<div class="newv">🆕 <span style="flex:1">Site atualizado (versão ${APPVER}).</span><a class="chip on" href="#versoes">Ver o que mudou</a><button class="chip" data-newok>Ok</button></div>`;
+ if(!S.seenVer){S.seenVer=APPVER;save()}
+ return top+h};
+buildNav();
+
+const APPVER="40";
 applyTheme();syncInputs();route();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>

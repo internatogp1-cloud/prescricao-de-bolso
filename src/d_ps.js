@@ -189,7 +189,7 @@ rx:w=>[
  `Adrenalina 1 mg/mL IM na face anterolateral da coxa: 0,5 mg no adulto; repetir a cada 5–15 min se necessário.${pp('adrenalina',0.5,'im')}`,
  `Decúbito com pernas elevadas (sentado se dispneia); O₂ alto fluxo.`,
  `Cristaloide 1–2 L rápido (20 mL/kg = ${c(20*w,0,'mL')}) se hipotensão.`,
- `Refratária a 2 doses IM: adrenalina EV contínua 0,05–0,1 mcg/kg/min (4 mg em 250 mL = 16 mcg/mL → 0,05 mcg/kg/min = ${c(mlh(0.05,w,16),1,'mL/h')}).`,
+ `Refratária a 2 doses IM: adrenalina EV contínua 0,05–0,1 mcg/kg/min (6 mg + 94 mL de SF = 60 mcg/mL → 0,05–0,1 mcg/kg/min = ${cr(mlh(0.05,w,60),mlh(0.1,w,60),1,'mL/h')}, igual à UTI).`,
  `Broncoespasmo associado: salbutamol inalatório.`,
  `Usuário de betabloqueador refratário: glucagon 1–5 mg EV em 5 min, depois 5–15 mcg/min.`,
  `Adjuvantes (não substituem adrenalina): anti-histamínico H1 (difenidramina/dexclorfeniramina) e corticoide.`,

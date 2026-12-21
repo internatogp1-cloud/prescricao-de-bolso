@@ -15,10 +15,10 @@ function salaAdulto(w){
   `Sugamadex imediato 16 mg/kg: ${c(16*w,0,'mg')}`+pp('sugamadex',16*w),
   `Tubo 7,0–7,5 (mulher) / 7,5–8,0 (homem) · fixar ~21/23 cm`]),
  sCard('Sedação pós-IOT (bomba)','sc-p',[
-  `Fentanil: 50 mL (2.500 mcg) + 200 mL de SF = 10 mcg/mL · 1–2 mcg/kg/h: ${cr(w/10,2*w/10,1,'mL/h')}`,
+  `Fentanil: 50 mL (2.500 mcg) + 50 mL de SF = 25 mcg/mL · 1–2 mcg/kg/h: ${cr(w/25,2*w/25,1,'mL/h')}`,
   `Propofol 1% puro · 1–3 mg/kg/h: ${cr(w/10,3*w/10,1,'mL/h')}`,
-  `Midazolam: 30 mL (150 mg) + 120 mL de SF = 1 mg/mL · 0,05–0,1 mg/kg/h: ${cr(0.05*w,0.1*w,1,'mL/h')}`,
-  `Cetamina: 10 mL (500 mg) + 240 mL de SF = 2 mg/mL · 0,3–1 mg/kg/h: ${cr(0.3*w/2,w/2,1,'mL/h')}`,
+  `Midazolam: 50 mL (250 mg) + 50 mL de SF = 2,5 mg/mL · 0,05–0,1 mg/kg/h: ${cr(0.05*w/2.5,0.1*w/2.5,1,'mL/h')}`,
+  `Cetamina: 10 mL (500 mg) + 90 mL de SF = 5 mg/mL · 0,3–1 mg/kg/h: ${cr(0.3*w/5,w/5,1,'mL/h')}`,
   `VC 6–8 mL/kg do peso PREDITO (calculadora "Peso predito")`]),
  sCard('PCR','sc-v',[
   `Adrenalina 1 mg a cada 3–5 min`+pp('adrenalina',1),
@@ -30,7 +30,7 @@ function salaAdulto(w){
   `Sulfato de magnésio 2 g (torsades)`+pp('magnesio',2000)]),
  sCard('Drogas vasoativas (bomba)','sc-l',[
   `Noradrenalina: 16 mg (base) + SG 5% até 250 mL = 64 mcg/mL · 0,1 mcg/kg/min: ${ml(0.1,64)} (0,3: ${ml(0.3,64)})`,
-  `Adrenalina: 4 ampolas + 246 mL de SG 5% = 16 mcg/mL · 0,05 mcg/kg/min: ${ml(0.05,16)}`,
+  `Adrenalina: 6 ampolas (6 mL) + 94 mL de SF = 60 mcg/mL · 0,05 mcg/kg/min: ${ml(0.05,60)}`,
   `Vasopressina: 1 ampola (20 UI) + 100 mL de SF = 0,2 UI/mL · 0,03 UI/min: ${c(9,0,'mL/h')}`,
   `Dobutamina: 1 ampola (250 mg/20 mL) + 230 mL de SG 5% = 1 mg/mL · 5 mcg/kg/min: ${ml(5,1000)}`,
   `Nitroglicerina: 50 mg + 240 mL de SG 5% = 200 mcg/mL · 10 mcg/min: ${c(3,0,'mL/h')}`,
@@ -39,7 +39,7 @@ function salaAdulto(w){
  sCard('Anafilaxia','sc-v',[
   `Adrenalina 0,5 mg IM na coxa, repetir em 5–15 min`+pp('adrenalina',0.5,'im'),
   `Cristaloide 20 mL/kg: ${c(20*w,0,'mL')}`,
-  `Adrenalina contínua 16 mcg/mL · 0,05–0,1 mcg/kg/min: ${cr(mlh(0.05,w,16),mlh(0.1,w,16),1,'mL/h')}`,
+  `Adrenalina contínua (6 mg + 94 mL de SF = 60 mcg/mL) · 0,05–0,1 mcg/kg/min: ${cr(mlh(0.05,w,60),mlh(0.1,w,60),1,'mL/h')}`,
   `Betabloqueado: glucagon 1–5 mg EV`]),
  sCard('Convulsão / estado de mal','sc-l',[
   `Midazolam 10 mg IM (≥ 40 kg)`+pp('midazolam',10,'im'),

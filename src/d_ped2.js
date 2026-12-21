@@ -69,7 +69,7 @@ html:w=>table({h:['Droga (preparo)','Regra','Para '+fmt(w)+' kg','Dose'],r:[
  ['Adrenalina 1 mg/mL: 1 mL + 9 mL SF (0,1 mg/mL)','peso ÷ 10 mL, 3/3–5/5 min',pcm(w/10,10),'0,01 mg/kg (máx. 1 mg)'],
  ['Amiodarona 50 mg/mL (FV/TV sem pulso)','peso × 0,1 mL, bolus (repetir até 2x)',pcm(0.1*w,6),'5 mg/kg (máx. 300 mg)'],
  ['Lidocaína 2% (20 mg/mL)','peso × 0,05 mL',pcm(0.05*w,5,2),'1 mg/kg'],
- ['Gluconato de cálcio 10%','peso × 0,6 mL, lento',pcm(0.6*w,20),'60 mg/kg (máx. 2 g) — hipocalcemia, hipercalemia'],
+ ['Gluconato de cálcio 10%','peso × 0,6 mL, lento',pcm(0.6*w,20),'60 mg/kg (até 100 mg/kg; máx. 2 g) — hipocalcemia, hipercalemia'],
  ['Bicarbonato 8,4%: 10 mL + 10 mL SF (0,5 mEq/mL)','peso × 2 mL, lento',pcm(2*w,100,0),'1 mEq/kg (&lt; 3 meses: usar 4,2%)'],
  ['Glicose 10% (G50% 1 + 4 AD)','peso × 5 mL',pcm(5*w,250,0),'0,5 g/kg'],
  ['Push de glicose RN: G50% 2 mL + 8 mL AD (G10%)','peso × 2 mL',pc(2*w,1),'0,2 g/kg'],
@@ -282,7 +282,7 @@ t.fix=['Prevenção: nirsevimabe dose única antes da sazonalidade (programas p�
 t=f('crupe');
 t.rx=w=>['<b>Leve</b> (tosse ladrante, sem estridor em repouso): dexametasona dose única e alta.',
  `Dexametasona 0,15–0,6 mg/kg = ${cr(0.15*w,Math.min(0.6*w,16),1,'mg')} VO ou IM, dose única (4 mg/mL: ${cr(0.15*w/4,Math.min(0.6*w,16)/4,2,'mL')}). VO tem o mesmo efeito: usar a solução injetável pela boca se não tiver elixir.`,
- `<b>Moderado/grave</b> (estridor em repouso, tiragem): dexametasona 0,6 mg/kg = ${cm(0.6*w,16,1,'mg')} + adrenalina NBZ 0,5 mL/kg da 1 mg/mL pura = ${cm(0.5*w,5,1,'mL')} (máx. 5 mL) com O₂ 6–8 L/min; pode repetir a cada 15–20 min. Observar 2–4 h após a última adrenalina (efeito rebote).`,
+ `<b>Moderado/grave</b> (estridor em repouso, tiragem): dexametasona 0,6 mg/kg = ${cm(0.6*w,16,1,'mg')} + adrenalina NBZ 0,5 mL/kg da 1 mg/mL pura = ${cm(0.5*w,5,1,'mL')} (máx. 5 mL; no protocolo do hospital, máx. 3 mL) com O₂ 6–8 L/min; pode repetir a cada 15–20 min. Observar 2–4 h após a última adrenalina (efeito rebote).`,
  'O₂ se SatO₂ &lt; 92%. Manter a criança no colo, sem procedimentos que a agitem.',
  'Insuficiência respiratória: IOT com tubo 0,5–1 número menor que o previsto, pelo profissional mais experiente.'],
 t.alta=w=>[`Dexametasona já feita (dose única). Se a solução foi IM/VO aqui, não precisa repetir em casa`,'Ambiente calmo, hidratação; febre: dipirona/paracetamol','Retornar se: barulho ao respirar parado, costelas afundando, lábios roxos, salivação/dificuldade de engolir, sonolência'];

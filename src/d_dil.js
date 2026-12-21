@@ -1,9 +1,9 @@
 /* ================= DILUIÇÕES DE URGÊNCIA =================
  cada modo: [como preparar, concentração final, unidade]  */
 const DIL={
- cetamina:{n:'Cetamina',ap:'50 mg/mL (frasco 10 mL)',a:['2 mL + 8 mL de SF = 10 mL',10,'mg'],p:['1 mL + 9 mL de SF = 10 mL',5,'mg'],im:['sem diluir',50,'mg']},
+ cetamina:{n:'Cetamina',ap:'50 mg/mL (frasco 10 mL)',a:['2 mL + 8 mL de SF = 10 mL',10,'mg'],p:['1 mL + 4 mL de SF = 5 mL',10,'mg'],im:['sem diluir',50,'mg']},
  midazolam:{n:'Midazolam',ap:'5 mg/mL (ampola 3 mL = 15 mg; 10 mL = 50 mg)',a:['1 ampola de 15 mg (3 mL) + 12 mL de SF = 15 mL',1,'mg'],p:['1 ampola de 15 mg (3 mL) + 12 mL de SF = 15 mL',1,'mg'],im:['sem diluir (IM ou intranasal)',5,'mg']},
- fentanil:{n:'Fentanil',ap:'50 mcg/mL (ampola 2 mL ou 10 mL)',a:['sem diluir',50,'mcg'],p:['1 mL + 9 mL de SF = 10 mL',5,'mcg'],im:['sem diluir (intranasal)',50,'mcg']},
+ fentanil:{n:'Fentanil',ap:'50 mcg/mL (ampola 2 mL ou 10 mL)',a:['sem diluir',50,'mcg'],p:['1 mL + 4 mL de SF = 5 mL',10,'mcg'],im:['sem diluir (intranasal)',50,'mcg']},
  morfina:{n:'Morfina',ap:'10 mg/mL (ampola 1 mL)',a:['1 mL + 9 mL de SF = 10 mL',1,'mg'],p:['1 mL + 9 mL de SF = 10 mL',1,'mg']},
  propofol:{n:'Propofol 1%',ap:'10 mg/mL',a:['sem diluir',10,'mg'],p:['sem diluir',10,'mg']},
  etomidato:{n:'Etomidato',ap:'2 mg/mL (ampola 10 mL = 20 mg)',a:['sem diluir',2,'mg'],p:['sem diluir',2,'mg']},
