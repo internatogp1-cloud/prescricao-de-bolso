@@ -146,6 +146,6 @@ document.addEventListener('input',e=>{if(!/^cu/.test(e.target.id||''))return;
  const f=(bu=='mg'?1000:1)*(perkg?(w||0):1)*(permin?60:1); // dose → mcg(UI)/h
  if(perkg&&!(w>0)){r.innerHTML='Informe o peso.';return}
  const cTxt=isUI?fmt(conc,3)+' UI/mL':(conc>=1000?fmt(conc/1000,3)+' mg/mL':fmt(conc,2)+' mcg/mL');
- if(d>0){r.innerHTML=`Concentração: <b>${cTxt}</b><br>${fmt(d,3)} ${du} = <span class="big">${fmt(d*f/conc,1)} mL/h</span>`;return}
+ if(d>0){r.innerHTML=`Concentração: <b>${cTxt}</b><br>${fmt(d,3)} ${du} = <span class="big">${fmt(d*f/conc,1)} mL/h</span><br><small>Sem bomba: ${fmt(d*f/conc/3,0)} gotas/min (macrogotas) · ${fmt(d*f/conc,0)} microgotas/min</small>`;return}
  if(m>0){r.innerHTML=`Concentração: <b>${cTxt}</b><br>${fmt(m,1)} mL/h = <span class="big">${fmt(m*conc/f,3)} ${du}</span>`;return}
  r.innerHTML=`Concentração: <b>${cTxt}</b>. Agora informe a dose ou a vazão.`});
