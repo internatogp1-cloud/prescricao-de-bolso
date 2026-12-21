@@ -13,17 +13,17 @@
 
 <style>
 :root{
-  --bg:#f6f3ec; --card:#ffffff; --ink:#1d2a30; --mut:#5f6f76; --line:#e3ddd0;
-  --pri:#0f4c5c; --pri2:#14687d; --pri-soft:#e4eff1; --acc:#d9622b; --acc-soft:#fbeadf;
+  --bg:#f4f9f8; --card:#ffffff; --ink:#16302f; --mut:#5b7372; --line:#dcebe9;
+  --pri:#0b6e6c; --pri2:#13928f; --pri-soft:#e3f4f2; --acc:#f2994a; --acc-soft:#fdeedd;
   --ok:#2e7d4f; --ok-soft:#e5f3ea; --warn:#b7791f; --warn-soft:#fbf3dc; --bad:#b42318; --bad-soft:#fde8e6;
   --info:#2563a6; --info-soft:#e6eefa;
   --f-v:#d62828; --f-l:#ef7d1a; --f-a:#e9b700; --f-vd:#2f9e44; --f-az:#1c6fd1;
-  --r:14px; --sh:0 1px 2px rgba(20,40,50,.06),0 4px 14px rgba(20,40,50,.05);
+  --r:18px; --sh:0 1px 2px rgba(10,60,58,.05),0 6px 20px rgba(10,60,58,.06);
   --fs:16px;
 }
 [data-theme=dark]{
-  --bg:#10181b; --card:#18242a; --ink:#e7eef0; --mut:#9fb1b8; --line:#2a3a41;
-  --pri:#5fb4c7; --pri2:#7cc6d6; --pri-soft:#1d3640; --acc:#f0904f; --acc-soft:#3a2618;
+  --bg:#0d1918; --card:#142423; --ink:#e4f1f0; --mut:#93aeac; --line:#233938;
+  --pri:#4fc3bc; --pri2:#6fd6cf; --pri-soft:#163331; --acc:#f5a764; --acc-soft:#3a2a1a;
   --ok:#5cc489; --ok-soft:#173225; --warn:#e7b450; --warn-soft:#352b15; --bad:#f2766a; --bad-soft:#3a1c1a;
   --info:#7fb0ec; --info-soft:#1a2a40; --sh:none;
 }
@@ -34,8 +34,8 @@ a{color:var(--pri2)}
 button,input,select{font:inherit;color:inherit}
 .layout{display:flex;min-height:100vh}
 /* sidebar */
-.side{width:258px;flex:0 0 258px;background:var(--pri);color:#eaf4f6;position:sticky;top:0;height:100vh;overflow:auto;padding:18px 14px;display:flex;flex-direction:column;gap:4px}
-[data-theme=dark] .side{background:#0c2a33}
+.side{width:258px;flex:0 0 258px;background:linear-gradient(180deg,#0a5c5a,#0f807d);color:#eaf4f6;position:sticky;top:0;height:100vh;overflow:auto;padding:18px 14px;display:flex;flex-direction:column;gap:4px}
+[data-theme=dark] .side{background:linear-gradient(180deg,#082826,#0c3a38)}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;font-weight:700;font-size:1.08rem;letter-spacing:.2px}
 .brand .logo{width:34px;height:34px;border-radius:10px;background:#fff2;display:grid;place-items:center;font-size:1.1rem}
 .brand small{display:block;font-weight:400;font-size:.72rem;opacity:.75}
@@ -86,8 +86,8 @@ a.chip{text-decoration:none;color:inherit}
 .qb{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 11px;cursor:pointer;font-weight:700;color:var(--ink);box-shadow:var(--sh)}
 
 /* hero */
-.hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:22px;padding:26px 30px;margin-bottom:18px;position:relative;overflow:hidden}
-[data-theme=dark] .hero{background:linear-gradient(135deg,#0c3a46,#14546a)}
+.hero{background:linear-gradient(135deg,#0b6e6c,#22a7a0 70%,#7fd1c4);color:#fff;border-radius:22px;padding:26px 30px;margin-bottom:18px;position:relative;overflow:hidden}
+[data-theme=dark] .hero{background:linear-gradient(135deg,#0b4f4d,#127a76 70%,#2a9c95)}
 .hero h1{margin:0 0 4px;font-size:2rem;letter-spacing:-.3px}
 .hero p{margin:0;opacity:.9;max-width:720px}
 .hero .tag{display:inline-block;background:#ffffff26;padding:3px 10px;border-radius:99px;font-size:.75rem;margin-bottom:10px}
@@ -240,6 +240,23 @@ tr.hit td{background:#fff3a3 !important;color:#3d2e00}
   details.topic{break-inside:avoid;box-shadow:none}
   body{background:#fff}
 }
+
+/* acabamento */
+body{letter-spacing:.1px}
+details.topic{border-color:transparent}
+[data-theme=dark] details.topic{border-color:var(--line)}
+details.topic>summary{font-weight:650}
+.blk{border-radius:14px}
+.chip{border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+[data-theme=dark] .chip.on{color:#0c1a1a}
+.qi,.qb,.search input,.menu-btn{border-radius:14px;border-color:transparent}
+[data-theme=dark] .qi,[data-theme=dark] .qb,[data-theme=dark] .search input,[data-theme=dark] .menu-btn{border-color:var(--line)}
+.hero{border-radius:24px}
+h3.grp{color:var(--pri);opacity:.9}
+.calc{border-radius:6px}
+.tile{border-color:transparent}
+[data-theme=dark] .tile{border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -5577,7 +5594,7 @@ topicFoot=function(tp,mod){const ids=TCALC[mod+':'+tp.id]||[];const cs=ids.map(i
 ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const p=e.target.closest&&e.target.closest('.cpe');if(p)runE(p)}));
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details.cemb')&&e.target.open)e.target.querySelectorAll('.cpe').forEach(runE)},true);
 
-const APPVER="32";
+const APPVER="33";
 applyTheme();syncInputs();route();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
