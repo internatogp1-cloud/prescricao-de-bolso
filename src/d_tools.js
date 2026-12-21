@@ -2,7 +2,7 @@
 
 /* ---- rodapé de cada tema e anotações de erro ---- */
 function topicFoot(tp,mod){return `<div class="tfoot"><span>Revisado em dez/2026${tp.src?' · Base: '+tp.src:''}</span><button class="copy" data-note="${mod}:${tp.id}">⚑ Anotar erro</button></div>`}
-if(!S.notes)S.notes=[];if(!S.recent)S.recent=[];
+if(!S.notes)S.notes=[];if(!S.recent)S.recent=[];S.recent=S.recent.filter(Boolean);
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-note]');
  if(b){const f=b.closest('.tfoot');if(f.nextElementSibling&&f.nextElementSibling.classList.contains('notebox')){f.nextElementSibling.remove();return}
@@ -19,8 +19,8 @@ V.notas=()=>`<h2 class="sec">Erros anotados</h2><p class="lead">O que você marc
 ${S.notes.length?`<button class="copy" id="notesCopy" style="margin:0 0 10px">Copiar todas (${S.notes.length})</button>`+S.notes.map((n,i)=>`<div class="panel"><div style="display:flex;justify-content:space-between;gap:8px"><a href="#${n.k.replace(':','/')}"><b>${n.t}</b></a><button class="copy" data-notedel="${i}">Apagar</button></div><small style="color:var(--mut)">${n.d}</small><p style="margin:6px 0 0;white-space:pre-wrap">${esc(n.txt)}</p></div>`).join(''):'<div class="note">Nenhuma anotação ainda. Em qualquer tema, toque em "⚑ Anotar erro" no fim do texto.</div>'}`;
 
 /* ---- recentes ---- */
-document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.topic')||!d.open)return;const k=d.dataset.k;S.recent=[k].concat(S.recent.filter(x=>x!==k)).slice(0,6);save()},true);
-const _home=V.home;V.home=()=>{let h=_home();const it=S.recent.map(k=>{const [m,id]=k.split(':');const tp=TOPICMODS[m]&&TOPICMODS[m]().find(x=>x.id==id);return tp?`<a class="chip" href="#${m}/${id}">🕘 ${tp.t}</a>`:''}).join('');
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.topic')||!d.open)return;const k=d.dataset.k;if(!k)return;S.recent=[k].concat(S.recent.filter(x=>x!==k)).slice(0,6);save()},true);
+const _home=V.home;V.home=()=>{let h=_home();const it=S.recent.filter(Boolean).map(k=>{const [m,id]=k.split(':');const tp=TOPICMODS[m]&&TOPICMODS[m]().find(x=>x.id==id);return tp?`<a class="chip" href="#${m}/${id}">🕘 ${tp.t}</a>`:''}).join('');
  const fv=S.favs.map(k=>{const [m,id]=k.split(':');const tp=TOPICMODS[m]&&TOPICMODS[m]().find(x=>x.id==id);return tp?`<a class="chip" href="#${m}/${id}">⭐ ${tp.t}</a>`:''}).join('');
  if(it||fv)h=h.replace('<h3 class="grp">Acesso rápido</h3>',(fv?`<h3 class="grp">Salvos</h3><div class="chips">${fv}</div>`:'')+(it?`<h3 class="grp">Abertos recentemente</h3><div class="chips">${it}</div>`:'')+`<h3 class="grp">Acesso rápido</h3>`);return h};
 

@@ -40,7 +40,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tgo]');if(
 
 /* ---------- 3. O que mudou no site ---------- */
 const VLOG=[
-['dez/2026 · versão atual',['Conferência de doses: lista dos temas críticos para conferir e marcar','Sumário clicável no topo dos temas longos','Esta página e o lembrete de backup','Doses repetidas revisadas entre as abas: sedação contínua e adrenalina contínua da Sala vermelha iguais às da UTI; diluições de cetamina e fentanil na pediatria iguais às do hospital (1 + 4); gluconato de cálcio na criança 60–100 mg/kg em todas as tabelas; adrenalina NBZ no crupe com o máximo do protocolo do hospital']],
+['dez/2026 · versão atual',['Ícones de traço também nos títulos dos blocos; no computador, o início não repete mais o menu em cartões (no celular, cartões menores em 2 colunas)','Conferência de doses: lista dos temas críticos para conferir e marcar','Sumário clicável no topo dos temas longos','Esta página e o lembrete de backup','Doses repetidas revisadas entre as abas: sedação contínua e adrenalina contínua da Sala vermelha iguais às da UTI; diluições de cetamina e fentanil na pediatria iguais às do hospital (1 + 4); gluconato de cálcio na criança 60–100 mg/kg em todas as tabelas; adrenalina NBZ no crupe com o máximo do protocolo do hospital']],
 ['dez/2026 · versão 37',['Ícones de traço, barra fixa embaixo no celular, cor da ficha na borda dos temas','Acesso rápido editável e menu lateral retrátil no computador']],
 ['dez/2026 · versões 32–36',['Visual verde-água e modo escuro novo','Backup dos meus dados','Gestação e amamentação nos 184 remédios; dose de criança em 65','Gotejamento, documentos e termos, calculadora dentro do tema']],
 ['dez/2026 · versões 26–31',['Meus textos: editar, criar, campos para preencher, ♀/♂, checagem de TFG, favoritos, organização por sistema e filtro','Cronômetro de PCR, conversor de infusão, anotar erro, recentes, busca inteligente','Gestante com queixa clínica, procedimentos, ortopedia; revisão dos remédios e calculadoras','Novo endereço: meuplantaozinho.github.io']]];
@@ -59,3 +59,28 @@ V.home=(...a)=>{let h=_VhomeF(...a);let top='';
  if(!S.seenVer){S.seenVer=APPVER;save()}
  return top+h};
 buildNav();
+
+/* ---------- 5. Ícones de traço nos títulos dos blocos + início sem repetir o menu ---------- */
+Object.assign(ICP,{
+rx:'M9 3h6v3H9zM8 4.5H6a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6.5a2 2 0 0 0-2-2h-2M8 12h8M8 16h5',
+exame:'M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9',
+pin:'M6 3h12v18l-6-4-6 4z',
+fluxo:'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9',
+seringa:'M18 2l4 4M17 7l3-3M19 9 8.7 19.3a1 1 0 0 1-1.4 0l-2.6-2.6a1 1 0 0 1 0-1.4L15 5zM9 11l4 4M5 19l-3 3',
+rim:'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4M10 11h4',
+gest:'M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z',
+caneta:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'});
+const EMO=[['℞','rx'],['🧪','exame'],['📌','pin'],['🏠','home'],['➜','fluxo'],['🚨','sala'],['💉','seringa'],['🩺','rim'],['📋','meus'],['🧸','ped'],['🤰','gest'],['🤱','gest'],['🧮','calc'],['✍️','caneta'],['⚠️','sala'],['💾','dados']];
+const EMORX=new RegExp('^\\s*('+EMO.map(e=>e[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\uFE0F?\\s*');
+document.head.insertAdjacentHTML('beforeend',`<style>
+.hic{display:inline-flex;vertical-align:-4px;margin-right:6px;color:var(--pri)}.hic .svi{width:18px;height:18px}
+.b-al .hic,.hic.al{color:var(--bad)}.b-fx .hic{color:var(--warn)}.b-ok .hic{color:var(--ok)}
+@media (min-width:901px){#view > .grid{display:none}}
+@media (max-width:900px){#view > .grid{grid-template-columns:1fr 1fr !important;gap:10px}#view > .grid .tile{padding:12px}#view > .grid .tile > span:not(.ic){display:none}#view > .grid .tile > span:last-child{display:block;font-size:.75rem}#view > .grid .tile b{font-size:.92rem}}
+</style>`);
+function iconize(root){root.querySelectorAll('.blk > h4, details.cemb > summary').forEach(h=>{if(h.dataset.ic)return;h.dataset.ic=1;
+ const t=[...h.childNodes].find(n=>!(n.nodeType==3&&!n.nodeValue.trim()));if(!t||t.nodeType!=3)return;
+ const m=t.nodeValue.match(EMORX);if(!m)return;const k=(EMO.find(e=>e[0]==m[1])||[])[1];if(!k)return;
+ t.nodeValue=t.nodeValue.slice(m[0].length);const s=document.createElement('span');s.className='hic'+(m[1]=='🚨'||m[1]=='⚠️'?' al':'');s.innerHTML=svi(k);h.insertBefore(s,t)})}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType==1)iconize(n.matches&&n.matches('.blk,details')?n.parentNode||n:n)}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true});
+iconize(document);
