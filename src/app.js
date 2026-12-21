@@ -66,8 +66,8 @@ function topicBody(tp,mod){
 }
 function topicHTML(tp,mod){
   const key=mod+':'+tp.id, fav=S.favs.includes(key);
-  const fx=(tp.f||[]).map(f=>`<i class="${FICHA[f][1]}" title="Ficha ${FICHA[f][0]}"></i>`).join('');
-  return `<details class="topic" id="t-${mod}-${tp.id}" data-k="${key}"><summary><span class="arr">▸</span><span class="t">${tp.t}${fx?`<span class="fx">${fx}</span>`:''}</span><button class="star ${fav?'on':''}" data-fav="${key}" title="Salvar">${fav?'★':'☆'}</button></summary><div class="tb" data-lazy></div></details>`;
+  const fx='';const fst=fichaStyle(tp.f);
+  return `<details class="topic" id="t-${mod}-${tp.id}" data-k="${key}"${fst}><summary><span class="arr">▸</span><span class="t">${tp.t}${fx?`<span class="fx">${fx}</span>`:''}</span><button class="star ${fav?'on':''}" data-fav="${key}" title="Salvar">${fav?'★':'☆'}</button></summary><div class="tb" data-lazy></div></details>`;
 }
 function hydrate(root){
   root.querySelectorAll('details.topic').forEach(d=>{
@@ -87,7 +87,7 @@ const V={};
 V.home=()=>`
  <div class="hero"><span class="tag">Offline · conteúdo revisado dez/2026</span><h1>Prescrição de Bolso</h1>
  <p>Emergência, enfermaria, UTI e pediatria. O que prescrever, dose, via, diluição, exames e receita de alta, com as doses recalculadas pelo peso informado no topo.</p></div>
- <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">🚨</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><h3 class="grp">Acesso rápido</h3><div class="chips">${[['#pcr','⏱️ Cronômetro de PCR'],['#ps/sri','🫁 IOT adulto'],['#ped/h-iot','🧸 IOT criança'],['#ps/pcr','💔 PCR'],['#uti/vaso','💉 Vasoativas'],['#uti/sedo','😴 Sedação UTI'],['#ps/sepse','🦠 Sepse'],['#ps/anafilaxia','⚠️ Anafilaxia'],['#ps/ese','⚡ Convulsão'],['#ps/intox','☠️ Intoxicação'],['#ps/taqui','📈 Taquiarritmia'],['#ped/h-seringa','🧸 Seringa 24 mL'],['#meus/h-hv','🧸 Hidratação venosa'],['#ped/formulas','🍼 Fórmulas infantis'],['#hosp/m-iot','📋 IOT pronta'],['#aih','🧾 Procedimento + CID']].map(x=>`<a class="chip" href="${x[0]}">${x[1]}</a>`).join('')}</div><div class="grid">${MODS.filter(m=>!['home','salvos','sala'].includes(m.k)).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
+ <a class="tile" href="#sala" style="background:#b42318;color:#fff;border-color:#b42318;margin-bottom:12px;flex-direction:row;align-items:center;gap:14px"><span class="ic">${svi('sala')}</span><span style="color:#fff"><b style="font-size:1.1rem">Sala vermelha</b><br>IOT, PCR, vasoativas, anafilaxia, convulsão e antídotos já calculados para ${fmt(S.w)} kg</span></a><h3 class="grp">Acesso rápido</h3>${quickHTML()}<div class="grid">${MODS.filter(m=>!['home','salvos','sala'].includes(m.k)).map(m=>`<a class="tile" href="#${m.k}"><span class="ic">${m.ic}</span><b>${m.n}</b><span>${m.d}</span><span style="margin-top:auto;font-weight:600;color:var(--pri2)">${countOf(m.k)}</span></a>`).join('')}</div>
  <h3 class="grp">Cor da ficha (Manchester)</h3>
  <div class="chips">${Object.entries(FICHA).map(([k,v])=>`<a class="chip" href="#ps" onclick="psFilter='${k}'"><span class="dot ${v[1]}"></span>${v[0]} · ${PS.filter(t=>t.f.includes(k)).length}</a>`).join('')}</div>
  <div class="note"><b>Uso responsável.</b> Material de apoio para médicos. Não substitui julgamento clínico, protocolo institucional nem bula. Doses de adulto com função renal e hepática normais, salvo indicação. Conferir alergias, gestação, interações, apresentação disponível no hospital e ajuste renal antes de prescrever.</div>
