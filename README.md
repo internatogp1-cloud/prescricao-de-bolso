@@ -6,3 +6,5 @@ Site de prescrição para plantão (adulto e pediatria), funciona offline.
 - `src/` — código-fonte; `python3 build.py` gera o HTML
 
 Material de apoio. Conferir doses, apresentações e protocolo institucional antes de prescrever.
+
+Site: https://meuplantaozinho.github.io
