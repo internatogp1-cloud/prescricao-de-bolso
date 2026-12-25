@@ -202,7 +202,7 @@ function renalCheck(txt){
 /* ---------- corpo do tema ---------- */
 function meusBody(tp){
  const w=tp.p?S.wp:S.w,adult=!tp.p;let h='';
- if(tp.p)h+=`<div class="note" style="margin-top:0">Valores em amarelo calculados para <b>${fmt(S.wp)} kg</b> (peso da criança). Conferir antes de usar.</div>`;
+ if(tp.p&&!tp.a&&(tp.blocks||[]).some(b=>typeof b[1]=='function'))h+=`<div class="note" style="margin-top:0">Valores em amarelo calculados para <b>${fmt(S.wp)} kg</b> (peso da criança). Conferir antes de usar.</div>`;
  if(adult){const all=(tp.blocks||[]).map((b,i)=>S.mt[tp.id+'#'+i]||(typeof b[1]=='function'?b[1](w).replace(/<[^>]+>/g,''):b[1])).join('\n');h+=renalCheck(all)}
  (tp.blocks||[]).forEach((b,i)=>{const key=tp.id+'#'+i,ed=S.mt[key]!==undefined;
   const body=ed?esc(S.mt[key]):typeof b[1]=='function'?b[1](w):esc(b[1]);

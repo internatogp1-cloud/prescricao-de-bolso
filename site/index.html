@@ -5188,7 +5188,7 @@ function renalCheck(txt){
 /* ---------- corpo do tema ---------- */
 function meusBody(tp){
  const w=tp.p?S.wp:S.w,adult=!tp.p;let h='';
- if(tp.p)h+=`<div class="note" style="margin-top:0">Valores em amarelo calculados para <b>${fmt(S.wp)} kg</b> (peso da criança). Conferir antes de usar.</div>`;
+ if(tp.p&&!tp.a&&(tp.blocks||[]).some(b=>typeof b[1]=='function'))h+=`<div class="note" style="margin-top:0">Valores em amarelo calculados para <b>${fmt(S.wp)} kg</b> (peso da criança). Conferir antes de usar.</div>`;
  if(adult){const all=(tp.blocks||[]).map((b,i)=>S.mt[tp.id+'#'+i]||(typeof b[1]=='function'?b[1](w).replace(/<[^>]+>/g,''):b[1])).join('\n');h+=renalCheck(all)}
  (tp.blocks||[]).forEach((b,i)=>{const key=tp.id+'#'+i,ed=S.mt[key]!==undefined;
   const body=ed?esc(S.mt[key]):typeof b[1]=='function'?b[1](w):esc(b[1]);
@@ -5664,7 +5664,7 @@ window.addEventListener('click',e=>{if(!e.target.closest('#menuBtn'))return;if(!
 const FCOL={v:'var(--f-v)',l:'var(--f-l)',a:'var(--f-a)',vd:'var(--f-vd)',az:'var(--f-az)'};
 function fichaStyle(f){if(!f||!f.length)return '';const ord=['v','l','a','vd','az'].filter(k=>f.includes(k));const n=ord.length;
  const stops=ord.map((k,i)=>`${FCOL[k]} ${Math.round(i*100/n)}% ${Math.round((i+1)*100/n)}%`).join(',');
- return ` data-fc style="--fc:linear-gradient(180deg,${stops})" title="Ficha ${ord.map(k=>FICHA[k][0].toLowerCase()).join(' / ')}"`}
+ return ` data-fc style="--fc:linear-gradient(180deg,${stops})"`}
 
 /* ---- acesso rápido editável ---- */
 const QDEF=[['#pcr','Cronômetro de PCR'],['#ps/sri','IOT adulto'],['#ped/h-iot','IOT criança'],['#ps/pcr','PCR'],['#uti/vaso','Vasoativas'],['#uti/sedo','Sedação UTI'],['#ps/sepse','Sepse'],['#ps/anafilaxia','Anafilaxia'],['#ps/ese','Convulsão'],['#ps/intox','Intoxicação'],['#ps/taqui','Taquiarritmia'],['#ped/h-seringa','Seringa 24 mL'],['#meus/h-hv','Hidratação venosa'],['#ped/formulas','Fórmulas infantis'],['#hosp/m-iot','IOT pronta'],['#aih','Procedimento + CID']];
@@ -5738,7 +5738,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tgo]');if(
 
 /* ---------- 3. O que mudou no site ---------- */
 const VLOG=[
-['dez/2026 · versão atual',['Ícones de traço também nos títulos dos blocos; no computador, o início não repete mais o menu em cartões (no celular, cartões menores em 2 colunas)','Conferência de doses: lista dos temas críticos para conferir e marcar','Sumário clicável no topo dos temas longos','Esta página e o lembrete de backup','Doses repetidas revisadas entre as abas: sedação contínua e adrenalina contínua da Sala vermelha iguais às da UTI; diluições de cetamina e fentanil na pediatria iguais às do hospital (1 + 4); gluconato de cálcio na criança 60–100 mg/kg em todas as tabelas; adrenalina NBZ no crupe com o máximo do protocolo do hospital']],
+['dez/2026 · versão atual',['Receitas para casa prontas no formato de receita (USO ORAL, quantidade, posologia e orientações), com alternativas em blocos separados — 39 temas','Orientações de alta viraram um tema próprio no Meus textos, junto das receitas (com febre na criança e uso de antibiótico)','Ícones de traço também nos títulos dos blocos; no computador, o início não repete mais o menu em cartões (no celular, cartões menores em 2 colunas)','Conferência de doses: lista dos temas críticos para conferir e marcar','Sumário clicável no topo dos temas longos','Esta página e o lembrete de backup','Doses repetidas revisadas entre as abas: sedação contínua e adrenalina contínua da Sala vermelha iguais às da UTI; diluições de cetamina e fentanil na pediatria iguais às do hospital (1 + 4); gluconato de cálcio na criança 60–100 mg/kg em todas as tabelas; adrenalina NBZ no crupe com o máximo do protocolo do hospital']],
 ['dez/2026 · versão 37',['Ícones de traço, barra fixa embaixo no celular, cor da ficha na borda dos temas','Acesso rápido editável e menu lateral retrátil no computador']],
 ['dez/2026 · versões 32–36',['Visual verde-água e modo escuro novo','Backup dos meus dados','Gestação e amamentação nos 184 remédios; dose de criança em 65','Gotejamento, documentos e termos, calculadora dentro do tema']],
 ['dez/2026 · versões 26–31',['Meus textos: editar, criar, campos para preencher, ♀/♂, checagem de TFG, favoritos, organização por sistema e filtro','Cronômetro de PCR, conversor de infusão, anotar erro, recentes, busca inteligente','Gestante com queixa clínica, procedimentos, ortopedia; revisão dos remédios e calculadoras','Novo endereço: meuplantaozinho.github.io']]];
@@ -5783,7 +5783,381 @@ function iconize(root){root.querySelectorAll('.blk > h4, details.cemb > summary'
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType==1)iconize(n.matches&&n.matches('.blk,details')?n.parentNode||n:n)}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true});
 iconize(document);
 
-const APPVER="44";
+/* ================= Receitas para casa prontas (formato de receita, para copiar) ================= */
+const DIPA=`DIPIRONA 1 G ________ 1 CX
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6H SE DOR OU FEBRE`;
+const RXP={
+'ps:tep':[['Receita para casa',w=>`USO ORAL
+1. RIVAROXABANA 15 MG ________ 42 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12H, COM ALIMENTO, POR 21 DIAS
+2. RIVAROXABANA 20 MG ________ 30 CP
+APÓS TERMINAR A DE 15 MG: TOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, COM O JANTAR (USO CONTÍNUO, MÍNIMO 3 MESES)
+# NÃO USAR ANTI-INFLAMATÓRIO NEM AAS JUNTO
+# RETORNAR SE: FALTA DE AR QUE PIORA, DOR NO PEITO, DESMAIO, SANGRAMENTO (FEZES PRETAS, URINA COM SANGUE, VÔMITO COM SANGUE) OU INCHAÇO QUE AUMENTA NA PERNA
+# RETORNO AO AMBULATÓRIO EM ATÉ 7 DIAS`],
+['Alternativa: apixabana',w=>`USO ORAL
+1. APIXABANA 5 MG ________ 60 CP
+TOMAR 2 COMPRIMIDOS, VIA ORAL, DE 12/12H POR 7 DIAS; DEPOIS 1 COMPRIMIDO DE 12/12H (USO CONTÍNUO, MÍNIMO 3 MESES)`]],
+'ps:asma':[['Receita para casa',w=>`USO ORAL
+1. PREDNISONA 20 MG ________ 10 CP
+TOMAR 2 COMPRIMIDOS, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 5 DIAS
+USO INALATÓRIO
+2. BUDESONIDA + FORMOTEROL 200/6 MCG ________ 1 FRASCO
+INALAR 1 DOSE DE 12/12H (USO CONTÍNUO) E 1 DOSE EXTRA SE FALTA DE AR (MÁXIMO 12 DOSES AO DIA)
+# ENXAGUAR A BOCA APÓS USAR A BOMBINHA
+# RETORNAR SE: FALTA DE AR QUE NÃO MELHORA COM A BOMBINHA, DIFICULDADE PARA FALAR, LÁBIOS ROXOS OU SONOLÊNCIA
+# RETORNO COM PNEUMOLOGISTA OU NA UBS EM 1–2 SEMANAS`]],
+'ps:dpoc':[['Receita para casa',w=>`USO ORAL
+1. PREDNISONA 20 MG ________ 10 CP
+TOMAR 2 COMPRIMIDOS, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 5 DIAS (CONTANDO OS DIAS JÁ RECEBIDOS)
+2. AMOXICILINA + CLAVULANATO 875/125 MG ________ 10 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12H POR 5 DIAS
+USO INALATÓRIO
+3. SALBUTAMOL 100 MCG SPRAY ________ 1 FRASCO
+INALAR 2 A 4 JATOS COM ESPAÇADOR SE FALTA DE AR, ATÉ DE 4/4H
+# MANTER AS BOMBINHAS DE USO CONTÍNUO
+# RETORNAR SE: FALTA DE AR PIOR, SONOLÊNCIA, CONFUSÃO, LÁBIOS ROXOS OU FEBRE ALTA
+# RETORNO NA UBS/PNEUMOLOGIA EM 1–2 SEMANAS`]],
+'ps:anafilaxia':[['Receita para casa',w=>`USO ORAL
+1. FEXOFENADINA 180 MG ________ 5 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 5 DIAS
+2. PREDNISONA 20 MG ________ 6 CP
+TOMAR 2 COMPRIMIDOS, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 3 DIAS
+USO INTRAMUSCULAR
+3. ADRENALINA AUTOINJETÁVEL 0,3 MG ________ 2 UNIDADES
+SE NOVA REAÇÃO (FALTA DE AR, INCHAÇO NA BOCA, DESMAIO): APLICAR NA COXA E PROCURAR A EMERGÊNCIA
+# EVITAR O QUE CAUSOU A REAÇÃO: ____
+# RETORNAR IMEDIATAMENTE SE: FALTA DE AR, CHIADO, INCHAÇO NOS LÁBIOS OU LÍNGUA, TONTURA OU DESMAIO
+# PROCURAR ALERGISTA`]],
+'ps:urticaria':[['Receita para casa',w=>`USO ORAL
+1. FEXOFENADINA 180 MG ________ 10 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 7 DIAS
+2. PREDNISONA 20 MG ________ 6 CP
+TOMAR 2 COMPRIMIDOS, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 3 DIAS (SE PLACAS EXTENSAS)
+# EVITAR ANTI-INFLAMATÓRIOS E O QUE PODE TER CAUSADO A ALERGIA
+# RETORNAR SE: FALTA DE AR, INCHAÇO NOS LÁBIOS, LÍNGUA OU OLHOS, TONTURA OU DESMAIO`],
+['Alternativa: loratadina',w=>`USO ORAL
+1. LORATADINA 10 MG ________ 10 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 7 DIAS`]],
+'ps:cefaleia':[['Receita para casa',w=>`USO ORAL
+1. NAPROXENO 500 MG ________ 10 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12H, APÓS AS REFEIÇÕES, SE DOR, POR ATÉ 3 DIAS
+2. ${DIPA}
+3. SUMATRIPTANO 50 MG ________ 1 CX
+TOMAR 1 COMPRIMIDO, VIA ORAL, NO INÍCIO DA CRISE DE ENXAQUECA; PODE REPETIR EM 2 HORAS (MÁXIMO 4 AO DIA)
+# ANOTAR OS DIAS DE DOR (DIÁRIO DE CEFALEIA); EVITAR ANALGÉSICO MAIS DE 10 DIAS POR MÊS
+# RETORNAR SE: PIOR DOR DA VIDA, DOR SÚBITA, FEBRE COM RIGIDEZ NA NUCA, VÔMITOS QUE NÃO PARAM, FRAQUEZA OU FALA ENROLADA, CONVULSÃO`]],
+'ps:vertigem':[['Receita para casa',w=>`USO ORAL
+1. DIMENIDRINATO 50 MG ________ 12 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6H SE TONTURA, POR ATÉ 3 DIAS (DÁ SONO)
+# NÃO DIRIGIR ENQUANTO ESTIVER COM TONTURA OU USANDO O REMÉDIO
+# LEVANTAR DEVAGAR; RETOMAR AS ATIVIDADES ASSIM QUE POSSÍVEL (AJUDA A MELHORAR)
+# RETORNAR SE: DIFICULDADE PARA ANDAR, FALA ENROLADA, VISÃO DUPLA, FRAQUEZA OU DORMÊNCIA, DOR DE CABEÇA FORTE`]],
+'ps:diarreia':[['Receita para casa',w=>`USO ORAL
+1. SAIS DE REIDRATAÇÃO ORAL ________ 5 ENVELOPES
+DILUIR 1 ENVELOPE EM 1 LITRO DE ÁGUA FILTRADA; BEBER 1 COPO (200–400 ML) APÓS CADA EVACUAÇÃO OU VÔMITO
+2. RACECADOTRILA 100 MG ________ 1 CX
+TOMAR 1 CÁPSULA, VIA ORAL, DE 8/8H ATÉ PARAR A DIARREIA (MÁXIMO 7 DIAS)
+3. ONDANSETRONA 4 MG ________ 10 CP
+DISSOLVER 1 COMPRIMIDO EMBAIXO DA LÍNGUA DE 8/8H SE NÁUSEA OU VÔMITO
+# ALIMENTAÇÃO LEVE, POUCA QUANTIDADE VÁRIAS VEZES AO DIA; LAVAR AS MÃOS
+# RETORNAR SE: SANGUE NAS FEZES, FEBRE ALTA, URINA ESCURA OU EM POUCA QUANTIDADE, TONTURA AO LEVANTAR OU SE NÃO CONSEGUIR BEBER LÍQUIDOS`],
+['Com febre alta ou sangue nas fezes (acrescentar)',w=>`USO ORAL
+1. AZITROMICINA 500 MG ________ 3 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 3 DIAS`]],
+'ps:dispepsia':[['Receita para casa',w=>`USO ORAL
+1. OMEPRAZOL 20 MG ________ 56 CP
+TOMAR 1 CÁPSULA, VIA ORAL, EM JEJUM, 30 MINUTOS ANTES DO CAFÉ, POR 8 SEMANAS
+2. HIDRÓXIDO DE ALUMÍNIO + MAGNÉSIO SUSPENSÃO ________ 1 FRASCO
+TOMAR 10 ML, VIA ORAL, APÓS AS REFEIÇÕES E AO DEITAR SE AZIA
+# EVITAR ANTI-INFLAMATÓRIOS, ÁLCOOL, CIGARRO, CAFÉ EM EXCESSO E COMER PERTO DE DEITAR; ELEVAR A CABECEIRA DA CAMA
+# RETORNAR SE: VÔMITO COM SANGUE, FEZES PRETAS, DOR FORTE, DIFICULDADE PARA ENGOLIR OU PERDA DE PESO`]],
+'ps:hipoK':[['Receita para casa',w=>`USO ORAL
+1. CLORETO DE POTÁSSIO XAROPE 6% ________ 1 FRASCO
+TOMAR 15 ML, VIA ORAL, DE 8/8H, APÓS AS REFEIÇÕES, DILUÍDO EM MEIO COPO DE ÁGUA OU SUCO, POR 5 DIAS
+# REPETIR O EXAME DE POTÁSSIO EM 3–5 DIAS E LEVAR NA CONSULTA
+# RETORNAR SE: FRAQUEZA QUE PIORA, CÃIBRAS FORTES OU PALPITAÇÃO`]],
+'ps:pele':[['Receita para casa',w=>`USO ORAL
+1. CEFALEXINA 500 MG ________ 28 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6H POR 7 DIAS
+2. ${DIPA}
+# MANTER A PERNA ELEVADA; A VERMELHIDÃO FOI MARCADA COM CANETA: RETORNAR SE PASSAR DA MARCA EM 48H
+# TRATAR A FRIEIRA ENTRE OS DEDOS (PORTA DE ENTRADA)
+# RETORNAR SE: FEBRE QUE NÃO BAIXA, BOLHAS ESCURAS, DOR MUITO FORTE OU PIORA`],
+['Abscesso drenado / suspeita de MRSA',w=>`USO ORAL
+1. SULFAMETOXAZOL + TRIMETOPRIMA 800/160 MG ________ 14 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12H POR 7 DIAS
+# CURATIVO DIÁRIO COM ÁGUA E SABÃO`]],
+'ps:dengue':[['Receita para casa',w=>`USO ORAL
+1. SAIS DE REIDRATAÇÃO ORAL ________ 10 ENVELOPES
+DILUIR 1 ENVELOPE EM 1 LITRO DE ÁGUA; BEBER AO LONGO DO DIA. TOTAL DE LÍQUIDOS POR DIA: ${fmt(60*w,0)} ML (1/3 DE SORO E O RESTO EM ÁGUA, SUCO, ÁGUA DE COCO)
+2. ${DIPA}
+# NÃO USAR AAS (ASPIRINA) NEM ANTI-INFLAMATÓRIOS (IBUPROFENO, DICLOFENACO, NIMESULIDA)
+# RETORNAR IMEDIATAMENTE SE: DOR NA BARRIGA FORTE, VÔMITOS QUE NÃO PARAM, SANGRAMENTO (GENGIVA, NARIZ, URINA, FEZES), TONTURA AO LEVANTAR, SONOLÊNCIA OU IRRITAÇÃO, FALTA DE AR
+# RETORNAR PARA REAVALIAÇÃO NO DIA EM QUE A FEBRE PASSAR (FASE CRÍTICA): ____`]],
+'ps:pielo':[['Receita para casa',w=>`USO ORAL
+1. CIPROFLOXACINO 500 MG ________ 14 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12H POR 7 DIAS
+2. ${DIPA}
+# BEBER BASTANTE ÁGUA
+# RETORNAR SE: FEBRE APÓS 48–72H DE ANTIBIÓTICO, VÔMITOS QUE IMPEDEM DE TOMAR O REMÉDIO, TONTURA OU PIORA DA DOR
+# LEVAR O RESULTADO DA UROCULTURA NA REAVALIAÇÃO`],
+['Alternativa: sulfametoxazol + trimetoprima (só se sensível)',w=>`USO ORAL
+1. SULFAMETOXAZOL + TRIMETOPRIMA 800/160 MG ________ 28 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12H POR 14 DIAS`]],
+'ps:cistite':[['Receita para casa',w=>`USO ORAL
+1. NITROFURANTOÍNA 100 MG ________ 20 CP
+TOMAR 1 CÁPSULA, VIA ORAL, DE 6/6H POR 5 DIAS
+2. FENAZOPIRIDINA 200 MG ________ 6 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8H SE ARDÊNCIA FORTE, POR ATÉ 2 DIAS (DEIXA A URINA ALARANJADA)
+# BEBER BASTANTE ÁGUA; NÃO SEGURAR A URINA
+# RETORNAR SE: FEBRE, DOR NAS COSTAS, VÔMITOS OU SE NÃO MELHORAR EM 48H`],
+['Alternativa: fosfomicina (dose única)',w=>`USO ORAL
+1. FOSFOMICINA TROMETAMOL 3 G ________ 1 ENVELOPE
+DILUIR EM MEIO COPO DE ÁGUA E TOMAR EM DOSE ÚNICA, À NOITE, APÓS ESVAZIAR A BEXIGA`]],
+'ps:colica':[['Receita para casa',w=>`USO ORAL
+1. TANSULOSINA 0,4 MG ________ 30 CP
+TOMAR 1 CÁPSULA, VIA ORAL, À NOITE, POR ATÉ 4 SEMANAS OU ATÉ ELIMINAR O CÁLCULO
+2. CETOPROFENO 100 MG ________ 10 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12H, APÓS AS REFEIÇÕES, SE DOR, POR ATÉ 5 DIAS
+3. ${DIPA}
+# BEBER ÁGUA À VONTADE (URINA CLARA); SE POSSÍVEL, COAR A URINA
+# RETORNAR SE: FEBRE, CALAFRIOS, DOR QUE NÃO MELHORA COM OS REMÉDIOS, VÔMITOS QUE NÃO PARAM OU SE PARAR DE URINAR`]],
+'ps:pac':[['Receita para casa (sem comorbidade)',w=>`USO ORAL
+1. AMOXICILINA 500 MG ________ 30 CP
+TOMAR 2 CÁPSULAS (1 G), VIA ORAL, DE 8/8H POR 5 DIAS
+2. ${DIPA}
+# BEBER BASTANTE LÍQUIDO
+# RETORNAR SE: FALTA DE AR, FEBRE QUE NÃO BAIXA EM 48–72H, DOR NO PEITO, CONFUSÃO OU SONOLÊNCIA
+# REAVALIAÇÃO EM 48–72H`],
+['Com comorbidade',w=>`USO ORAL
+1. AMOXICILINA + CLAVULANATO 875/125 MG ________ 10 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12H POR 5 DIAS
+2. AZITROMICINA 500 MG ________ 3 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 3 DIAS
+3. ${DIPA}`],
+['Alergia a penicilina',w=>`USO ORAL
+1. LEVOFLOXACINO 750 MG ________ 5 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 5 DIAS`]],
+'ps:faringite':[['Receita para casa',w=>`USO INTRAMUSCULAR
+1. BENZILPENICILINA BENZATINA 1.200.000 UI ________ 1 FRASCO
+APLICAR 1 FRASCO, VIA INTRAMUSCULAR, DOSE ÚNICA
+USO ORAL
+2. IBUPROFENO 400 MG ________ 9 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8H, APÓS AS REFEIÇÕES, SE DOR, POR 3 DIAS
+3. ${DIPA}
+# LÍQUIDOS E ALIMENTOS FRIOS E PASTOSOS AJUDAM NA DOR
+# RETORNAR SE: DIFICULDADE PARA ABRIR A BOCA OU ENGOLIR SALIVA, VOZ ABAFADA, FALTA DE AR OU FEBRE APÓS 48H`],
+['Alternativa: amoxicilina',w=>`USO ORAL
+1. AMOXICILINA 500 MG ________ 30 CP
+TOMAR 1 CÁPSULA, VIA ORAL, DE 8/8H POR 10 DIAS`],
+['Alergia a penicilina',w=>`USO ORAL
+1. AZITROMICINA 500 MG ________ 5 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 5 DIAS`]],
+'ps:sinusite':[['Receita para casa (resfriado / gripe)',w=>`USO NASAL
+1. SORO FISIOLÓGICO 0,9% ________ 1 FRASCO
+LAVAR CADA NARINA COM 10–20 ML, 4 VEZES AO DIA
+USO ORAL
+2. ${DIPA}
+3. PARACETAMOL 750 MG ________ 1 CX
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6H SE FEBRE OU DOR, INTERCALANDO COM A DIPIRONA
+# REPOUSO, LÍQUIDOS; LAVAR AS MÃOS E USAR MÁSCARA PERTO DE OUTRAS PESSOAS
+# RETORNAR SE: FALTA DE AR, FEBRE POR MAIS DE 3 DIAS, DOR NO PEITO, SONOLÊNCIA, INCHAÇO OU VERMELHIDÃO EM VOLTA DOS OLHOS`],
+['Rinossinusite bacteriana',w=>`USO ORAL
+1. AMOXICILINA 500 MG ________ 21 CP
+TOMAR 1 CÁPSULA, VIA ORAL, DE 8/8H POR 7 DIAS`],
+['Influenza com risco ou grave',w=>`USO ORAL
+1. OSELTAMIVIR 75 MG ________ 10 CP
+TOMAR 1 CÁPSULA, VIA ORAL, DE 12/12H POR 5 DIAS`]],
+'ps:lombalgia':[['Receita para casa',w=>`USO ORAL
+1. IBUPROFENO 600 MG ________ 15 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8H, APÓS AS REFEIÇÕES, POR 5 DIAS
+2. CICLOBENZAPRINA 5 MG ________ 7 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, À NOITE, POR 7 DIAS (DÁ SONO)
+3. ${DIPA}
+# CALOR LOCAL (COMPRESSA MORNA) 20 MIN 3X AO DIA; MANTER-SE ATIVO, EVITAR FICAR DEITADO NA CAMA
+# RETORNAR SE: FRAQUEZA OU DORMÊNCIA NAS PERNAS, PERDA DO CONTROLE DA URINA OU DAS FEZES, FEBRE OU DOR QUE PIORA`]],
+'ps:gota':[['Receita para casa',w=>`USO ORAL
+1. COLCHICINA 0,5 MG ________ 1 CX
+TOMAR 2 COMPRIMIDOS AGORA E 1 COMPRIMIDO APÓS 1 HORA; DEPOIS 1 COMPRIMIDO DE 12/12H ATÉ MELHORAR A CRISE
+2. NAPROXENO 500 MG ________ 10 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12H, APÓS AS REFEIÇÕES, POR 5 DIAS
+# SE JÁ USA ALOPURINOL, NÃO SUSPENDER
+# GELO NA ARTICULAÇÃO 20 MIN 3X AO DIA; EVITAR BEBIDA ALCOÓLICA (PRINCIPALMENTE CERVEJA) E CARNES VERMELHAS/FRUTOS DO MAR EM EXCESSO
+# RETORNAR SE: FEBRE, DIARREIA FORTE COM A COLCHICINA OU DOR QUE NÃO MELHORA EM 3 DIAS`],
+['Sem AINE/colchicina',w=>`USO ORAL
+1. PREDNISONA 20 MG ________ 10 CP
+TOMAR 2 COMPRIMIDOS, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 5 DIAS`]],
+'ps:zoster':[['Receita para casa',w=>`USO ORAL
+1. VALACICLOVIR 500 MG ________ 42 CP
+TOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE 8/8H POR 7 DIAS
+2. ${DIPA}
+3. GABAPENTINA 300 MG ________ 30 CP
+TOMAR 1 CÁPSULA, VIA ORAL, À NOITE, SE DOR EM QUEIMAÇÃO/CHOQUE (DÁ SONO)
+# COMPRESSAS FRIAS; NÃO FURAR AS BOLHAS; MANTER AS LESÕES LIMPAS E SECAS
+# EVITAR CONTATO COM GESTANTES, RECÉM-NASCIDOS E IMUNOSSUPRIMIDOS ATÉ VIRAREM CROSTA
+# RETORNAR SE: LESÃO PERTO DO OLHO OU NA PONTA DO NARIZ, DOR NO OLHO, FEBRE ALTA OU LESÕES PELO CORPO TODO`],
+['Alternativa: aciclovir',w=>`USO ORAL
+1. ACICLOVIR 400 MG ________ 70 CP
+TOMAR 2 COMPRIMIDOS (800 MG), VIA ORAL, 5 VEZES AO DIA (7H, 11H, 15H, 19H, 23H) POR 7 DIAS`]],
+'ps:escabiose':[['Receita para casa (escabiose)',w=>`USO ORAL
+1. IVERMECTINA 6 MG ________ 1 CX
+TOMAR ${ivermec(w).replace(/<[^>]+>/g,'').toUpperCase()}, VIA ORAL, EM JEJUM, DOSE ÚNICA; REPETIR A MESMA DOSE EM 7 DIAS
+USO TÓPICO
+2. PERMETRINA 5% LOÇÃO ________ 1 FRASCO
+APLICAR DO PESCOÇO AOS PÉS À NOITE (ENTRE OS DEDOS E EMBAIXO DAS UNHAS), RETIRAR NO BANHO APÓS 8–12H; REPETIR EM 7 DIAS
+# TRATAR TODOS DA CASA AO MESMO TEMPO, MESMO SEM COCEIRA
+# LAVAR ROUPAS, TOALHAS E LENÇÓIS EM ÁGUA QUENTE OU GUARDAR EM SACO FECHADO POR 3 DIAS
+# A COCEIRA PODE DURAR ATÉ 2–4 SEMANAS APÓS O TRATAMENTO`],
+['Pediculose (piolho)',w=>`USO TÓPICO
+1. PERMETRINA 1% LOÇÃO ________ 1 FRASCO
+APLICAR NO COURO CABELUDO SECO, DEIXAR 10 MINUTOS E ENXAGUAR; REPETIR EM 7–10 DIAS
+# PASSAR PENTE FINO TODOS OS DIAS; TRATAR TODOS DA CASA QUE TIVEREM PIOLHO`]],
+'ps:conjuntivite':[['Bacteriana',w=>`USO OFTÁLMICO
+1. TOBRAMICINA 0,3% COLÍRIO ________ 1 FRASCO
+PINGAR 1 GOTA NO(S) OLHO(S) AFETADO(S) DE 4/4H (ACORDADO) POR 7 DIAS
+# LAVAR AS MÃOS ANTES E DEPOIS; NÃO COMPARTILHAR TOALHAS; NÃO USAR LENTE DE CONTATO ATÉ MELHORAR
+# RETORNAR SE: DOR FORTE NO OLHO, PIORA DA VISÃO, SENSIBILIDADE À LUZ OU VERMELHIDÃO EM VOLTA DO OLHO`],
+['Viral',w=>`USO OFTÁLMICO
+1. LÁGRIMA ARTIFICIAL (CARMELOSE 0,5%) COLÍRIO ________ 1 FRASCO
+PINGAR 1 GOTA EM CADA OLHO 4 VEZES AO DIA
+# COMPRESSAS FRIAS 3–4X AO DIA; É CONTAGIOSA POR ATÉ 2 SEMANAS: LAVAR AS MÃOS E NÃO COMPARTILHAR TOALHAS`],
+['Alérgica',w=>`USO OFTÁLMICO
+1. CETOTIFENO 0,025% COLÍRIO ________ 1 FRASCO
+PINGAR 1 GOTA EM CADA OLHO DE 12/12H
+# COMPRESSAS FRIAS; NÃO COÇAR OS OLHOS`]],
+'ps:queimadura':[['Receita para casa',w=>`USO TÓPICO
+1. SULFADIAZINA DE PRATA 1% CREME ________ 1 BISNAGA
+APÓS LAVAR COM ÁGUA E SABÃO NEUTRO, APLICAR CAMADA FINA NA QUEIMADURA 1 VEZ AO DIA E COBRIR COM GAZE (NÃO USAR NO ROSTO)
+USO ORAL
+2. ${DIPA}
+# NÃO FURAR AS BOLHAS; NÃO PASSAR PASTA DE DENTE, MANTEIGA OU PÓ DE CAFÉ
+# VACINA ANTITETÂNICA ATUALIZADA: ( ) SIM ( ) APLICADA HOJE
+# RETORNAR SE: FEBRE, PUS, VERMELHIDÃO QUE AUMENTA OU DOR QUE PIORA; REAVALIAR O CURATIVO EM 48H`]],
+'ps:trauma':[['Receita para casa',w=>`USO ORAL
+1. ${DIPA}
+# FICAR ACOMPANHADO(A) POR UM ADULTO NAS PRÓXIMAS 24 HORAS; REPOUSO RELATIVO POR 24–48H
+# PODE DORMIR, MAS ACORDAR A CADA 2–3 HORAS NA PRIMEIRA NOITE PARA VER SE RESPONDE NORMAL
+# NÃO TOMAR BEBIDA ALCOÓLICA NEM CALMANTES; EVITAR ANTI-INFLAMATÓRIOS NAS PRIMEIRAS 24H
+# RETORNAR IMEDIATAMENTE SE: VÔMITOS REPETIDOS, DOR DE CABEÇA QUE PIORA, SONOLÊNCIA, CONFUSÃO, CONVULSÃO, FRAQUEZA OU FORMIGAMENTO EM UM LADO DO CORPO, FALA ENROLADA, SAÍDA DE LÍQUIDO OU SANGUE PELO NARIZ OU OUVIDO`]],
+'ps:epistaxe':[['Receita para casa',w=>`USO NASAL
+1. SORO FISIOLÓGICO 0,9% ________ 1 FRASCO
+APLICAR 2 JATOS EM CADA NARINA 3 VEZES AO DIA POR 7 DIAS
+2. VASELINA SÓLIDA ________ 1 POTE
+APLICAR UMA PEQUENA QUANTIDADE NA ENTRADA DAS NARINAS 2 VEZES AO DIA POR 7 DIAS
+# NÃO ASSOAR O NARIZ, NÃO FAZER ESFORÇO E NÃO TOMAR BANHO MUITO QUENTE POR 48H; NÃO USAR AAS NEM ANTI-INFLAMATÓRIOS
+# SE VOLTAR A SANGRAR: SENTAR, INCLINAR A CABEÇA PARA A FRENTE E APERTAR O NARIZ POR 10 MINUTOS SEM SOLTAR
+# RETORNAR PARA RETIRAR O TAMPÃO EM 48H: ____; ANTES, SE SANGRAR DE NOVO OU TIVER FEBRE`]],
+'ps:ansiedade':[['Receita para casa',w=>`USO ORAL
+1. SERTRALINA 50 MG ________ 30 CP
+TOMAR MEIO COMPRIMIDO PELA MANHÃ POR 7 DIAS; DEPOIS 1 COMPRIMIDO PELA MANHÃ (USO CONTÍNUO)
+# O EFEITO COMEÇA EM 2–4 SEMANAS; NÃO PARAR POR CONTA PRÓPRIA
+# NA CRISE: SENTAR, INSPIRAR EM 4 SEGUNDOS, SEGURAR 4, SOLTAR EM 6, REPETIR POR 2–3 MINUTOS
+# PROCURAR A UBS/CAPS PARA ACOMPANHAMENTO E PSICOTERAPIA
+# RETORNAR SE: DOR NO PEITO, FALTA DE AR QUE NÃO PASSA, DESMAIO OU PENSAMENTOS DE SE MACHUCAR (CVV: LIGUE 188)`]],
+'ps:entorse':[['Receita para casa',w=>`USO ORAL
+1. IBUPROFENO 600 MG ________ 15 CP
+TOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8H, APÓS AS REFEIÇÕES, POR 5 DIAS
+2. ${DIPA}
+# GELO (ENROLADO EM UM PANO) 20 MIN 3–4X AO DIA POR 3 DIAS; PERNA ELEVADA; APOIAR O PÉ CONFORME A DOR
+# RETORNAR SE: NÃO CONSEGUIR APOIAR O PÉ EM 5–7 DIAS, DOR QUE PIORA, PÉ FRIO, ROXO OU DORMENTE`]],
+'ps:raiva':[['Orientações para casa',w=>`# LAVAR O FERIMENTO COM ÁGUA E SABÃO 2 VEZES AO DIA
+# PRÓXIMAS DOSES DA VACINA ANTIRRÁBICA: DIA 3 ____, DIA 7 ____, DIA 14 ____ (NÃO FALTAR)
+# OBSERVAR O ANIMAL POR 10 DIAS E AVISAR A UNIDADE SE ELE ADOECER, SUMIR OU MORRER
+# RETORNAR SE: VERMELHIDÃO, CALOR, PUS NO FERIMENTO OU FEBRE`]],
+'enf:asmaint':[['Receita de alta',w=>`USO ORAL
+1. PREDNISONA 20 MG ________ ____ CP
+TOMAR 2 COMPRIMIDOS (40 MG), VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, ATÉ COMPLETAR 5–7 DIAS DE CORTICOIDE (MAIS ____ DIAS)
+USO INALATÓRIO
+2. BUDESONIDA + FORMOTEROL 200/6 MCG ________ 1 FRASCO
+INALAR 2 DOSES DE 12/12H (USO CONTÍNUO) E 1 DOSE EXTRA SE FALTA DE AR (MÁXIMO 12 DOSES AO DIA)
+# ENXAGUAR A BOCA APÓS USAR; TÉCNICA INALATÓRIA REVISADA
+# RETORNAR SE: FALTA DE AR QUE NÃO MELHORA COM A BOMBINHA, DIFICULDADE PARA FALAR OU SONOLÊNCIA
+# RETORNO NO AMBULATÓRIO/UBS EM 1–2 SEMANAS`]],
+'enf:epint':[['Orientações de alta',w=>`# NÃO DIRIGIR ATÉ LIBERAÇÃO DO NEUROLOGISTA
+# EVITAR FICAR SEM DORMIR E BEBIDA ALCOÓLICA; NÃO NADAR SOZINHO(A) NEM TRABALHAR EM ALTURA
+# TOMAR O ANTICONVULSIVANTE TODOS OS DIAS, NO MESMO HORÁRIO, SEM PULAR DOSES
+# SE NOVA CRISE: DEITAR DE LADO, NÃO COLOCAR NADA NA BOCA E PROCURAR A EMERGÊNCIA SE DURAR MAIS DE 5 MINUTOS
+# RETORNO COM NEUROLOGISTA: ____`]],
+'ped:anafped':[['Receita para casa',w=>`USO ORAL
+1. PREDNISOLONA 3 MG/ML ________ 1 FRASCO
+DAR ${fmt(Math.min(w,40)/3,1)} ML, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 3 DIAS
+2. DESLORATADINA 0,5 MG/ML ________ 1 FRASCO
+DAR ${w<10?'2':w<20?'2,5':w<40?'5':'10'} ML, VIA ORAL, 1 VEZ AO DIA, POR 5 DIAS
+USO INTRAMUSCULAR
+3. ADRENALINA AUTOINJETÁVEL ${w<25?'0,15':'0,3'} MG ________ 2 UNIDADES
+SE NOVA REAÇÃO: APLICAR NA COXA E PROCURAR A EMERGÊNCIA
+# EVITAR O QUE CAUSOU A REAÇÃO: ____
+# RETORNAR IMEDIATAMENTE SE: FALTA DE AR, CHIADO, INCHAÇO NOS LÁBIOS OU LÍNGUA, VÔMITOS, MOLEZA OU DESMAIO
+# PROCURAR ALERGISTA`]],
+'ped:bronq':[['Receita para casa',w=>`USO NASAL
+1. SORO FISIOLÓGICO 0,9% ________ 1 FRASCO
+PINGAR 1–2 ML EM CADA NARINA ANTES DAS MAMADAS E QUANDO ESTIVER ENTUPIDO, E ASPIRAR
+USO ORAL
+2. DIPIRONA GOTAS 500 MG/ML ________ 1 FRASCO
+DAR ${Math.max(1,Math.round(w/2))} GOTAS, VIA ORAL, ATÉ DE 6/6H SE FEBRE (≥ 37,8 °C)
+# OFERECER MAMADAS MENORES E MAIS VEZES; CABECEIRA ELEVADA QUANDO ACORDADO
+# A TOSSE PODE DURAR 2–3 SEMANAS
+# RETORNAR SE: CANSAÇO, COSTELAS AFUNDANDO, GEMIDO, PAUSAS NA RESPIRAÇÃO, LÁBIOS ROXOS, MAMAR MENOS DA METADE, FEBRE POR MAIS DE 3 DIAS`]],
+'ped:crupe':[['Orientações para casa',w=>`USO ORAL
+1. DIPIRONA GOTAS 500 MG/ML ________ 1 FRASCO
+DAR ${Math.max(1,Math.round(w/2))} GOTAS, VIA ORAL, ATÉ DE 6/6H SE FEBRE
+# A DEXAMETASONA JÁ FOI FEITA AQUI (DOSE ÚNICA); NÃO PRECISA REPETIR EM CASA
+# AMBIENTE CALMO, OFERECER LÍQUIDOS; A TOSSE DE "CACHORRO" PODE PIORAR À NOITE
+# RETORNAR SE: BARULHO AO RESPIRAR COM A CRIANÇA PARADA, COSTELAS AFUNDANDO, LÁBIOS ROXOS, BABANDO OU SEM CONSEGUIR ENGOLIR, SONOLÊNCIA`]],
+'ped:asmaped':[['Receita para casa',w=>`USO INALATÓRIO
+1. SALBUTAMOL 100 MCG SPRAY ________ 1 FRASCO
+FAZER ${Math.max(2,Math.min(10,Math.round(w/2.5)))} JATOS COM ESPAÇADOR DE 4/4H POR 48H; DEPOIS, SE CHIADO OU CANSAÇO
+USO ORAL
+2. PREDNISOLONA 3 MG/ML ________ 1 FRASCO
+DAR ${fmt(Math.min(1.5*w,40)/3,1)} ML, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR MAIS 3–5 DIAS
+# 1 JATO POR VEZ NO ESPAÇADOR, CONTANDO 10 RESPIRAÇÕES ENTRE OS JATOS
+# RETORNAR SE: CANSAÇO, COSTELAS AFUNDANDO, DIFICULDADE PARA FALAR OU MAMAR, LÁBIOS ROXOS, SONOLÊNCIA OU SE A BOMBINHA NÃO ESTIVER AJUDANDO
+# RETORNO PARA REAVALIAÇÃO EM 48–72H`]],
+'ped:pacped':[['Receita para casa',w=>`USO ORAL
+1. AMOXICILINA 250 MG/5 ML ________ ${Math.ceil(w/2*2*7/150)} FRASCO(S)
+DAR ${fmt(Math.min(w/2,20),1)} ML, VIA ORAL, DE 12/12H POR 7 DIAS
+2. DIPIRONA GOTAS 500 MG/ML ________ 1 FRASCO
+DAR ${Math.max(1,Math.round(w/2))} GOTAS, VIA ORAL, ATÉ DE 6/6H SE FEBRE OU DOR
+# OFERECER LÍQUIDOS; GUARDAR O ANTIBIÓTICO NA GELADEIRA E AGITAR ANTES DE USAR
+# RETORNAR SE: CANSAÇO, COSTELAS AFUNDANDO, FEBRE QUE CONTINUA APÓS 48–72H, VÔMITOS, NÃO ACEITAR LÍQUIDOS OU SONOLÊNCIA
+# REAVALIAÇÃO EM 48–72H`]],
+'ped:itu':[['Receita para casa',w=>`USO ORAL
+1. CEFUROXIMA 250 MG/5 ML ________ 1 FRASCO
+DAR ${fmt(Math.min(0.3*w,10),1)} ML, VIA ORAL, DE 12/12H POR 10 DIAS
+2. DIPIRONA GOTAS 500 MG/ML ________ 1 FRASCO
+DAR ${Math.max(1,Math.round(w/2))} GOTAS, VIA ORAL, ATÉ DE 6/6H SE FEBRE
+# OFERECER BASTANTE LÍQUIDO
+# RETORNAR EM 48H COM O RESULTADO DA UROCULTURA; ANTES SE VÔMITOS, MOLEZA OU NÃO URINAR`]],
+'ped:drge':[['Orientações para casa',w=>`# OFERECER MAMADAS MENORES E MAIS VEZES; COLOCAR PARA ARROTAR DURANTE E APÓS A MAMADA
+# MANTER NO COLO, EM PÉ, POR 20–30 MINUTOS APÓS MAMAR
+# DORMIR SEMPRE DE BARRIGA PARA CIMA (NÃO ELEVAR O BERÇO, NÃO USAR TRAVESSEIRO)
+# REGURGITAR É COMUM ATÉ 1 ANO SE O BEBÊ ESTÁ GANHANDO PESO
+# RETORNAR SE: VÔMITO VERDE OU COM SANGUE, PERDA DE PESO, RECUSA PARA MAMAR, CHORO QUE NÃO ACALMA OU MOLEZA`]],
+'ped:ce':[['Orientações para casa',w=>`# DIETA NORMAL; OLHAR AS FEZES ATÉ O OBJETO SAIR
+# RETORNAR SE: DOR NA BARRIGA, VÔMITOS, SANGUE NAS FEZES OU NO VÔMITO, FEBRE, RECUSA PARA COMER OU DIFICULDADE PARA ENGOLIR
+# MANTER BATERIAS, ÍMÃS E OBJETOS PEQUENOS FORA DO ALCANCE`]]
+};
+/* integra no tema: troca a lista "Receita para casa" pela receita pronta */
+Object.entries(RXP).forEach(([k,v])=>{const [mod,id]=k.split(':');const t=(TOPICMODS[mod]&&TOPICMODS[mod]().find(x=>x.id==id));if(t){t.rxp=v;t._alta=t.alta;t.alta=null}});
+function rxpHTML(tp,mod){const w=mod=='ped'?S.wp:S.w;return tp.rxp.map(([lab,f],i)=>`<div class="blk b-ok"><h4>🏠 ${lab}<button class="copy" data-ct>Copiar</button></h4><pre class="mytxt">${blankify(f(w),false)}</pre></div>`).join('')}
+const _topicBodyRx=topicBody;
+topicBody=function(tp,mod){let h=_topicBodyRx(tp,mod);if(!tp.rxp)return h;const rx=rxpHTML(tp,mod);
+ const at=['<div class="blk b-fx">','<details class="cemb','<div class="tfoot'].map(s=>h.indexOf(s)).filter(i=>i>=0);const i=at.length?Math.min(...at):h.length;return h.slice(0,i)+rx+h.slice(i)};
+
+/* orientações de alta: tema próprio, perto das receitas */
+{const at=MEUS.find(x=>x.id=='r-atestado');if(at){const alt=at.blocks.filter(b=>/^Alta/.test(b[0]));at.blocks=at.blocks.filter(b=>!/^Alta/.test(b[0]));at.t='Atestado e declarações';
+ const ori={id:'r-orient',t:'Orientações de alta e sinais de alarme',g:'Orientações de alta',kw:'alta orientacoes sinais de alarme retorno',a:1,p:1,blocks:alt.map(b=>[b[0].replace(/^Alta — /,'').replace(/^./,c=>c.toUpperCase()),b[1]]).concat([
+ ['Febre na criança',`# DAR O ANTITÉRMICO SE FEBRE (≥ 37,8 °C) OU DESCONFORTO, NO INTERVALO CERTO, SEM ALTERNAR SEM NECESSIDADE
+# OFERECER LÍQUIDOS E ROUPAS LEVES; NÃO DAR BANHO FRIO OU COM ÁLCOOL
+# RETORNAR SE: MANCHAS ROXAS NA PELE, MOLEZA QUE NÃO MELHORA QUANDO A FEBRE BAIXA, DIFICULDADE PARA RESPIRAR, CONVULSÃO, VÔMITOS QUE NÃO PARAM, NÃO URINAR, FEBRE POR MAIS DE 3 DIAS OU CRIANÇA MENOR DE 3 MESES COM FEBRE`],
+ ['Uso de antibiótico',`# TOMAR NOS HORÁRIOS CERTOS ATÉ O ÚLTIMO DIA, MESMO QUE MELHORE ANTES
+# SE ESQUECER UMA DOSE, TOMAR ASSIM QUE LEMBRAR (SE ESTIVER PERTO DA PRÓXIMA, PULAR); NÃO TOMAR DOSE DOBRADA
+# RETORNAR SE: MANCHAS NA PELE, INCHAÇO NOS LÁBIOS OU FALTA DE AR (ALERGIA), DIARREIA FORTE OU SE NÃO MELHORAR EM 48–72H`]])};
+ MEUS.splice(MEUS.indexOf(at),0,ori);}}
+MORD_A.splice(MORD_A.indexOf('Respiratório e ORL'),0,'Orientações de alta');MORD_P.splice(MORD_P.indexOf('Respiratório e ORL'),0,'Orientações de alta');
+
+const APPVER="46";
 applyTheme();syncInputs();route();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>

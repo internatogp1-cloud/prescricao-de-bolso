@@ -64,7 +64,7 @@ window.addEventListener('click',e=>{if(!e.target.closest('#menuBtn'))return;if(!
 const FCOL={v:'var(--f-v)',l:'var(--f-l)',a:'var(--f-a)',vd:'var(--f-vd)',az:'var(--f-az)'};
 function fichaStyle(f){if(!f||!f.length)return '';const ord=['v','l','a','vd','az'].filter(k=>f.includes(k));const n=ord.length;
  const stops=ord.map((k,i)=>`${FCOL[k]} ${Math.round(i*100/n)}% ${Math.round((i+1)*100/n)}%`).join(',');
- return ` data-fc style="--fc:linear-gradient(180deg,${stops})" title="Ficha ${ord.map(k=>FICHA[k][0].toLowerCase()).join(' / ')}"`}
+ return ` data-fc style="--fc:linear-gradient(180deg,${stops})"`}
 
 /* ---- acesso rápido editável ---- */
 const QDEF=[['#pcr','Cronômetro de PCR'],['#ps/sri','IOT adulto'],['#ped/h-iot','IOT criança'],['#ps/pcr','PCR'],['#uti/vaso','Vasoativas'],['#uti/sedo','Sedação UTI'],['#ps/sepse','Sepse'],['#ps/anafilaxia','Anafilaxia'],['#ps/ese','Convulsão'],['#ps/intox','Intoxicação'],['#ps/taqui','Taquiarritmia'],['#ped/h-seringa','Seringa 24 mL'],['#meus/h-hv','Hidratação venosa'],['#ped/formulas','Fórmulas infantis'],['#hosp/m-iot','IOT pronta'],['#aih','Procedimento + CID']];
